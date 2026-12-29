@@ -39,30 +39,65 @@ function loadHDR(name){return hdrLoads[name]||(hdrLoads[name]=new HDRLoader().lo
 function ensureTool(){if(toolRenderer)return Promise.resolve();return toolLoading||(toolLoading=Promise.all(['coin','hand'].map(loadAsset)).then(()=>initTool()))}
 function ensureShop(type){return shopLoads[type]||(shopLoads[type]=(async()=>{const p=palette[type];await Promise.all([loadHDR('indoor'),preloadTex('interior-'+type+'.webp'),preloadTex('staff-'+type+'.webp'),preloadTex('v9-paper.webp'),preloadTex('v9-foil.webp'),...materialTextures(type==='sport'?['plaster','ceramic','limestone','blueLaminate']:type==='welfare'?['plaster','limestone','walnut','redLacquer']:['plaster','walnut','greenPaint']),...p.themes.map(n=>preloadTex(n.replace('art-','thumb-'))),...([p.themes[0],p.themes[3]].map(preloadTex)),...['plant','till','shelf'].map(loadAsset)]);if(!photoCache['staff-'+type+'.webp'])await loadAsset(type==='sport'?'assistant':'cashier');const g=makeInterior(type);g.visible=false;scene.add(g);worldGroups[type]=g;return g})())}
 
+let renderedToolId="coin",toolRig=null;
+function toolPlate(w,h,d,r,color,metalness=.1,roughness=.4){
+ const sh=new THREE.Shape(),x=-w/2,y=-h/2;
+ sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);
+ sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:.005,bevelSize:.005,bevelSegments:2,curveSegments:5,steps:1});geo.translate(0,0,-d/2);
+ return new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,metalness,roughness}));
+}
+function flatScratchTool(kind){
+ const wide=kind==="card",g=new THREE.Group(),width=wide?1.17:.75,bodyHeight=wide?.58:.48;
+ // Grip at the original pinch point; broad plate is above the model's fingertip bounds.
+ const handle=toolPlate(wide?.42:.28,.26,.045,.048,wide?0x527f84:0x2c4750,.08,.6);
+ handle.position.set(-.142,.995,.283);g.add(handle);
+ const plate=toolPlate(width,bodyHeight,.044,.05,wide?0x527e83:0x344d52,.07,.48);
+ plate.position.set(-.142,1.085+bodyHeight/2,.282);g.add(plate);
+ const edge=toolPlate(width*.99,.105,.052,.025,wide?0xd6e5d9:0xb9c2c4,wide?.04:.62,wide?.52:.3);
+ const edgeY=1.085+bodyHeight-.05;edge.position.set(-.142,edgeY,.282);g.add(edge);
+ for(let i=-1;i<=1;i++){
+  const rib=toolPlate(width*.62,.022,.013,.009,wide?0x9ebdb7:0x22383c,.05,.63);
+  rib.position.set(-.142,1.17+i*.064,.247);g.add(rib)
+ }
+ // Scraping contact is the center of the visible leading edge, not the hand, grip or card body.
+ return {group:g,anchor:new THREE.Vector3(-.142,edgeY+.045,.282)};
+}
+function selectRenderedTool(id){
+ if(!toolRig)return;
+ id=window.paperScratchTools.validId(id);
+ const {pivot,roll,grip,variants}=toolRig;
+ for(const [key,item] of Object.entries(variants))item.group.visible=key===id;
+ pivot.rotation.set(0,0,0);roll.position.set(0,0,0);toolScene.updateMatrixWorld(true);
+ const contact=grip.localToWorld(variants[id].anchor.clone());roll.position.sub(contact);
+ toolScene.updateMatrixWorld(true);renderedToolId=id;renderTool(performance.now(),true);
+}
+window.addEventListener('paper:toolchange',e=>{if(toolRig)selectRenderedTool(e.detail.id)});
 function initTool(){
  try{
   if(toolRenderer||!assets.hand||!assets.coin)return;
-  q('coin3d').addEventListener('webglcontextlost',e=>{e.preventDefault();q('coin').classList.remove('modelReady')},{once:true});toolRenderer=new THREE.WebGLRenderer({canvas:q('coin3d'),alpha:true,antialias:true,powerPreference:'low-power'});
-  toolRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));toolRenderer.setSize(160,170,false);toolRenderer.outputColorSpace=THREE.SRGBColorSpace;toolRenderer.toneMapping=THREE.ACESFilmicToneMapping;toolRenderer.toneMappingExposure=1.05;toolRenderer.setClearColor(0x000000,0);
+  q('coin3d').addEventListener('webglcontextlost',e=>{e.preventDefault();q('coin').classList.remove('modelReady')},{once:true});
+  toolRenderer=new THREE.WebGLRenderer({canvas:q('coin3d'),alpha:true,antialias:true,powerPreference:'low-power'});toolRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));toolRenderer.setSize(232,232,false);toolRenderer.outputColorSpace=THREE.SRGBColorSpace;toolRenderer.toneMapping=THREE.ACESFilmicToneMapping;toolRenderer.toneMappingExposure=1.05;toolRenderer.setClearColor(0x000000,0);
   toolScene=new THREE.Scene();
-  // The coin center is the actual pointer hotspot; wrist extends below/right.
-  toolCamera=new THREE.OrthographicCamera(-.64,2.18,.62,-2.38,.1,20);toolCamera.position.set(0,0,5);toolCamera.lookAt(0,0,0);
+  // Exact corresponding CSS anchor: x 1.1/4.1, y .65/4.1. Wider frame prevents clipping of alternate tools.
+  toolCamera=new THREE.OrthographicCamera(-1.1,3,.65,-3.45,.1,20);toolCamera.position.set(0,0,5);toolCamera.lookAt(0,0,0);
   toolScene.add(new THREE.HemisphereLight(0xf7f4e9,0x6e5f55,1.85));let lamp=new THREE.DirectionalLight(0xffebcf,2.4);lamp.position.set(-3,4,4);toolScene.add(lamp);let fill=new THREE.DirectionalLight(0xd5e6f5,.75);fill.position.set(3,-1,3);toolScene.add(fill);
   const pivot=new THREE.Group(),roll=new THREE.Group(),grip=new THREE.Group();pivot.add(roll);roll.add(grip);roll.rotation.z=.59;grip.rotation.order='YXZ';grip.rotation.y=2.58;grip.rotation.x=-.10;
-  // Licensed anatomically-shaped hand, viewed from the back/side rather than palm-up.
   const palm=assets.hand.clone(true);grip.add(palm);
-  const sleeveMat=new THREE.MeshStandardMaterial({color:0x27333e,roughness:.96});
-  const cuffMat=new THREE.MeshStandardMaterial({color:0x18232c,roughness:.86});
+  const sleeveMat=new THREE.MeshStandardMaterial({color:0x27333e,roughness:.96}),cuffMat=new THREE.MeshStandardMaterial({color:0x18232c,roughness:.86});
   const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.39,.46,1.10,36),sleeveMat);sleeve.scale.z=.76;sleeve.position.set(-.10,-1.38,-.12);grip.add(sleeve);
   const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.391,.404,.17,36),cuffMat);cuff.scale.z=.76;cuff.position.set(-.10,-.90,-.12);grip.add(cuff);
-  // Lower rim of a proportionate coin sits between thumb and index finger, no floating independent motion.
   toolCoin=assets.coin.clone(true);toolCoin.scale.setScalar(.45/1.9);toolCoin.position.set(-.142,1.004,.283);toolCoin.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.metalness=.18;o.material.roughness=.45;if(o.material.map){o.material.emissiveMap=o.material.map;o.material.emissive.set(0x9c835c);o.material.emissiveIntensity=.10}}});toolCoin.rotation.set(-.25,.08,.12);grip.add(toolCoin);
-  toolScene.add(pivot);toolScene.updateMatrixWorld(true);
-  const anchor=toolCoin.getWorldPosition(new THREE.Vector3());roll.position.sub(anchor);
-  toolHand=pivot;q('coin').classList.add('modelReady');renderTool(performance.now(),true);
+  const scraper=flatScratchTool('scraper'),card=flatScratchTool('card');grip.add(scraper.group,card.group);
+  toolRig={pivot,roll,grip,variants:{coin:{group:toolCoin,anchor:toolCoin.position.clone()},scraper,card}};
+  toolScene.add(pivot);toolHand=pivot;q('coin').classList.add('modelReady');selectRenderedTool(window.paperActiveScratchTool||"coin");
  }catch(e){console.warn('3D scratch tool fallback',e);q('coin').classList.remove('modelReady')}
 }
-function renderTool(t,force=false){if(!toolRenderer||!toolScene||!toolHand||(!force&&t-lastTool<75))return;lastTool=t;toolHand.rotation.z=force?0:Math.sin(t*.018)*.018;toolRenderer.render(toolScene,toolCamera)}
+function renderTool(t,force=false){
+ if(!toolRenderer||!toolScene||!toolHand||(!force&&t-lastTool<75))return;
+ lastTool=t;toolRenderer.render(toolScene,toolCamera);
+}
 function groundTexture(){let c=document.createElement('canvas');c.width=c.height=512;let a=c.getContext('2d');let id=a.createImageData(512,512);for(let i=0;i<id.data.length;i+=4){let v=99+Math.random()*35;id.data[i]=v;id.data[i+1]=v+3;id.data[i+2]=v+5;id.data[i+3]=255}a.putImageData(id,0,0);let t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(30,30);return t}
 function createStreet(){let g=new THREE.Group(),road=physicalSurface('asphalt',[20,17]);floor(g,0,0,36,30,road,-.025);
  const concrete=physicalSurface('paving',[11,1.4]),curb=physicalSurface('limestone',[10,1],{color:0xc2c0b9,rough:.78});

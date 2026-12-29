@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>纸上乐 · 5D 刮票模拟</title><style>
+.printed-prize{margin:7px 0;padding:5px 7px;border:1px solid #806d53;font-size:11px;line-height:1.32;color:#513e2e;background:#fff5de}.printed-prize strong{display:block;font-size:11px;text-align:center;margin:0 0 4px}.printed-prize-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}.printed-prize-grid span,.printed-prize-grid b{padding:1px 3px;border-bottom:1px solid #c6b598;white-space:nowrap}.printed-prize-grid b{text-align:right;font-family:monospace}.printed-prize small{display:block;font-size:9px;margin-top:3px}.odds b{font-variant-numeric:tabular-nums;text-align:right}
+
 *{box-sizing:border-box}[hidden]{display:none!important} :root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#f4f2df;--accent:#eeb655;--deep:#12394c;--bright:#4ed2bd;--ink:#163a49;--paper:#f6edd5}body{margin:0;background:#171f22;min-height:100vh;font-size:16px}body[data-shop="welfare"]{--accent:#f9d476;--deep:#711f2d;--bright:#f8a14e;--ink:#671c2a;--paper:#fff1cc}button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:3px solid #f5d68d;outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.45}header{max-width:1220px;margin:auto;padding:20px 28px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}h1{font-size:22px;letter-spacing:4px;margin:0}.small{font-size:13px;color:#b6c2c2;line-height:1.6}.chip{font-size:12px;background:#ffffff10;border:1px solid #ffffff20;border-radius:99px;padding:5px 10px}.switch{display:flex;gap:8px;flex-wrap:wrap}.switch button{padding:10px 16px;border-radius:7px;background:#ffffff0f;border:1px solid #ffffff20;font-weight:700;font-size:15px}.switch button.sel{color:#132124;background:var(--accent);border-color:var(--accent)}.layout{max-width:1220px;margin:auto;padding:12px 28px 28px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.store{border:1px solid #ffffff22;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #0008;background:#172124}.sign{background:linear-gradient(120deg,var(--deep),#132228);padding:21px 26px;position:relative;border-bottom:6px solid #0003;box-shadow:inset 0 2px 1px #ffffff20;display:flex;align-items:center;justify-content:space-between}.sign:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--bright);opacity:.7}.sign h2{font-size:25px;margin:0;letter-spacing:2px}.sign .en{font-size:11px;letter-spacing:4px;color:var(--bright);margin-top:5px}.register{text-align:right;font-size:12px;line-height:1.5}.desk{position:relative;overflow:hidden;isolation:isolate;min-height:490px;background:radial-gradient(ellipse at 45% 30%,#a77f55 0%,#7b5435 35%,#402e26 85%);padding:24px 25px 28px;perspective:1050px}.desk:before{content:"";pointer-events:none;position:absolute;inset:-15%;transform:rotateX(18deg);z-index:-1;background:repeating-linear-gradient(1deg,#ffffff04 0px,#00000012 2px,#ffffff04 4px,transparent 8px,transparent 23px),repeating-linear-gradient(90deg,transparent 0px,transparent 182px,#0003 183px,#fff1 185px,transparent 187px);background-size:auto}.desk:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 90px #21140d8a;z-index:-1;pointer-events:none}.rack{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:570px;margin:0 auto 26px;perspective:800px}.pack{position:relative;min-height:95px;background:linear-gradient(118deg,var(--deep),#090e1c);border-radius:5px;border:2px solid var(--accent);box-shadow:0 3px 0 #e6d6ab,0 6px 0 #9c9577,0 9px 0 #d8c7a0,0 15px 18px #0007;transform:rotateX(8deg) rotateZ(-1deg);padding:13px 12px;text-align:left;overflow:hidden}.pack:nth-child(2){transform:rotateX(8deg) rotateZ(2deg)}.pack:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 12px,#ffffff0b 13px 14px);pointer-events:none}.pack:active{transform:translateY(3px)}.pack b{display:block;font-size:20px;letter-spacing:2px;color:var(--accent)}.pack span{font-size:12px;color:#e6dcc1;display:block;margin-top:3px}.pack strong{position:absolute;right:12px;top:18px;color:white;font-size:24px}.pack.selected{outline:2px solid #fff8;outline-offset:4px}.worktop{max-width:600px;margin:0 auto;position:relative;perspective:900px}.ticket{position:relative;width:100%;max-width:514px;margin:auto;color:var(--ink);background:var(--paper);border-radius:5px;border:1px solid #eee1b3;box-shadow:0 2px 0 #b0a48c,0 5px 0 #69533a,0 14px 20px #0007,0 28px 35px #0004;transform-origin:center center;transition:transform .38s ease;overflow:hidden}.ticket.tilt{transform:rotateX(23deg) rotateY(-18deg) rotateZ(-4deg) translateZ(26px)}.ticket-head{position:relative;min-height:96px;padding:15px 18px 13px;background:radial-gradient(ellipse at 90% 0%,#ffffff35,transparent 65%),linear-gradient(125deg,var(--deep) 0%,var(--deep) 52%,var(--bright) 180%);color:var(--accent);overflow:hidden}.ticket-head:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 20deg at 90% 140%,#ffffff0e 0deg 6deg,transparent 6deg 15deg)}.ticket-head>*{position:relative}.ticket-brand{font-size:11px;color:#fdface;letter-spacing:2px}.ticket-title{font-size:clamp(25px,5vw,43px);line-height:1.13;letter-spacing:3px;font-weight:1000;text-shadow:1px 2px #0008;margin:5px 0}.ticket-price{position:absolute;right:15px;top:17px;font-size:21px;color:#fff;border:1px solid #fff5;border-radius:50%;height:58px;width:58px;display:grid;place-items:center;background:#0002;font-weight:900}.ticket-info{padding:10px 18px 7px;font-size:13px;line-height:1.5;font-weight:650}.scratch-zone{position:relative;margin:0 15px 11px;border:2px solid #a68b50;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(145deg,#f2e8b9 0px,#f2e8b9 9px,#f6efcd 10px,#f6efcd 20px);isolation:isolate}.winners{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px;border-bottom:1px dashed #a68b50;font-weight:900;font-size:14px}.winners b{font-size:24px;letter-spacing:5px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.cell{min-height:54px;display:grid;place-content:center;text-align:center;border:1px dashed #b6a57885;font-size:20px;line-height:1.2;font-weight:900}.cell small{font-size:11px;font-weight:700;letter-spacing:1px}.cell.hit{background:#fff3a0;color:#b3311f}.canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:none}.canvas.noScratch{pointer-events:none}.ticket-foot{display:flex;align-items:center;justify-content:space-between;padding:5px 17px 13px;gap:10px}.barcode{width:110px;height:25px;background:repeating-linear-gradient(90deg,#283432 0px,#283432 2px,transparent 2px,transparent 4px,#283432 4px,#283432 5px,transparent 5px,transparent 9px,#283432 9px,#283432 12px,transparent 12px,transparent 15px)}.serial{font-family:monospace;font-size:10px;letter-spacing:2px}.ticket-foot .disclaimer{font-size:10px;line-height:1.4;text-align:right}.coin{position:fixed;left:0;top:0;border:2px solid #bd9d69;z-index:20;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 31% 27%,#fff2be,#bc975a 38%,#927144 70%,#e5c68d);box-shadow:inset 0 0 0 4px #735d37a0,inset 0 0 0 5px #ffe8a4,3px 5px 8px #0007;pointer-events:none;display:none;transform:translate(-50%,-50%) rotate(-17deg);align-items:center;justify-content:center;color:#5d482b;font-size:22px;font-weight:1000;text-shadow:0 1px #fff5}.coin.on{display:flex}.fleck{position:fixed;width:4px;height:3px;background:#c1bdb4;z-index:15;pointer-events:none;border-radius:50%;animation:scatter .42s ease-out forwards}@keyframes scatter{to{transform:translate(var(--dx),var(--dy)) rotate(100deg);opacity:0}}.empty{min-height:255px;display:grid;place-content:center;text-align:center;color:#fff2df;text-shadow:0 2px #0009;border:1px dashed #ffffff38;border-radius:8px;background:#0001;padding:20px}.empty strong{font-size:23px;letter-spacing:2px}.empty p{font-size:14px;line-height:1.65}.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0 0}.controls button{padding:10px 14px;font-size:14px;border-radius:7px;background:#182126;border:1px solid #ffffff40;color:#eee;box-shadow:0 2px 4px #0004}.controls .gold{background:var(--accent);color:#1f2525;font-weight:900;border-color:#0002}.meter{height:5px;border-radius:99px;background:#0004;max-width:514px;margin:11px auto 0;overflow:hidden}.meter div{height:100%;background:var(--accent);transition:width .13s}.result{min-height:25px;text-align:center;color:#fff1cc;font-size:16px;font-weight:800;margin-top:10px;text-shadow:0 2px #0008}.side{display:flex;flex-direction:column;gap:14px}.panel{border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(135deg,#243033,#1a2325);padding:17px;box-shadow:0 8px 22px #0003}.panel h3{margin:0 0 12px;font-size:15px;letter-spacing:.8px}.balance{font-size:36px;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:950}.balance small{font-size:12px;color:#b6c2c2}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.stat label{display:block;font-size:12px;color:#b6c2c2}.stat b{display:block;font-size:19px;margin-top:2px}.history{max-height:168px;overflow:auto;font-size:13px}.record{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:9px 0;border-bottom:1px solid #ffffff16}.record .win{color:#8de0a9}.record .lose{color:#b3bfc0}.odds{display:grid;grid-template-columns:1fr 1fr;font-size:12px;color:#c5d2d0;gap:5px;margin-top:8px}.odds b{color:#fff;font-weight:700;text-align:right}.reset{background:transparent;border:1px solid #ffffff35;border-radius:6px;padding:8px;width:100%;font-size:12px;margin-top:15px}.footer{max-width:1220px;margin:auto;padding:0 28px 24px;color:#94a39f;font-size:12px;line-height:1.6} .muted{opacity:.75}
 @media(max-width:800px){header{align-items:flex-start;flex-direction:column;padding:16px}.layout{grid-template-columns:1fr;padding:5px 12px 18px}.desk{padding:20px 12px;min-height:470px}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}.sign{padding:15px}.sign h2{font-size:20px}.pack strong{font-size:18px;right:8px}.pack b{font-size:17px;letter-spacing:0}.pack{min-height:82px}.ticket-head{min-height:86px}.ticket-price{width:48px;height:48px;font-size:17px}.footer{padding:0 15px 15px}}@media(max-width:450px){.side{display:flex}.pack b{font-size:16px}.pack span{font-size:11px}.grid .cell{min-height:50px}.ticket-info{font-size:12px}.register{display:none}.switch button{padding:8px 12px}.ticket-head{padding-left:13px}}
 /* Individual ticket art and cleaner game view. */
@@ -57,7 +59,53 @@ body.handMode .ticket.handed{transition:transform .7s ease,opacity .65s;transfor
 @media(prefers-reduced-motion:reduce){.scanBeam{animation:none}.scanCase{animation:none}.ticket.handed{transition:none}}
 .ticket.flipped{transform:none!important}.ticket-back{transform:none;backface-visibility:visible}.ticket.flipped .ticket-back{animation:flipPaper .22s ease-out}@keyframes flipPaper{from{transform:scaleX(.15);opacity:.6}to{transform:scaleX(1);opacity:1}}
 body.handMode.handTicket .ticket:not(.handed){animation:paperPull .26s ease-out}@keyframes paperPull{from{opacity:.7;transform:translateY(23px) scale(.96) rotateZ(-1.8deg)}to{opacity:1;transform:translateZ(10px)}}@media(prefers-reduced-motion:reduce){body.handMode.handTicket .ticket:not(.handed){animation:none}}
+
+/* Numbered simulated book controls and visible serial at the bottom-right paper edge. */
+.book-picker-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 9px;margin:10px auto 3px;max-width:520px;color:#f2e5c8;font-size:12px}
+.book-picker-row label{font-weight:800;white-space:nowrap}.book-picker-row select{font:inherit;color:#f9e9c7;background:#253139;border:1px solid #dac29480;border-radius:5px;min-height:36px;padding:6px 9px;max-width:min(100%,260px)}
+.book-picker-row select:disabled{opacity:.55}.book-picker-row small{font-size:11px;line-height:1.25;flex-basis:100%;text-align:center;opacity:.82}
+.ticket .ticket-foot{display:flex;align-items:flex-end;gap:5px}.ticket .ticket-foot .barcode{flex:0 1 80px;min-width:22px}.ticket-footer-right{min-width:0;flex:1;text-align:right}.ticket .ticket-footer-right .serial{font-size:clamp(7px,1.8vw,11px);letter-spacing:.35px;font-weight:800;line-height:1.25;margin-top:3px;white-space:nowrap;color:#29322a}
+.ticket .ticket-footer-right .disclaimer{font-size:clamp(6px,1.5vw,9px);line-height:1.2}.ticket .back-serial{align-self:flex-end;text-align:right;font-size:11px;letter-spacing:.4px;margin-top:9px;font-weight:800;color:#29322a;white-space:nowrap}
+body.handMode.handTicket .book-picker-row[data-held="true"]{display:none} /* Hand HUD still reports selected book; selector available when returning/settled. */
+@media(max-width:380px){.ticket .ticket-foot .simfoil{font-size:6.5px;padding:2px}.ticket .ticket-footer-right .serial{letter-spacing:0}.book-picker-row select{min-height:40px}}
+
 </style><link rel="stylesheet" href="v6.css"><link rel="stylesheet" href="v8.css"><link rel="stylesheet" href="v9.css"><link rel="stylesheet" href="v10.css"><link rel="stylesheet" href="v11.css?v=12"><link rel="stylesheet" href="v12.css?v=12p1"><style>
+/* Scratch tools are a separate control bar, not a modification to printed ticket artwork. */
+#scratchTools{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:center;gap:6px;margin:8px auto 13px;padding:7px 8px;max-width:560px;border:1px solid #cbd0c849;border-radius:9px;background:#15282ded;color:#f6eed9;box-shadow:0 5px 14px #0b101359}
+#scratchTools .toolTitle{font-size:12px;font-weight:800;white-space:nowrap;padding:0 3px}
+#scratchTools button{display:grid;grid-template-columns:20px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:6px;align-items:center;min-height:43px;border:1px solid #ffffff36;border-radius:6px;padding:4px 7px;background:#ffffff08;text-align:left;white-space:nowrap;color:#f5eedb;line-height:1.1}
+#scratchTools button b{font:750 13px/1.1 "Microsoft YaHei",system-ui,sans-serif}
+#scratchTools button small{font:500 10px/1.1 "Microsoft YaHei",system-ui,sans-serif;color:#c8d5d0}
+#scratchTools button[aria-pressed=true]{background:#c3a66a;color:#211f17;border-color:#ffde9d;box-shadow:inset 0 0 0 1px #f9e3b26a}
+#scratchTools button[aria-pressed=true] small{color:#3d3a2e}
+#scratchTools button:hover:not(:disabled){border-color:#f3d798}
+#scratchTools button .tool-icon{width:18px;height:18px;display:block;grid-row:1/3;justify-self:center;box-shadow:0 1px 3px #1118;position:relative}
+#scratchTools [data-scratch-tool=coin] .tool-icon{border-radius:100%;border:2px ridge #e4c07c;background:radial-gradient(circle at 30% 22%,#fff0b6,#be9b58 55%,#856b3d)}
+#scratchTools [data-scratch-tool=scraper] .tool-icon{height:20px;width:17px;border:1px solid #829aa2;border-radius:4px;background:linear-gradient(0deg,#b6bbb9 0 23%,#304e58 25% 100%);transform:rotate(-28deg)}
+#scratchTools [data-scratch-tool=card] .tool-icon{width:22px;height:14px;border:1px solid #c5d4ce;border-radius:2px;background:linear-gradient(0deg,#e0e5db 0 19%,#4f8587 23%,#acc9c4 100%);transform:rotate(-24deg)}
+/* The contact guide and 3D rendering share one exact parent point.
+   World camera bounds: left -1.1, right 3, top .65, bottom -3.45. */
+#coin.coin,#coin.coin.modelReady{z-index:80;width:0;height:0;padding:0;background:none;border:0;box-shadow:none;transform:none;filter:none;border-radius:0;overflow:visible;pointer-events:none;opacity:1}
+#coin #coin3d{position:absolute;width:232px;height:232px;left:0;top:0;transform:translate(-26.8292683%,-15.8536585%);filter:drop-shadow(1px 3px 3px #24190955);pointer-events:none;z-index:1}
+#coin .toolContact{position:absolute;display:block;width:var(--scratch-width,24px);height:var(--scratch-height,17px);left:0;top:0;transform:translate(-50%,-50%) rotate(var(--scratch-angle,-.59rad));border-radius:var(--scratch-radius,50%);box-shadow:0 0 0 1px #263239ed,0 0 0 2px #fef3c6ad;background:#ffffff08;border:1px dashed #fffef3bf;z-index:2;pointer-events:none}
+#coin:not(.modelReady) .scratchFallback{position:absolute;display:block;width:34px;height:34px;left:0;top:0;transform:translate(-50%,-50%) rotate(-.59rad);border-radius:50%;border:2px ridge #dfba74;background:radial-gradient(circle at 31% 22%,#fff3bf,#c5a063 55%,#7d6841);box-shadow:0 2px 4px #261b1366}
+#coin[data-tool=scraper]:not(.modelReady) .scratchFallback{width:39px;height:46px;transform-origin:50% 10%;transform:translate(-50%,-10%) rotate(-.59rad);border:1px solid #82979b;border-radius:6px;background:linear-gradient(0deg,#294952 0 70%,#bfc7c4 76%,#f2f4ee 92%,#787f84 100%)}
+#coin[data-tool=card]:not(.modelReady) .scratchFallback{width:58px;height:42px;transform-origin:50% 10%;transform:translate(-50%,-10%) rotate(-.59rad);border:1px solid #b3c6b9;border-radius:5px;background:linear-gradient(0deg,#3c666c,#659a9e 76%,#d6e5d9 82%,#f3f1e9 100%)}
+#coin.modelReady .scratchFallback{display:none}
+#coin[data-tool=coin] .toolContact{--scratch-radius:50%}
+#coin[data-tool=scraper] .toolContact{--scratch-radius:7px}
+#coin[data-tool=card] .toolContact{--scratch-radius:6px}
+@media(max-width:640px){
+ #scratchTools{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;margin:5px auto 9px}
+ #scratchTools .toolTitle{grid-column:1/-1;padding:2px 4px;font-size:11px}
+ #scratchTools button{padding:3px 4px;column-gap:4px;min-height:44px}
+ #scratchTools button b{font-size:12px}#scratchTools button small{font-size:9px}
+ #coin #coin3d{width:179.8px;height:179.8px}
+ #coin:not(.modelReady) .scratchFallback{scale:.775}
+}
+@media(prefers-reduced-motion:reduce){#coin #coin3d{filter:none}}
+
+</style><style>
 #rankDialog{position:fixed;inset:0;z-index:170;display:flex;align-items:center;justify-content:center;padding:16px;background:#0a171bdc;backdrop-filter:blur(8px)}
 #rankDialog[hidden]{display:none!important}
 .rank-card{width:min(560px,100%);max-height:90vh;overflow-y:auto;color:#f1eee0;background:#22353a;border:1px solid #89a5a3;border-radius:14px;padding:20px;box-shadow:0 18px 50px #0009}
@@ -66,12 +114,70 @@ body.handMode.handTicket .ticket:not(.handed){animation:paperPull .26s ease-out}
 #rankProfile{padding:10px;border:1px solid #6f9290;border-radius:8px;margin-bottom:12px}.rank-card input[type=text],#rankAlias{display:block;width:100%;padding:8px;margin:4px 0 8px;background:#142629;color:#f4efe4;border:1px solid #819c98;border-radius:5px;font:inherit}.rank-check{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px}.rank-delete{display:block;background:transparent;color:#e7a4a0;padding:7px 0;font-size:12px}.rank-table{border-top:1px solid #69827d;margin:12px 0}.rank-row{display:grid;grid-template-columns:44px minmax(70px,1fr) 95px 65px;gap:8px;align-items:center;padding:10px 4px;border-bottom:1px solid #43605d;font:14px/1.3 system-ui;font-variant-numeric:tabular-nums}.rank-row span{overflow-wrap:anywhere}.rank-label{color:#b9cfca;font-size:12px}.rank-row span:nth-child(3){color:#f6d494;text-align:right}.rank-row span:last-child{text-align:right}#rankEntries p{color:#bdcdc8;font-size:14px;text-align:center;padding:18px}.rank-foot a,#rankPrimary{color:#e2cc97;font-size:13px}
 @media(max-width:520px){.rank-card{padding:14px}.rank-row{grid-template-columns:32px minmax(65px,1fr) 73px 49px;font-size:12px;gap:5px}.rank-label{font-size:11px}#handRank{padding:8px 10px}.rank-foot{flex-wrap:wrap}}
 
+.rank-auth-tabs{display:flex;gap:6px;margin:8px 0 12px}.rank-auth-tabs button{flex:1;padding:9px 5px;background:#192b2e;border:1px solid #5c7e79;border-radius:7px;color:#cddbd5;font-weight:600;white-space:nowrap}.rank-auth-tabs button[aria-pressed=true]{background:#4b645e;color:#f8e8b1;border-color:#d1b97c}.rank-field{display:block;font-size:13px;color:#dbe3dc;margin-block:6px}.rank-field input,.rank-recovery input{display:block;width:100%;box-sizing:border-box;padding:10px;margin:5px 0 10px;background:#142629;color:#f4efe4;border:1px solid #819c98;border-radius:6px;font:inherit;min-height:40px}.rank-auth-hint{margin:0 0 8px;font-size:12px;color:#bed0c9;line-height:1.55}.rank-check a,.rank-auth-hint a{color:#e2cc97}.rank-recovery{margin:12px 0;padding:12px;border:1px solid #d3b77d;background:#222e29;border-radius:8px}.rank-recovery h3{font-size:15px;color:#ead69a;margin:0 0 6px}.rank-recovery p{font-size:12px;line-height:1.5;margin:4px 0}.rank-recovery input{font:12px monospace}#rankConsentRow[hidden],#rankRecoveryRow[hidden],#rankRecoveryPanel[hidden]{display:none!important}
+
 </style><link rel="preload" as="image" href="v9-foil.webp"></head><body data-shop="sport">
 <header><div><h1>纸上乐 <span class="chip">V12</span></h1><div class="small">第一人称纸票体验 · 模拟人民币不可兑换</div></div><nav class="switch" aria-label="选择模拟彩票店"><button id="exploreAgain">返回街区</button><button id="ledgerOpen">模拟账本</button><button id="rankOpen">排行榜</button><button id="guideOpen">操作指南</button><button id="soundToggle">声音：关</button><button class="sel" id="sport">体彩风格店</button><button id="welfare">福彩风格店</button><button id="intl">海外撕票店</button></nav></header>
-<main class="layout"><section class="store"><div class="sign"><div><h2 id="storeTitle">运动主题彩票店</h2><div class="en" id="storeEn">SPORTS SCRATCH STUDIO</div></div><div class="register">模拟柜台<br>虚拟票券 · 非真实彩票</div></div><div class="desk"><div class="rack" id="rack"></div><div class="worktop"><div class="empty" id="empty"><strong>挑一张纸票</strong><p>从柜台选一款票，再用鼠标或手指<br>刮开票面银色涂层。</p></div><article id="ticket" class="ticket" hidden><div class="ticket-front" id="ticketFront"><div class="ticket-head"><div class="ticket-brand" id="brand"></div><div class="ticket-title" id="name"></div><div class="ticket-price" id="face"></div><div style="font-size:12px" id="topPrize"></div></div><div class="ticket-info" id="rule"></div><div class="scratch-zone" id="zone"><div id="winners" class="winners"></div><div id="zoneTitle" class="zone-title"></div><div class="grid" id="grid"></div><div id="bonus" class="bonus-zone" hidden></div><canvas class="canvas" id="cover" aria-label="刮奖区，移动手指刮开或使用下方揭晓按钮"></canvas></div><div id="pullFace" class="pull-face" hidden></div></div><div id="pullZone" class="pull-zone" hidden></div><div class="ticket-foot"><div><div class="barcode"></div><div class="serial" id="serial"></div></div><div class="simfoil">模拟核验区<br>SIM ONLY</div><div class="disclaimer">SIMULATION ONLY<br>仅模拟 · 不能提现</div></div><div id="ticketBack" class="ticket-back" hidden><div class="back-heading"><b>纸上乐</b><span>模拟即开票 · 背面</span></div><h4 id="backName"></h4><p id="backRule"></p><div class="back-lines"><p>票面值 <b id="backValue"></b>（模拟人民币）</p><p>模拟编号 <b id="backSerial"></b></p><p>本批次 100 本 × 100 张 · 按本配奖 · 无放回发出</p><p>全部揭晓后，交给模拟店员核验；以游戏内模拟结果为准。</p></div><div class="back-stamp">SIMULATION ONLY<br><small>非真实彩票 · 无法兑现</small></div></div></article><div class="controlHint" id="controlHint" aria-live="polite">1–8 选票 · Enter 领取 · V 翻面 · R 揭晓</div><div class="controls"><button id="buy" class="gold">领取本款模拟票</button><button id="tilt" disabled>立体查看</button><button id="flip" disabled>查看背面</button><button id="reveal" disabled>全部揭开</button><button id="settle" disabled>结算票券</button></div><div id="stock" class="stock-line"></div><div class="meter"><div id="progress" style="width:0"></div></div><div class="result" id="result" aria-live="polite">每轮 200 模拟元 · 按本配奖</div></div></div></section>
-<aside class="side"><section class="panel"><h3>余额 · 模拟人民币</h3><div class="balance" id="balance">¥200 <small>虚拟</small></div><details class="fold"><summary>本轮统计</summary><div class="stats"><div class="stat"><label>已领票数</label><b id="count">0</b></div><div class="stat"><label>有奖张数</label><b id="hits">0</b></div><div class="stat"><label>累计投入</label><b id="spent">0</b></div><div class="stat"><label>累计返还</label><b id="won">0</b></div><div class="stat"><label>模拟净损益</label><b id="net">0</b></div><div class="stat"><label>本轮返还率</label><b id="rate">—</b></div></div><button class="reset" id="reset">清空本轮模拟</button></details></section><section class="panel"><details><summary>票券记录</summary><div id="history" class="history small">还没有结算记录</div></details></section><section class="panel"><details><summary>模拟概率</summary><div class="small">每款模拟发行 100 本，每本 100 张，共 10,000 张。按本预先配奖，逐张无放回发出。普通本的基础返还为面值总额的 49% 或 59%（例如 ¥5 票一本 ¥500，基础返还 ¥245 或 ¥295）。另有少数本配有高额奖。此为游戏设定，不代表真实彩票。</div><div class="odds"><span>不中</span><b>70%</b><span>1 倍</span><b>18%</b><span>2 倍</span><b>8%</b><span>5 倍</span><b>3%</b><span>10 倍</span><b>0.9%</b><span>50 倍</span><b>0.09%</b><span>100 倍</span><b>0.01%</b></div><p class="small">全批返还率为 63.5%，有奖票占 30%。一本的模拟返还不代表其中任何一张的结果；长期模拟的净损益为负。非官方游戏，不提供购彩、充值或提现功能。</p></details></section></aside></main><div class="footer">非官方模拟 · 无真实充值、支付或兑奖 · <a href="credits.html" target="_blank" rel="noopener">素材许可</a></div><div id="coin" class="coin"><span>刮</span><canvas id="coin3d" aria-hidden="true"></canvas></div>
-<img id="supportHand" src="support-hand.webp" alt="" hidden><img id="tearHand" src="support-hand.webp" alt="" hidden><div id="handHud" hidden><div class="heldHud"><b>柜台 · 手持票</b><span id="handStock"></span><span id="handBalance"></span></div><button id="handGuide">指南</button><button id="handLedger">账本</button><button id="handRank">榜单</button><button id="handClose">放下票 / 返回柜台</button></div><section id="scanPanel" hidden role="status" aria-live="polite"><div class="scanCase"><div class="scanHeader"><span>模拟核验台</span><span id="scanLed" class="scanLed">核验中</span></div><div class="scanScreen"><div class="scanBeam"></div><div id="scanLine">正在读取模拟票号…</div><b id="scanSerial"></b><strong id="scanOutcome"></strong></div><div class="scanReceipt" id="scanReceipt">店员：请稍候，正在核对这张模拟票。</div></div></section><section id="ledger" hidden role="dialog" aria-modal="true" aria-label="模拟账本"><div class="ledgerCard"><h2>本轮模拟账本</h2><p>以下使用模拟人民币记账，无现实货币价值，不可充值或提现。</p><div class="ledgerGrid"><div><span>累计投入</span><b id="ledgerSpent">0</b></div><div><span>累计返还</span><b id="ledgerWon">0</b></div><div><span>净损益</span><b id="ledgerNet">0</b></div><div><span>当前余额</span><b id="ledgerBalance">200</b></div></div><p>本轮返还率 <b id="ledgerRate">—</b> · 完整批次理论返还率 <b>63.5%</b></p><div class="ledgerTrack"><i id="ledgerBar"></i></div><p>理论值来自游戏内固定奖级分布，并不代表真实彩票；单轮可能明显偏离。已领 <b id="ledgerCount">0</b> 张，结算有返还 <b id="ledgerHits">0</b> 张。</p><div class="ledgerRecent" id="ledgerRecent"></div><button id="ledgerClose">关闭账本</button></div></section><section id="guide" hidden role="dialog" aria-modal="true" aria-label="游戏操作指南"><div class="guideCard"><div class="guideTitle"><span>纸上乐 · V12</span><button id="guideClose" aria-label="关闭指南">×</button></div><h2>怎么玩</h2><div class="guideSteps"><div><b>01 · 进店</b><p>点击店招或快捷入口；WASD 移动，拖动转视角，E 互动，Esc 返回。</p></div><div><b>02 · 取票</b><p>选择一款模拟票。数字键1–8选择，Enter确认；领取时扣减对应模拟人民币。</p></div><div><b>03 · 刮或撕</b><p>刮票按住鼠标或手指移动。海外票先按 V 翻面，从右侧把纸盖往左撕；R 可一次揭开当前票面。</p></div><div><b>04 · 核验</b><p>全部揭晓后交给模拟店员，结果记入账本。不会产生真实资金交易。</p></div></div><button id="guideStart">知道了</button><button id="perfStart" class="perf-start">设备帧率检测（可选）</button></div></section><aside id="saveNotice" class="save-notice" role="status" hidden><span id="saveNoticeText"></span><button id="saveReload" hidden>刷新</button></aside><aside id="perfPanel" class="perf-panel" hidden aria-label="设备性能检测"><div><b>设备性能检测</b> <small id="perfElapsed"></small><button id="perfClose" aria-label="关闭性能检测">×</button></div><p id="perfViewport"></p><p>屏幕刷新：<span id="perfUi">采样中</span></p><p>3D 渲染间隔：<span id="perfScene">运动后采样</span></p><p>3D 提交用时 P95：<span id="perfCpu">待采样</span></p><p id="perfMode"></p><small>请走动或刮票至少10秒。静止时3D按需渲染，不代表持续帧率。</small></aside>
+<main class="layout"><section class="store"><div class="sign"><div><h2 id="storeTitle">运动主题彩票店</h2><div class="en" id="storeEn">SPORTS SCRATCH STUDIO</div></div><div class="register">模拟柜台<br>虚拟票券 · 非真实彩票</div></div><div class="desk"><div class="rack" id="rack"></div><div class="worktop"><div class="empty" id="empty"><strong>挑一张纸票</strong><p>从柜台选一款票，再用鼠标或手指<br>刮开票面银色涂层。</p></div><div id="scratchTools" hidden role="group" aria-label="选择刮票工具"><span class="toolTitle">刮票工具</span><button type="button" data-scratch-tool="coin" aria-pressed="true" title="Z：硬币 · 精细、小范围"><i class="tool-icon" aria-hidden="true"></i><b>硬币</b><small>小范围 · Z</small></button><button type="button" data-scratch-tool="scraper" aria-pressed="false" title="X：刮片 · 中范围"><i class="tool-icon" aria-hidden="true"></i><b>刮片</b><small>中范围 · X</small></button><button type="button" data-scratch-tool="card" aria-pressed="false" title="C：宽刮卡 · 大范围"><i class="tool-icon" aria-hidden="true"></i><b>宽刮卡</b><small>大范围 · C</small></button></div><article id="ticket" class="ticket" hidden><div class="ticket-front" id="ticketFront"><div class="ticket-head"><div class="ticket-brand" id="brand"></div><div class="ticket-title" id="name"></div><div class="ticket-price" id="face"></div><div style="font-size:12px" id="topPrize"></div></div><div class="ticket-info" id="rule"></div><div class="scratch-zone" id="zone"><div id="winners" class="winners"></div><div id="zoneTitle" class="zone-title"></div><div class="grid" id="grid"></div><div id="bonus" class="bonus-zone" hidden></div><canvas class="canvas" id="cover" aria-label="刮奖区，移动手指刮开或使用下方揭晓按钮"></canvas></div><div id="pullFace" class="pull-face" hidden></div></div><div id="pullZone" class="pull-zone" hidden></div><div class="ticket-foot"><div class="barcode" aria-hidden="true"></div><div class="simfoil">模拟核验区<br>SIM ONLY</div><div class="ticket-footer-right"><div class="disclaimer">SIMULATION ONLY<br>仅模拟 · 不能提现</div><div class="serial" id="serial" aria-label="模拟票号"></div></div></div><div id="ticketBack" class="ticket-back" hidden><div class="back-heading"><b>纸上乐</b><span>模拟即开票 · 背面</span></div><h4 id="backName"></h4><p id="backRule"></p><div class="back-lines"><p>票面值 <b id="backValue"></b>（模拟人民币）</p><p id="backBookInfo">本批次按本配奖 · 无放回发出</p><section class="printed-prize"><strong>模拟奖级对照表</strong><div id="backPrizeTiers" class="printed-prize-grid"></div><small>仅游戏模拟，各奖级金额以本票面值计算。</small></section><p>全部揭晓后，交给模拟店员核验；以游戏内模拟结果为准。</p></div><div class="back-stamp">SIMULATION ONLY<br><small>非真实彩票 · 无法兑现</small></div><div id="backSerial" class="serial back-serial" aria-label="模拟票号"></div></div></article><div class="controlHint" id="controlHint" aria-live="polite">1–8 选票 · Enter 领取 · V 翻面 · R 揭晓</div><div class="controls"><button id="buy" class="gold">领取本款模拟票</button><button id="tilt" disabled>立体查看</button><button id="flip" disabled>查看背面</button><button id="reveal" disabled>全部揭开</button><button id="settle" disabled>结算票券</button></div><div class="book-picker-row"><label for="bookPicker">选择票本</label><select id="bookPicker" aria-label="选择模拟票本"></select><small id="bookPickerNote"></small></div><div id="stock" class="stock-line"></div><div class="meter"><div id="progress" style="width:0"></div></div><div class="result" id="result" aria-live="polite">每轮 500 模拟元 · 按本配奖</div></div></div></section>
+<aside class="side"><section class="panel"><h3>余额 · 模拟人民币</h3><div class="balance" id="balance">¥500 <small>虚拟</small></div><details class="fold"><summary>本轮统计</summary><div class="stats"><div class="stat"><label>已领票数</label><b id="count">0</b></div><div class="stat"><label>有奖张数</label><b id="hits">0</b></div><div class="stat"><label>累计投入</label><b id="spent">0</b></div><div class="stat"><label>累计返还</label><b id="won">0</b></div><div class="stat"><label>模拟净损益</label><b id="net">0</b></div><div class="stat"><label>本轮返还率</label><b id="rate">—</b></div></div><button class="reset" id="reset">清空本轮模拟</button></details></section><section class="panel"><details><summary>票券记录</summary><div id="history" class="history small">还没有结算记录</div></details></section><section class="panel"><details><summary>模拟概率</summary><div class="small">新批次每款 10,000 张，2/3/5 模拟元票每本100张、10元50张、20元25张、30/50元20张（参照现实包装的仿真设定，非官方统一规格）。各本预配奖并无放回发出；已领库存不会因换本而恢复。普通奖级在整批中均衡分配，另有10本配高额模拟奖。旧批次保留既有规格与库存，中奖结果不因换本改变。</div><div id="prizeTierTitle" class="small"></div><div class="odds" id="selectedPrizeTiers"></div><p class="small">全批返还率为 63.5%，有奖票占 30%。一本的模拟返还不代表其中任何一张的结果；长期模拟的净损益为负。非官方游戏，不提供购彩、充值或提现功能。</p></details></section></aside></main><div class="footer">非官方模拟 · 无真实充值、支付或兑奖 · <a href="credits.html" target="_blank" rel="noopener">素材许可</a></div><div id="coin" class="coin" data-tool="coin" aria-hidden="true"><span class="scratchFallback"></span><canvas id="coin3d" aria-hidden="true"></canvas><i class="toolContact"></i></div>
+<img id="supportHand" src="support-hand.webp" alt="" hidden><img id="tearHand" src="support-hand.webp" alt="" hidden><div id="handHud" hidden><div class="heldHud"><b>柜台 · 手持票</b><span id="handStock"></span><span id="handBalance"></span></div><button id="handGuide">指南</button><button id="handLedger">账本</button><button id="handRank">榜单</button><button id="handClose">放下票 / 返回柜台</button></div><section id="scanPanel" hidden role="status" aria-live="polite"><div class="scanCase"><div class="scanHeader"><span>模拟核验台</span><span id="scanLed" class="scanLed">核验中</span></div><div class="scanScreen"><div class="scanBeam"></div><div id="scanLine">正在读取模拟票号…</div><b id="scanSerial"></b><strong id="scanOutcome"></strong></div><div class="scanReceipt" id="scanReceipt">店员：请稍候，正在核对这张模拟票。</div></div></section><section id="ledger" hidden role="dialog" aria-modal="true" aria-label="模拟账本"><div class="ledgerCard"><h2>本轮模拟账本</h2><p>以下使用模拟人民币记账，无现实货币价值，不可充值或提现。</p><div class="ledgerGrid"><div><span>累计投入</span><b id="ledgerSpent">0</b></div><div><span>累计返还</span><b id="ledgerWon">0</b></div><div><span>净损益</span><b id="ledgerNet">0</b></div><div><span>当前余额</span><b id="ledgerBalance">200</b></div></div><p>本轮返还率 <b id="ledgerRate">—</b> · 完整批次理论返还率 <b>63.5%</b></p><div class="ledgerTrack"><i id="ledgerBar"></i></div><p>理论值来自游戏内固定奖级分布，并不代表真实彩票；单轮可能明显偏离。已领 <b id="ledgerCount">0</b> 张，结算有返还 <b id="ledgerHits">0</b> 张。</p><div class="ledgerRecent" id="ledgerRecent"></div><button id="ledgerClose">关闭账本</button></div></section><section id="guide" hidden role="dialog" aria-modal="true" aria-label="游戏操作指南"><div class="guideCard"><div class="guideTitle"><span>纸上乐 · V12</span><button id="guideClose" aria-label="关闭指南">×</button></div><h2>怎么玩</h2><div class="guideSteps"><div><b>01 · 进店</b><p>点击店招或快捷入口；WASD 移动，拖动转视角，E 互动，Esc 返回。</p></div><div><b>02 · 取票</b><p>选择一款模拟票，再选本号。数字键1–8选票、Enter领取；结算后可切换未领完的其他本，旧本库存不重置。</p></div><div><b>03 · 刮或撕</b><p>刮票按住鼠标或手指移动。海外票先按 V 翻面，从右侧把纸盖往左撕；R 可一次揭开当前票面。</p></div><div><b>04 · 核验</b><p>全部揭晓后交给模拟店员，结果记入账本。不会产生真实资金交易。</p></div></div><button id="guideStart">知道了</button><button id="perfStart" class="perf-start">设备帧率检测（可选）</button></div></section><aside id="saveNotice" class="save-notice" role="status" hidden><span id="saveNoticeText"></span><button id="saveReload" hidden>刷新</button></aside><aside id="perfPanel" class="perf-panel" hidden aria-label="设备性能检测"><div><b>设备性能检测</b> <small id="perfElapsed"></small><button id="perfClose" aria-label="关闭性能检测">×</button></div><p id="perfViewport"></p><p>屏幕刷新：<span id="perfUi">采样中</span></p><p>3D 渲染间隔：<span id="perfScene">运动后采样</span></p><p>3D 提交用时 P95：<span id="perfCpu">待采样</span></p><p id="perfMode"></p><small>请走动或刮票至少10秒。静止时3D按需渲染，不代表持续帧率。</small></aside>
 <script>
+/* Shared visual and physical scratch footprints. Coordinates are CSS pixels, not backing-store pixels. */
+(function(root){
+ "use strict";
+ const tools=Object.freeze({
+  coin:Object.freeze({id:"coin",name:"硬币",size:"小范围",width:24,height:17,angle:-.59,shape:"ellipse",edgeRadius:8.5,step:3.25}),
+  scraper:Object.freeze({id:"scraper",name:"刮片",size:"中范围",width:36,height:22,angle:-.59,shape:"rounded",edgeRadius:7,step:4.5}),
+  card:Object.freeze({id:"card",name:"宽刮卡",size:"大范围",width:56,height:30,angle:-.59,shape:"rounded",edgeRadius:6,step:6})
+ });
+ const validId=id=>Object.hasOwn(tools,id)?id:"coin";
+ function metrics(id,screenWidth){
+  const profile=tools[validId(id)],factor=screenWidth<=640?.775:1;
+  return {...profile,width:profile.width*factor,height:profile.height*factor,edgeRadius:profile.edgeRadius*factor,step:profile.step*factor};
+ }
+ function inBounds(p,w,h){return p.x>=0&&p.y>=0&&p.x<=w&&p.y<=h}
+ // Called only if the segment starts inside. Clip a captured pointer at the page edge,
+ // then break the stroke; re-entering won't erase a diagonal across the ticket.
+ function clippedEnd(start,end,w,h){
+  if(inBounds(end,w,h))return end;
+  let f=1,dx=end.x-start.x,dy=end.y-start.y;
+  if(dx>0)f=Math.min(f,(w-start.x)/dx);else if(dx<0)f=Math.min(f,-start.x/dx);
+  if(dy>0)f=Math.min(f,(h-start.y)/dy);else if(dy<0)f=Math.min(f,-start.y/dy);
+  f=Math.max(0,Math.min(1,f));
+  return {x:Math.max(0,Math.min(w,start.x+f*dx)),y:Math.max(0,Math.min(h,start.y+f*dy))};
+ }
+ function planStroke(last,end,w,h){
+  if(inBounds(end,w,h))return {start:last&&inBounds(last,w,h)?last:end,end,continueAt:end};
+  if(!last||!inBounds(last,w,h))return null;
+  return {start:last,end:clippedEnd(last,end,w,h),continueAt:null};
+ }
+ // The canvas already contains only opaque scratch pads; destination-out leaves the printed
+ // paper, rules, result engine, and surrounding UI untouched. Retains fine ragged foil edges.
+ function erase(ctx,stroke,profile,sx,sy){
+  const {start,end}=stroke,dx=end.x-start.x,dy=end.y-start.y,dist=Math.hypot(dx,dy),n=Math.min(800,Math.max(1,Math.ceil(dist/profile.step)));
+  const hw=profile.width/2,hh=profile.height/2;
+  ctx.save();ctx.setTransform(sx,0,0,sy,0,0);ctx.globalCompositeOperation="destination-out";ctx.fillStyle="#000";
+  for(let i=0;i<=(dist>.01?n:0);i++){
+   const t=i/n,x=start.x+dx*t,y=start.y+dy*t;
+   const hash=Math.sin(Math.floor(x)*12.9898+Math.floor(y)*78.233)*43758.5453,g=hash-Math.floor(hash),j=(g-.5)*1.6;
+   ctx.save();ctx.translate(x,y);ctx.rotate(profile.angle);
+   ctx.beginPath();
+   if(profile.shape==="ellipse")ctx.ellipse(0,0,hw+j,hh+j*.3,0,0,Math.PI*2);
+   else ctx.roundRect(-hw-j,-hh-j*.3,2*(hw+j),2*(hh+j*.3),Math.max(1,Math.min(profile.edgeRadius,hh-1)));
+   ctx.fill();
+   // Tiny separated chips around the footprint; do not increase the primary range.
+   ctx.globalAlpha=.45;
+   for(let k=0;k<3;k++){const a=k*2.094+g*2*Math.PI;ctx.beginPath();ctx.ellipse(Math.cos(a)*(hw-.6),Math.sin(a)*(hh-.5),.7,.5,0,0,2*Math.PI);ctx.fill()}
+   ctx.restore();
+  }
+  ctx.restore();
+  const margin=Math.hypot(hw,hh)+2;
+  return {low:(Math.min(start.y,end.y)-margin)*sy,high:(Math.max(start.y,end.y)+margin)*sy,distance:dist};
+ }
+ root.paperScratchTools=Object.freeze({tools,validId,metrics,inBounds,clippedEnd,planStroke,erase});
+})(typeof window!=="undefined"?window:globalThis);
+
+</script><script>
 const $=id=>document.getElementById(id), C=$("cover"),ctx=C.getContext("2d",{willReadFrequently:true}), win=$("winners");
 const templates={"sport":[{"id":"s6","name":"闪电冲刺","cost":2,"kind":"cash","desc":"找金额 · 5 格","rule":"刮开5格，出现“¥”金额即获得所示模拟金额。"},{"id":"s3","name":"起跑瞬间","cost":5,"kind":"higher","desc":"比大小 · 4 局","rule":"刮开4局号码；每局我的分数大于对手分数，获得该局奖金。"},{"id":"s1","name":"破风冲线","cost":10,"kind":"number","desc":"对号码 · 8 个","rule":"任一我的号码与中奖号码相同，即获得该号码对应奖金。"},{"id":"s7","name":"极速加倍","cost":10,"kind":"multiplier","desc":"对号码与倍数 · 10 格","rule":"我的号码与中奖号码相同，得对应奖金；出现2倍、5倍或10倍，得对应奖金的相应倍数。"},{"id":"s2","name":"巅峰球场","cost":20,"kind":"icon","desc":"对图符 · 12 个","rule":"我的图符与中奖图符相同，获得下方对应奖金。"},{"id":"s8","name":"双星对决","cost":20,"kind":"pair","desc":"成对图符 · 6 局","rule":"每局两个图符相同，获得右侧对应模拟奖金。"},{"id":"s4","name":"绝杀21","cost":30,"kind":"sum","desc":"数字相加 · 4 局","rule":"每局刮开两个数字，若两数之和等于21，赢该局对应奖金。"},{"id":"s5","name":"冠军之路","cost":50,"kind":"row","desc":"三同图符 · 4 局","rule":"每局三个图符完全相同，获得右侧对应奖金。"}],"welfare":[{"id":"w6","name":"好运福签","cost":2,"kind":"pair","desc":"成对图符 · 6 局","rule":"每局两个图符相同，获得右侧对应模拟奖金。"},{"id":"w3","name":"锦鲤报喜","cost":5,"kind":"find","desc":"寻找锦鲤 · 8 格","rule":"刮开游戏区，任意一格出现“锦鲤”，获得该格对应奖金。"},{"id":"w1","name":"福气满堂","cost":10,"kind":"triple","desc":"三同金额 · 12 格","rule":"刮开全部金额；出现三个相同金额，获得该金额。"},{"id":"w7","name":"金元宝翻倍","cost":10,"kind":"multiplier","desc":"对号码与倍数 · 10 格","rule":"号码与中奖号码相同，获得对应奖金；出现2倍、5倍或10倍，得对应奖金的相应倍数。"},{"id":"w4","name":"熊猫福运","cost":20,"kind":"higher","desc":"比大小 · 4 局","rule":"每局我的号码大于幸运对手号码，获得该局奖金。"},{"id":"w2","name":"金运连线","cost":30,"kind":"row","desc":"三同连线 · 4 局","rule":"每局三个图符相同，获得右侧对应奖金。"},{"id":"w8","name":"福运九宫","cost":30,"kind":"grid9","desc":"九宫连线 · 9 格","rule":"横、竖或斜任一条线上三个图符相同，获得下方整票模拟奖金；不重复累加。"},{"id":"w5","name":"花开富贵","cost":50,"kind":"sum","desc":"数字相加 · 4 局","rule":"每局两个数字的和恰好为21，赢该局对应奖金。"}]};
 templates.intl=[
@@ -90,46 +196,141 @@ const symbolSets={intl:["幸运七","金铃","樱桃","金币","皇冠","幸运�
 const printLayout={cash:[5,5,0,0],higher:[12,3,0,0],number:[8,4,2,1],multiplier:[10,5,2,0],icon:[12,3,1,1],pair:[18,3,0,0],sum:[12,3,0,0],row:[16,4,0,0],find:[8,4,0,0],triple:[12,4,0,0],grid9:[9,3,0,1]};
 function ticketLayout(product){if(product.kind==="pull")return {count:product.rows,cols:1,targets:0,extra:0,rows:product.rows};const [count,cols,targets,extra]=printLayout[product.kind]||[8,4,0,0];return {count,cols,targets,extra,rows:Math.ceil(count/cols)}}
 let rankedMode=false,rankedVersion=0;
-const fresh=()=>({balance:200,count:0,hits:0,spent:0,won:0,history:[],pending:null,printRuns:{}});let state;try{state=JSON.parse(localStorage.getItem("paper-scratch-v1"))||fresh()}catch{state=fresh()}
+const fresh=()=>({balance:500,count:0,hits:0,spent:0,won:0,history:[],pending:null,printRuns:{}});let state;try{state=JSON.parse(localStorage.getItem("paper-scratch-v1"))||fresh()}catch{state=fresh()}
 if(!state.printRuns||typeof state.printRuns!=="object")state.printRuns={};
-const initialPool=[7000,1800,800,300,90,9,1], BOOK_SIZE=100, BOOK_COUNT=100, BOOK_SERIES=2;
-function inventory(t){if(rankedMode)return state.printRuns?.[t.id]||{issued:0};const old=state.printRuns[t.id];if(old?.series===BOOK_SERIES)return old;
- // Start the new series without modifying any issued/pending ticket or the ledger.
- return state.printRuns[t.id]={series:BOOK_SERIES,retiredIssued:Number(old?.issued)||0,counts:initialPool.slice(),issued:0,bookPlan:null,active:null};
+function random(){const a=new Uint32Array(1);globalThis.crypto.getRandomValues(a);return a[0]/4294967296;}
+// Simulated packaging: varying ticket counts, all batches contain 10,000 tickets.
+const INITIAL_POOL=[7000,1800,800,300,90,9,1], BATCH_SIZE=10000, BOOK_SERIES=3;
+const bookSizeFor=t=>({2:100,3:100,5:100,10:50,20:25,30:20,50:20}[t.cost]||100);
+const sumCounts=a=>a.reduce((n,v)=>n+v,0);
+function oldBookCounts(code){const ten=code%2,high=Math.floor(code/2);return [71-ten-(high>0?1:0),18,8,3,ten,high===1?1:0,high===2?1:0]}
+function oldPlan(){const tens=shuffle([...Array(90).fill(1),...Array(10).fill(0)]),extras=shuffle([...Array(90).fill(0),...Array(9).fill(1),2]);return tens.map((ten,i)=>ten+extras[i]*2);}
+// Balanced base allocations without repeated prizes or exposing per-book prize counts.
+// Exact tier counts per batch; distribute large ordinary prizes first to low-payout books.
+function makeBookPlan(size){
+ const count=BATCH_SIZE/size, plan=Array.from({length:count},()=>[size,0,0,0,0,0,0]), totals=Array(count).fill(0), order=shuffle(Array.from({length:count},(_,i)=>i)), heap=order.slice(), tie=Array(count);
+ order.forEach((v,k)=>tie[v]=k);const better=(a,b)=>totals[a]<totals[b]||(totals[a]===totals[b]&&tie[a]<tie[b]);
+ function down(i){for(;;){let m=i,l=i*2+1,r=l+1;if(l<heap.length&&better(heap[l],heap[m]))m=l;if(r<heap.length&&better(heap[r],heap[m]))m=r;if(m===i)return;[heap[i],heap[m]]=[heap[m],heap[i]];i=m}}
+ // Heap is already sorted by randomized tie order when all totals are zero.
+ for(let tier=4;tier>=1;tier--)for(let j=0;j<INITIAL_POOL[tier];j++){
+  const b=heap[0];if(plan[b][0]<=0)throw new Error("模拟配奖容量不足");plan[b][0]--;plan[b][tier]++;totals[b]+=multipliers[tier];down(0);
+ }
+ // Ten distinct books receive rare prizes; random book positions independent of ordinary allocation.
+ const bonusBooks=shuffle(order.slice());for(let i=0;i<10;i++){const b=bonusBooks[i];if(plan[b][0]<=0)throw new Error("模拟配奖容量不足");plan[b][0]--;plan[b][i===9?6:5]++}
+ return plan;
 }
-function remaining(t){return Math.max(0,BOOK_SIZE*BOOK_COUNT-inventory(t).issued)}
-function makeBookPlan(){
- const tens=shuffle([...Array(90).fill(1),...Array(10).fill(0)]);
- const extras=shuffle([...Array(90).fill(0),...Array(9).fill(1),2]);
- return tens.map((ten,i)=>ten+extras[i]*2);
+function makeRun(t){const size=bookSizeFor(t);return {series:BOOK_SERIES,issued:0,bookSize:size,bookCount:BATCH_SIZE/size,bookPlan:null,books:{}}}
+function migrateRun(old,t){
+ if(old?.series===BOOK_SERIES)return old;
+ const run=makeRun(t);
+ if(old?.series===2&&Number.isInteger(old.issued)&&old.issued>0&&old.issued<=BATCH_SIZE){
+  // Keep the original 100-card books, existing plan and exact partial-book counts.
+  const legacy={series:2,issued:old.issued,bookSize:100,bookCount:100,bookPlan:old.bookPlan,books:{}};
+  if(!Array.isArray(legacy.bookPlan)||legacy.bookPlan.length!==100)throw new Error("旧批次计划缺失，未覆盖原存档");
+  const full=Math.floor(old.issued/100),partial=old.issued%100;
+  for(let i=1;i<=full;i++)legacy.books[i]={issued:100,counts:[0,0,0,0,0,0,0]};
+  if(partial){if(!old.active||old.active.index!==full||!Array.isArray(old.active.counts)||sumCounts(old.active.counts)!==100-partial)throw new Error("旧本库存记录不完整，未覆盖原存档");legacy.books[full+1]={issued:partial,counts:old.active.counts.slice()}}
+  run.legacy=legacy;
+ }
+
+ // A still-existing pre-series-2 flat pool had no encoded award allocation per book.
+ // Repack only its *remaining* prizes into 100-ticket old books; prior numbers remain spent.
+ if(old&&old.series!==2&&Number.isInteger(old.issued)&&old.issued>0&&old.issued<=BATCH_SIZE&&Array.isArray(old.counts)&&old.counts.length===7&&old.counts.every(x=>Number.isSafeInteger(x)&&x>=0)&&sumCounts(old.counts)===BATCH_SIZE-old.issued){
+  const prior={series:1,issued:old.issued,bookSize:100,bookCount:100,bookPlan:Array.from({length:100},()=>Array(7).fill(0)),books:{}};
+  const flat=shuffle(old.counts.flatMap((count,tier)=>Array(count).fill(tier)));
+  for(let pos=old.issued;pos<BATCH_SIZE;pos++)prior.bookPlan[Math.floor(pos/100)][flat[pos-old.issued]]++;
+  for(let i=1;i<=Math.floor(old.issued/100);i++)prior.books[i]={issued:100,counts:Array(7).fill(0)};
+  if(old.issued%100){const i=Math.floor(old.issued/100);prior.books[i+1]={issued:old.issued%100,counts:prior.bookPlan[i].slice()}}
+  run.older=prior;
+ }
+ if(old?.retiredIssued||old?.issued&&old.series!==2)run.retiredIssued=Number(old.retiredIssued||old.issued)||0;
+ return run;
 }
-function bookCounts(code){
- const ten=code%2,high=Math.floor(code/2),b=[71-ten-(high>0?1:0),18,8,3,ten,high===1?1:0,high===2?1:0];
- return b;
+function sanitizeSeries(run){
+ return {series:run.series,issued:run.issued,bookSize:run.bookSize,bookCount:run.bookCount,used:Object.fromEntries(Object.entries(run.books||{}).filter(([,b])=>b.issued>0).map(([n,b])=>[n,b.issued]))};
 }
-function drawFromBook(t){
- const run=inventory(t),total=remaining(t);if(!total)throw Error("本批次已领完");
- if(!run.bookPlan)run.bookPlan=makeBookPlan();
- const book=Math.floor(run.issued/BOOK_SIZE);
- if(!run.active||run.active.index!==book)run.active={index:book,counts:bookCounts(run.bookPlan[book])};
- const counts=run.active.counts,n=counts.reduce((a,b)=>a+b,0);let r=Math.floor(Math.random()*n),i=0;
- for(;i<counts.length-1;i++){if(r<counts[i])break;r-=counts[i]}
- counts[i]--;run.counts[i]--;run.issued++;
- return {mult:multipliers[i],number:run.issued,remaining:total-1,series:BOOK_SERIES,book:book+1,position:(run.issued-1)%BOOK_SIZE+1};
+function publicRun(run){const out=sanitizeSeries(run);if(run.legacy)out.legacy=sanitizeSeries(run.legacy);if(run.older)out.older=sanitizeSeries(run.older);return out}
+function availableSeries(run){return [run,...(run.legacy?[run.legacy]:[]),...(run.older?[run.older]:[])]}
+function keyParts(key){const m=/^([123]):([1-9][0-9]{0,2})$/.exec(String(key));if(!m)return null;return [Number(m[1]),Number(m[2])]}
+function bookInfo(run,key){const parts=keyParts(key);if(!parts)return null;const r=availableSeries(run).find(x=>x.series===parts[0]),book=parts[1];if(!r||book>r.bookCount)return null;const used=r.used?.[book]??r.books?.[book]?.issued??0;return {key,series:r.series,book,size:r.bookSize,used,remaining:Math.max(0,r.bookSize-used)}}
+function defaultBook(run){for(const r of availableSeries(run))for(let i=1;i<=r.bookCount;i++){const key=r.series+":"+i;if(bookInfo(run,key)?.remaining>0)return key}return null}
+// Each numbered book receives a persisted seed when its series is first issued.
+// This fixes its future ticket order independently of which other books are visited.
+function seededOrder(counts,seed){
+ let x=seed>>>0;
+ const r=()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296};
+ const a=counts.flatMap((n,tier)=>Array(n).fill(tier));for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
 }
-function bookStatus(t){const n=remaining(t);if(!n)return "本批已领完";const i=BOOK_SIZE*BOOK_COUNT-n;return "第 "+(Math.floor(i/BOOK_SIZE)+1)+" 本 · 余 "+(BOOK_SIZE-i%BOOK_SIZE)+" 张";}
+function drawBookRun(run,key){
+ const picked=key?bookInfo(run,key):bookInfo(run,defaultBook(run));if(!picked||picked.remaining<=0)throw new Error("所选本已领完或编号不正确");
+ const r=availableSeries(run).find(x=>x.series===picked.series);if(!r.bookPlan)r.bookPlan=r.series===2?oldPlan():makeBookPlan(r.bookSize);if(!r.bookSeeds)r.bookSeeds=Array.from({length:r.bookCount},()=>Math.floor(random()*4294967296));
+ const b=r.books[picked.book]??(r.books[picked.book]={issued:0,counts:r.series===2?oldBookCounts(r.bookPlan[picked.book-1]):r.bookPlan[picked.book-1].slice()});
+ const n=sumCounts(b.counts);if(n!==picked.remaining)throw new Error("模拟库存不一致，未覆盖原存档");
+ if(!b.order)b.order=seededOrder(b.counts,r.bookSeeds[picked.book-1]);if(b.order.length!==n)throw new Error("模拟票本顺序不一致，未覆盖原存档");const i=b.order.shift();if(!Number.isInteger(i)||i<0||i>=b.counts.length||b.counts[i]<=0)throw new Error("模拟票本顺序不一致，未覆盖原存档");
+ b.counts[i]--;b.issued++;r.issued++;
+ return {mult:multipliers[i],number:r.issued,remaining:r.bookSize-b.issued,series:r.series,book:picked.book,position:b.issued,bookSize:r.bookSize};
+}
+
+
+// Book choice is UI-only; the consumed tickets and per-book inventory are committed with the same save as a purchase.
+const bookChoices={};
+function inventory(t){
+ if(rankedMode){
+  const r=state.printRuns?.[t.id];
+  if(state.bookSchema===3)return r||publicRun(makeRun(t));
+  // During staggered deployment, old online API still issues its old sequential books.
+  const issued=Number(r?.issued)||0,used={};for(let i=1;i<=Math.floor(issued/100);i++)used[i]=100;if(issued%100)used[Math.floor(issued/100)+1]=issued%100;
+  return {series:2,issued,bookSize:100,bookCount:100,used};
+ }
+ const old=state.printRuns[t.id];
+ // Preview availability without doing an irreversible write; migration occurs only in the purchase transaction.
+ return state.printRuns[t.id]=migrateRun(old,t);
+}
+function selectedBookKey(t){
+ const run=inventory(t);
+ const k=bookChoices[t.id],b=bookInfo(run,k);
+ if(ticket&&!ticket.done&&ticket.product.id===t.id&&b)return k;
+ if(b?.remaining>0)return k;
+ if(rankedMode&&state.bookSchema!==3)return defaultBook(run);
+ return bookChoices[t.id]=defaultBook(run);
+}
+function remaining(t){const run=inventory(t),b=bookInfo(run,selectedBookKey(t));return b?.remaining||0}
+function drawFromBook(t,key=selectedBookKey(t)){
+ const run=migrateRun(state.printRuns[t.id],t);state.printRuns[t.id]=run;
+ return drawBookRun(run,key);
+}
+function bookStatus(t){const run=inventory(t),b=bookInfo(run,selectedBookKey(t));return b?("B"+b.series+" · "+String(b.book).padStart(3,"0")+" 本 · 余 "+b.remaining+" / "+b.size+" 张"):"所有本已领完"}
+function renderBookPicker(t){
+ const sel=$("bookPicker");if(!sel)return;
+ const run=inventory(t),k=selectedBookKey(t);
+ const opts=availableSeries(run).map(r=>[r.series,r.bookSize,r.bookCount,r.used||Object.fromEntries(Object.entries(r.books||{}).map(([n,b])=>[n,b.issued]))]);
+ const signature=JSON.stringify([t.id,opts,k]);if(sel.dataset.signature!==signature){
+  const groups=availableSeries(run).map(r=>{const g=document.createElement("optgroup");g.label=(r.series===3?"新批次 · 仿真 "+r.bookSize+" 张/本":"旧批次 B"+r.series+" · 保留原库存");for(let i=1;i<=r.bookCount;i++){const info=bookInfo(run,r.series+":"+i),option=document.createElement("option");option.value=info.key;option.textContent="B"+r.series+"-"+String(i).padStart(3,"0")+" · 余 "+info.remaining+"/"+info.size+" 张";option.disabled=info.remaining===0;g.append(option)}return g});
+  sel.replaceChildren(...groups);if(k)sel.value=k;else sel.selectedIndex=-1;sel.dataset.signature=signature;
+ }
+ const locked=staleState||transactionBusy||!!(ticket&&!ticket.done)||!k;
+ const oldRank=rankedMode&&state.bookSchema!==3;
+ sel.disabled=locked||oldRank;sel.closest(".book-picker-row").dataset.held=String(!!(ticket&&!ticket.done));
+ $("bookPickerNote").textContent=oldRank?"在线分册接口暂未升级":ticket&&!ticket.done?"先结算手中票才可换本":"任选一本继续领票；已领张数不会重置";
+}
+function changeBook(key){
+ if(staleState||transactionBusy||ticket&&!ticket.done||rankedMode&&state.bookSchema!==3)return;
+ const b=bookInfo(inventory(selected),key);if(!b||b.remaining<=0)return;
+ bookChoices[selected.id]=key;if(ticket?.done)selectProduct(selected);else update();$("result").textContent="切换至 B"+b.series+"-"+String(b.book).padStart(3,"0")+" · "+b.remaining+" 张剩余（模拟）";
+}
+function noteHeldBook(t){const m=/-B([123])-(\d{3})-(\d{2,3})$/.exec(t.serial||"");if(m)bookChoices[t.product.id]=Number(m[1])+":"+Number(m[2])}
 
 let pullBack=false;let shop="sport", selected=templates.sport[0], ticket=state.pending, inspected=false, down=false,last=null, percent=0, finished=false, frame=0, maskReady=false, initialOpaque=1, backFace=false, scanning=false;
 const saveKey="paper-scratch-v1";let diskRevision=Number.isSafeInteger(state.revision)?state.revision:0,staleState=false,transactionBusy=false,volatileStorage=false,maskRestoring=false;
 let storedAtStart=false;try{storedAtStart=localStorage.getItem(saveKey)!==null}catch{volatileStorage=true}
 function noticeSave(msg,reload=false){$("saveNoticeText").textContent=msg;$("saveNotice").hidden=false;$("saveReload").hidden=!reload}
-function markStale(){if(staleState)return;staleState=true;clearTearHand();handDuringScratch=false;down=false;last=null;$("coin").classList.remove("on");noticeSave("另一标签页已更新模拟账本，为防重复领取或结算，请刷新后继续。",true);update()}
+function markStale(){if(staleState)return;staleState=true;if(typeof endScratchStroke==="function")endScratchStroke();clearTearHand();handDuringScratch=false;down=false;last=null;$("coin").classList.remove("on");noticeSave("另一标签页已更新模拟账本，为防重复领取或结算，请刷新后继续。",true);update()}
 function canWrite(){if(staleState)return false;if(rankedMode)return true;if(volatileStorage)return true;try{const raw=localStorage.getItem(saveKey),latest=raw?JSON.parse(raw):null,rev=Number.isSafeInteger(latest?.revision)?latest.revision:0;if(rev!==diskRevision||(!raw&&storedAtStart)){markStale();return false}return true}catch{noticeSave("存档无法读取。请刷新后重试，原记录未被覆盖。",true);return false}}
 function save(){if(!canWrite())return false;if(rankedMode){if(typeof persistRankedView==="function")persistRankedView();return true;}if(volatileStorage)return true;const before=state.revision;state.revision=diskRevision+1;try{localStorage.setItem(saveKey,JSON.stringify(state));diskRevision=state.revision;storedAtStart=true;return true}catch{if(before===undefined)delete state.revision;else state.revision=before;if(!storedAtStart){volatileStorage=true;noticeSave("浏览器无法保存记录；当前仅临时试玩，刷新可能丢失记录。");return true}noticeSave("模拟账本保存失败，本地记录未被覆盖；请释放浏览器存储空间后重试。");return false}}
 async function gameTransaction(fn){if(transactionBusy||staleState)return false;transactionBusy=true;update();try{const run=()=>canWrite()?fn():false;if(navigator.locks?.request&&!volatileStorage)return await navigator.locks.request("paper-scratch-ledger-v1",{mode:"exclusive"},run);return run()}catch(e){console.warn("ledger transaction",e);noticeSave("本次模拟操作未完成，请重试。");return false}finally{transactionBusy=false;update()}}
 
 
-function createTicket(t){let printed=drawFromBook(t),mult=printed.mult,prize=t.cost*mult,cells=[],targets=[],n;const symbols=symbolSets[shop];const totalPrize=prize, hasBonus=t.kind==="number"||t.kind==="icon", bonusWin=hasBonus&&prize>0&&Math.random()<.23, bonusAmount=bonusWin?prize:t.cost*5;if(bonusWin)prize=0;
+function createTicket(t,key){let printed=drawFromBook(t,key),mult=printed.mult,prize=t.cost*mult,cells=[],targets=[],n;const symbols=symbolSets[shop];const totalPrize=prize, hasBonus=t.kind==="number"||t.kind==="icon", bonusWin=hasBonus&&prize>0&&Math.random()<.23, bonusAmount=bonusWin?prize:t.cost*5;if(bonusWin)prize=0;
 const randomAmount=()=>t.cost*choice([1,2,3,5,8,10,20,50,100]);
 if(t.kind==="number"){targets=unique(2);n=unique(8,targets);let at=prize?Math.floor(Math.random()*8):-1;cells=n.map((v,i)=>({v:String(i===at?choice(targets):v).padStart(2,"0"),amount:i===at?prize:randomAmount(),hit:i===at}));}
 if(t.kind==="icon"){targets=[choice(symbols)];let at=prize?Math.floor(Math.random()*12):-1;cells=Array.from({length:12},(_,i)=>({v:i===at?targets[0]:choice(symbols.filter(s=>s!==targets[0])),amount:i===at?prize:randomAmount(),hit:i===at}));}
@@ -142,7 +343,7 @@ if(t.kind==="cash"){let at=prize?Math.floor(Math.random()*5):-1;cells=Array.from
 if(t.kind==="multiplier"){targets=unique(2);let numbers=unique(10,targets),at=prize?Math.floor(Math.random()*10):-1,eligible=[2,5,10].filter(x=>prize&&prize%x===0),factor=eligible.length&&Math.random()<.55?choice(eligible):1;cells=numbers.map((v,i)=>({v:i===at?(factor===1?String(choice(targets)).padStart(2,"0"):factor+"倍"):String(v).padStart(2,"0"),amount:i===at?prize/factor:randomAmount(),hit:i===at}));}
 if(t.kind==="pair"){let at=prize?Math.floor(Math.random()*6):-1;for(let i=0;i<6;i++){let a=choice(symbols),hit=i===at;cells.push({v:a,hit},{v:hit?a:choice(symbols.filter(x=>x!==a)),hit},{v:String(hit?prize:randomAmount()),label:"模拟元",hit});}}
 if(t.kind==="grid9"){let line=prize?choice([[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]):[],match=choice(symbols),pool=shuffle(symbols.filter(x=>x!==match));cells=Array.from({length:9},(_,i)=>({v:line.includes(i)?match:pool.pop(),hit:line.includes(i)}));cells.push({v:String(prize||randomAmount()),label:"模拟元",hit:!!prize});}
-return {product:t,shop,prize:totalPrize,cells,targets,bonus:hasBonus?{hit:bonusWin,amount:bonusAmount}:null,serial:"SIM-"+t.id.toUpperCase()+"-B"+printed.series+"-"+String(printed.book).padStart(3,"0")+"-"+String(printed.position).padStart(2,"0"),book:printed.book,bookPosition:printed.position,done:false,...(t.kind==="pull"?{openTabs:[],pullProgress:Array(t.rows).fill(0)}:{})};}
+return {product:t,shop,prize:totalPrize,cells,targets,bonus:hasBonus?{hit:bonusWin,amount:bonusAmount}:null,serial:"SIM-"+t.id.toUpperCase()+"-B"+printed.series+"-"+String(printed.book).padStart(3,"0")+"-"+String(printed.position).padStart(2,"0"),book:printed.book,bookPosition:printed.position,bookSize:printed.bookSize,bookSeries:printed.series,done:false,...(t.kind==="pull"?{openTabs:[],pullProgress:Array(t.rows).fill(0)}:{})};}
 function showShop(s){shop=s;document.body.dataset.shop=s;document.querySelector(".desk").scrollTop=0;document.querySelector(".store").scrollTop=0;$("sport").classList.toggle("sel",s==="sport");$("welfare").classList.toggle("sel",s==="welfare");$("intl").classList.toggle("sel",s==="intl");$("storeTitle").textContent=s==="sport"?"运动主题彩票店":s==="intl"?"海外即开票店 · PULL-TABS":"公益主题彩票店";$("storeEn").textContent=s==="sport"?"SPORTS SCRATCH STUDIO":s==="intl"?"BREAK OPEN TICKET CLUB":"WELFARE SCRATCH STUDIO";$("empty").innerHTML=s==="intl"?"<strong>挑一张撕拉票</strong><p>从右至左拉开纸盖，逐条揭晓图符。</p>":"<strong>挑一张纸票</strong><p>从柜台选一款票，再用鼠标或手指<br>刮掉银色涂层。</p>";if(!templates[s].some(x=>x.id===selected.id))selected=templates[s][0];$("rack").innerHTML="";templates[s].forEach(t=>{let b=document.createElement("button");b.className="pack"+(t.id===selected.id?" selected":"");b.dataset.theme=t.id;b.innerHTML="<b>"+t.name+"</b><span>"+t.desc+"</span><strong>¥"+t.cost+"</strong>";b.onclick=()=>{if(ticket&&!ticket.done){$("result").textContent="请先完成并结算手上的票券。";return}selectProduct(t);};$("rack").append(b)});update();}
 function selectProduct(p){if(ticket&&!ticket.done)return;if(ticket?.done){ticket=null;finished=false;maskReady=false;backFace=false;$("ticket").hidden=true;$("empty").hidden=false;$("ticket").classList.remove("handed","flipped","tilt");document.body.classList.remove("handTicket");$("progress").style.width="0%"}selected=p;showShop(shop);$("result").textContent="已选择 "+p.name+" · "+"¥"+p.cost+" 模拟";}
 let perfActive=false,perfStart=0,perfRaf=0,perfLast=0,perfRenderLast=0,perfDrawLast=0,perfLastMode="",perfUi=[],perfScene=[],perfCpu=[];
@@ -179,13 +380,45 @@ window.addEventListener("blur",()=>{clearTearHand();handDuringScratch=false;sche
 function refreshLedger(){const q=state,rate=q.spent?q.won/q.spent*100:0;["Spent","Won","Balance","Count","Hits"].forEach(k=>$("ledger"+k).textContent=(["Spent","Won","Balance"].includes(k)?"¥":"")+q[k.toLowerCase()]);$("ledgerNet").textContent=(q.won-q.spent>0?"+¥":q.won-q.spent<0?"-¥":"¥")+Math.abs(q.won-q.spent);$("ledgerRate").textContent=q.spent?rate.toFixed(1)+"%":"—";$("ledgerBar").style.width=Math.min(100,rate)+"%";$("ledgerRecent").replaceChildren(...q.history.slice(0,8).map(h=>{let d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=h.name+" · "+"¥"+h.cost;b.textContent="返还 "+"¥"+h.prize;d.append(a,b);return d}));}
 function openLedger(){refreshLedger();$("ledger").hidden=false;$("ledgerClose").focus()}
 $("ledgerOpen").onclick=$("handLedger").onclick=openLedger;$("ledgerClose").onclick=()=>$("ledger").hidden=true;$("ledger").addEventListener("click",e=>{if(e.target===$("ledger"))$("ledger").hidden=true});window.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ledger").hidden){$("ledger").hidden=true;e.stopImmediatePropagation();e.preventDefault()}});
-function update(){let q=state;refreshLedger();$("controlHint").textContent=!ticket||ticket.done?"1–8 选票 · Enter 领取 · Esc 返回":finished?"Enter 结算已揭晓的票":ticket.product.kind==="pull"?(pullBack?"从右向左拉纸盖 · V 看正面 · R 全部撕开":"V 或翻面按钮查看背面撕拉窗"):"按住鼠标左键或手指刮擦 · V 翻面 · T 查看 · R 揭开";$("reveal").textContent=ticket?.product.kind==="pull"?"全部撕开":"全部揭开";$("balance").innerHTML="¥"+q.balance+" <small>"+(rankedMode?"在线模拟":"虚拟")+"</small>";["count","hits","spent","won"].forEach(id=>$(id).textContent=q[id]);$("net").textContent=(q.won-q.spent>0?"+¥":q.won-q.spent<0?"-¥":"¥")+Math.abs(q.won-q.spent);$("rate").textContent=q.spent?(q.won/q.spent*100).toFixed(1)+"%":"—";$("history").innerHTML=q.history.length?q.history.map(h=>'<div class="record"><div>'+h.name+'<br><small>耗费 ¥'+h.cost+'</small></div><b class="'+(h.prize?"win":"lose")+'">'+(h.prize?"返还 ¥"+h.prize:"无奖")+'</b></div>').join(""):"还没有结算记录";$("buy").textContent="领取 ¥"+selected.cost+" 模拟票";$("buy").title="Enter 领取选中的模拟票";$("flip").title="V 翻面";$("tilt").title="T 立体查看";$("reveal").title="R 全部揭开";$("settle").title="Enter 结算已刮完的票";$("buy").disabled=staleState||transactionBusy||!!(ticket&&!ticket.done)||q.balance<selected.cost||remaining(selected)<=0;const rem=remaining(selected);$("stock").textContent=selected.name+" · "+bookStatus(selected)+" · 本批余 "+rem.toLocaleString()+" / 10,000";$("handBalance").textContent="¥"+q.balance.toLocaleString("zh-CN")+" 模拟";$("handHud").querySelector(".heldHud b").textContent=!ticket||ticket.done?"柜台 · 选票":scanning?"柜台 · 核验":finished?"柜台 · 待结算":ticket.product.kind==="pull"?(pullBack?"柜台 · 撕纸盖":"柜台 · 查看奖级"):"柜台 · 刮开银层";$("handStock").textContent=bookStatus(selected);$("reset").disabled=rankedMode||staleState||transactionBusy;$("handClose").disabled=!!(ticket&&!ticket.done);$("handClose").textContent=ticket&&!ticket.done?"请先结算":"放下票 / 返回柜台";$("reveal").disabled=staleState||transactionBusy||maskRestoring||!ticket||ticket.done||finished||inspected||backFace||scanning||(ticket?.product.kind==="pull"&&!pullBack);$("settle").disabled=staleState||transactionBusy||!ticket||ticket.done||!finished||backFace||scanning;$("settle").textContent=document.body.classList.contains("handMode")?"递给店员模拟核验":"结算票券";$("tilt").disabled=staleState||maskRestoring||!ticket||backFace||scanning||$("ticket").classList.contains("handed");$("flip").disabled=staleState||maskRestoring||!ticket||scanning||$("ticket").classList.contains("handed");if(ticket?.product.kind==="pull")$("flip").textContent=pullBack?"返回正面":"翻到背面撕开";}
-function place(t){if(rankedMode)maskKey="paper-scratch-ranked-mask-v1-"+t.rankedTicketId;const latest=templates[t.shop]?.find(p=>p.id===t.product.id&&p.cost===t.product.cost&&p.kind===t.product.kind);if(latest){t.product={...t.product,name:latest.name,rule:latest.rule,desc:latest.desc,en:latest.en||t.product.en};selected=t.product}maskEpoch++;maskDirty=false;maskRestoring=false;clearTimeout(checkTimer);checkTimer=0;if(frame)cancelAnimationFrame(frame);frame=0;oldTargets=[];document.querySelector(".desk").scrollTop=0;document.querySelector(".store").scrollTop=0;ticket=t;backFace=false;pullBack=t.product.kind==="pull"&&!!t.pullBack;scanning=false;$("scanPanel").hidden=true;$("scanPanel").classList.remove("verified");$("ticketBack").hidden=true;$("ticket").classList.remove("flipped","scanning","handed");$("flip").textContent="查看背面";document.body.classList.toggle("handTicket",document.body.classList.contains("handMode"));inspected=false;finished=!!(t.done||t.revealed);percent=finished?100:0;maskReady=false;$("ticket").hidden=false;$("ticket").dataset.theme=t.product.id;$("ticket").dataset.kind=t.product.kind;$("ticket").dataset.value=t.product.cost;$("backName").textContent=t.product.name;$("backRule").textContent=t.product.rule+(t.bonus?" 加赠区刮出“加赠”获得该区奖金。":"");$("backValue").textContent="¥"+t.product.cost;$("backSerial").textContent=t.serial;$("empty").hidden=true;$("ticket").classList.remove("tilt");$("tilt").textContent="立体查看";$("brand").textContent=t.shop==="sport"?"体彩风格 · 即开模拟票":t.shop==="intl"?"BREAK OPEN · 海外撕票模拟":"福彩风格 · 即开模拟票";$("name").textContent=t.product.name;if(t.product.en){const en=document.createElement("small");en.className="pull-en";en.textContent=t.product.en;$("name").append(en)}$("face").textContent="¥"+t.product.cost;$("topPrize").textContent="最高模拟奖金 ¥"+(t.product.cost*100).toLocaleString("zh-CN");$("rule").textContent=t.product.rule.replace("“鲤”","“锦鲤”")+(t.bonus?" 加赠区刮出“加赠”可获该区奖金。":"");const k=t.product.kind;$("ticketFront").inert=false;$("ticketFront").removeAttribute("aria-hidden");$("ticket").dataset.rows=t.product.rows||0;$("ticket").style.setProperty("--print-cols",ticketLayout(t.product).cols);$("zone").hidden=k==="pull";$("pullZone").hidden=true;$("pullFace").hidden=true;$("ticket").classList.remove("pullReverse");if(k==="pull"){renderPullFace(t);renderPull(t);setPullSide()};
+const printedTierAmounts=[[100,"一等奖","0.01%"],[50,"二等奖","0.09%"],[10,"三等奖","0.9%"],[5,"四等奖","3%"],[2,"五等奖","8%"],[1,"六等奖","18%"]];
+function renderPrizeTiers(product,container,back=false){
+ const el=$(container);if(!el||!product)return;const key=product.id+":"+product.cost;if(el.dataset.tierKey===key)return;el.dataset.tierKey=key;el.replaceChildren();
+ for(const [multiple,label,prob] of printedTierAmounts){const a=document.createElement("span"),b=document.createElement("b");a.textContent=label;b.textContent="¥"+(multiple*product.cost).toLocaleString("zh-CN")+(back?"":" · "+prob);el.append(a,b)}
+ if(!back){const a=document.createElement("span"),b=document.createElement("b");a.textContent="未中奖";b.textContent="¥0 · 70%";el.append(a,b);$("prizeTierTitle").textContent=product.name+" · 固定模拟奖级 / 全批占比"}
+}
+// The tool preference is strictly local and never changes the ticket, balance, odds or rank state.
+let scratchToolId="coin",activeScratchPointer=null;
+try{scratchToolId=window.paperScratchTools.validId(localStorage.getItem("paper-scratch-tool-v1"))}catch{}
+window.paperActiveScratchTool=scratchToolId;
+function currentScratchMetrics(){return window.paperScratchTools.metrics(scratchToolId,innerWidth)}
+function updateScratchToolView(){
+ const p=currentScratchMetrics(),coin=$("coin");
+ coin.dataset.tool=p.id;
+ coin.style.setProperty("--scratch-width",p.width+"px");coin.style.setProperty("--scratch-height",p.height+"px");coin.style.setProperty("--scratch-angle",p.angle+"rad");
+}
+function syncScratchTools(){
+ const t=ticket&&!ticket.done?ticket.product:selected,usable=!!t&&t.kind!=="pull"&&!staleState&&!(ticket&&!ticket.done&&(finished||inspected||backFace||scanning));
+ $("scratchTools").hidden=!usable;
+ if(!usable)$("coin").classList.remove("on");
+ $("scratchTools").querySelectorAll("[data-scratch-tool]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.scratchTool===scratchToolId));b.disabled=transactionBusy||maskRestoring||staleState});
+ updateScratchToolView();
+}
+function pickScratchTool(id){
+ if(down||staleState||$("scratchTools").hidden)return;
+ scratchToolId=window.paperScratchTools.validId(id);window.paperActiveScratchTool=scratchToolId;
+ try{localStorage.setItem("paper-scratch-tool-v1",scratchToolId)}catch{}
+ syncScratchTools();$("coin").classList.remove("on");
+ window.dispatchEvent(new CustomEvent("paper:toolchange",{detail:{id:scratchToolId}}));
+}
+$("scratchTools").querySelectorAll("[data-scratch-tool]").forEach(b=>b.addEventListener("click",()=>pickScratchTool(b.dataset.scratchTool)));
+window.addEventListener("resize",updateScratchToolView,{passive:true});
+function update(){syncScratchTools();let q=state;refreshLedger();renderPrizeTiers(selected,"selectedPrizeTiers");$("controlHint").textContent=!ticket||ticket.done?"1–8 选票 · Enter 领取 · Esc 返回":finished?"Enter 结算已揭晓的票":ticket.product.kind==="pull"?(pullBack?"从右向左拉纸盖 · V 看正面 · R 全部撕开":"V 或翻面按钮查看背面撕拉窗"):"按住鼠标或手指刮擦 · Z/X/C 换工具 · V 翻面 · T 查看 · R 揭开";$("reveal").textContent=ticket?.product.kind==="pull"?"全部撕开":"全部揭开";$("balance").innerHTML="¥"+q.balance+" <small>"+(rankedMode?"在线模拟":"虚拟")+"</small>";["count","hits","spent","won"].forEach(id=>$(id).textContent=q[id]);$("net").textContent=(q.won-q.spent>0?"+¥":q.won-q.spent<0?"-¥":"¥")+Math.abs(q.won-q.spent);$("rate").textContent=q.spent?(q.won/q.spent*100).toFixed(1)+"%":"—";$("history").innerHTML=q.history.length?q.history.map(h=>'<div class="record"><div>'+h.name+'<br><small>耗费 ¥'+h.cost+'</small></div><b class="'+(h.prize?"win":"lose")+'">'+(h.prize?"返还 ¥"+h.prize:"无奖")+'</b></div>').join(""):"还没有结算记录";$("buy").textContent="领取 ¥"+selected.cost+" 模拟票";$("buy").title="Enter 领取选中的模拟票";$("flip").title="V 翻面";$("tilt").title="T 立体查看";$("reveal").title="R 全部揭开";$("settle").title="Enter 结算已刮完的票";$("buy").disabled=staleState||transactionBusy||!!(ticket&&!ticket.done)||q.balance<selected.cost||remaining(selected)<=0;renderBookPicker(selected);const rem=remaining(selected);$("stock").textContent=selected.name+" · "+bookStatus(selected);$("handBalance").textContent="¥"+q.balance.toLocaleString("zh-CN")+" 模拟";$("handHud").querySelector(".heldHud b").textContent=!ticket||ticket.done?"柜台 · 选票":scanning?"柜台 · 核验":finished?"柜台 · 待结算":ticket.product.kind==="pull"?(pullBack?"柜台 · 撕纸盖":"柜台 · 查看奖级"):"柜台 · 刮开银层";$("handStock").textContent=bookStatus(selected);$("reset").disabled=rankedMode||staleState||transactionBusy;$("handClose").disabled=!!(ticket&&!ticket.done);$("handClose").textContent=ticket&&!ticket.done?"请先结算":"放下票 / 返回柜台";$("reveal").disabled=staleState||transactionBusy||maskRestoring||!ticket||ticket.done||finished||inspected||backFace||scanning||(ticket?.product.kind==="pull"&&!pullBack);$("settle").disabled=staleState||transactionBusy||!ticket||ticket.done||!finished||backFace||scanning;$("settle").textContent=document.body.classList.contains("handMode")?"递给店员模拟核验":"结算票券";$("tilt").disabled=staleState||maskRestoring||!ticket||backFace||scanning||$("ticket").classList.contains("handed");$("flip").disabled=staleState||maskRestoring||!ticket||scanning||$("ticket").classList.contains("handed");if(ticket?.product.kind==="pull")$("flip").textContent=pullBack?"返回正面":"翻到背面撕开";}
+function place(t){renderPrizeTiers(t.product,"backPrizeTiers",true);if(rankedMode)maskKey="paper-scratch-ranked-mask-v1-"+t.rankedTicketId;const latest=templates[t.shop]?.find(p=>p.id===t.product.id&&p.cost===t.product.cost&&p.kind===t.product.kind);if(latest){t.product={...t.product,name:latest.name,rule:latest.rule,desc:latest.desc,en:latest.en||t.product.en};selected=t.product}noteHeldBook(t);maskEpoch++;maskDirty=false;maskRestoring=false;clearTimeout(checkTimer);checkTimer=0;if(frame)cancelAnimationFrame(frame);frame=0;oldTargets=[];document.querySelector(".desk").scrollTop=0;document.querySelector(".store").scrollTop=0;ticket=t;backFace=false;pullBack=t.product.kind==="pull"&&!!t.pullBack;scanning=false;$("scanPanel").hidden=true;$("scanPanel").classList.remove("verified");$("ticketBack").hidden=true;$("ticket").classList.remove("flipped","scanning","handed");$("flip").textContent="查看背面";document.body.classList.toggle("handTicket",document.body.classList.contains("handMode"));inspected=false;finished=!!(t.done||t.revealed);percent=finished?100:0;maskReady=false;$("ticket").hidden=false;$("ticket").dataset.theme=t.product.id;$("ticket").dataset.kind=t.product.kind;$("ticket").dataset.value=t.product.cost;$("backName").textContent=t.product.name;$("backRule").textContent=t.product.rule+(t.bonus?" 加赠区刮出“加赠”获得该区奖金。":"");$("backValue").textContent="¥"+t.product.cost;$("backSerial").textContent=t.serial;$("backBookInfo").textContent=t.bookSize?"B"+(t.bookSeries||2)+" 批次 · "+t.bookSize+" 张/本 · 本内第 "+t.bookPosition+" 张":"旧版模拟编号 · 原票面与结算记录保留";$("empty").hidden=true;$("ticket").classList.remove("tilt");$("tilt").textContent="立体查看";$("brand").textContent=t.shop==="sport"?"体彩风格 · 即开模拟票":t.shop==="intl"?"BREAK OPEN · 海外撕票模拟":"福彩风格 · 即开模拟票";$("name").textContent=t.product.name;if(t.product.en){const en=document.createElement("small");en.className="pull-en";en.textContent=t.product.en;$("name").append(en)}$("face").textContent="¥"+t.product.cost;$("topPrize").textContent="最高模拟奖金 ¥"+(t.product.cost*100).toLocaleString("zh-CN");$("rule").textContent=t.product.rule.replace("“鲤”","“锦鲤”")+(t.bonus?" 加赠区刮出“加赠”可获该区奖金。":"");const k=t.product.kind;$("ticketFront").inert=false;$("ticketFront").removeAttribute("aria-hidden");$("ticket").dataset.rows=t.product.rows||0;$("ticket").style.setProperty("--print-cols",ticketLayout(t.product).cols);$("zone").hidden=k==="pull";$("pullZone").hidden=true;$("pullFace").hidden=true;$("ticket").classList.remove("pullReverse");if(k==="pull"){renderPullFace(t);renderPull(t);setPullSide()};
 win.hidden=!t.targets.length;win.style.display=t.targets.length?"flex":"none";win.innerHTML=t.targets.length?'<strong class="print-label">中奖'+(["number","multiplier"].includes(k)?"号码":"图符")+'</strong>'+t.targets.map(x=>'<div class="scratch-target target-number"><b>'+(typeof x==="number"?String(x).padStart(2,"0"):printSymbol(x,t.shop))+'</b></div>').join(""):"";
 $("zoneTitle").textContent=k==="cash"?"金额揭晓区 · 5 格":k==="multiplier"?"我的号码 / 倍数符号 / 对应奖金":k==="pair"?"双同图符区 · 六局":k==="grid9"?"九宫连线 · 横竖斜三同":k==="number"?"我的号码 / 对应奖金":k==="icon"?"我的图符 / 对应奖金":k==="triple"?"三同金额区 · 任意三个金额相同即中":k==="higher"?"四局比大小 · 我的分数 > 对手":k==="sum"?"四局加法 · 数字A + 数字B = 21":k==="find"?"锦鲤图符区 · 刮出“锦鲤”即中":"四局游戏 · 同行三个图符相同";
 $("grid").innerHTML=t.cells.map((c,i)=>'<div class="cell'+(finished&&c.hit?" hit":"")+'"><div class="cell-label">'+(k==="grid9"?(i===9?"整票奖金":"格 "+(i+1)):k==="pair"?(i%3===0?"第"+(Math.floor(i/3)+1)+"局 · 图符1":i%3===1?"图符2":"奖金"):k==="higher"||k==="sum"?(i%3===0?"第"+(Math.floor(i/3)+1)+"局 · "+(k==="higher"?"我的分数":"数字A"):i%3===1?(k==="higher"?"对手分数":"数字B"):"奖金"):k==="row"?(i%4===3?"奖金":i%4===0?"第"+(Math.floor(i/4)+1)+"局":"图符"):(k==="triple"?"福签 "+(i+1).toString().padStart(2,"0"):(i+1).toString().padStart(2,"0")))+'</div><div class="scratch-target"><span>'+printSymbol(c.v,t.shop)+'</span>'+(c.amount!==undefined?'<small>奖金 ¥'+c.amount.toLocaleString("zh-CN")+'</small>':c.label?'<small>'+c.label+'</small>':'')+'</div></div>').join("");
 $("bonus").hidden=!t.bonus;$("bonus").innerHTML=t.bonus?'<strong>加赠区 <span>BONUS</span><small>刮出“加赠”赢奖金</small></strong><div class="scratch-target"><span>'+(t.bonus.hit?"加赠":"未中")+'</span><small>奖金 ¥'+t.bonus.amount+'</small></div>':"";if(t.bonus&&finished&&t.bonus.hit)$("bonus").classList.add("hit");else $("bonus").classList.remove("hit");
-addPrintDetails(t);$("zone").querySelectorAll(".scratch-target").forEach(el=>el.setAttribute("aria-hidden",String(!finished)));if(finished)requestAnimationFrame(drawWinningLine);$("serial").textContent=t.serial;$("progress").style.width=percent+"%";C.classList.toggle("noScratch",finished);$("result").textContent=t.done?(t.prize?"本票返还 ¥"+t.prize+"（模拟）":"本票无奖，已结算"):finished?(t.prize?"揭晓：返还 "+t.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算"):"刮开票面各个涂层后核对中奖规则。";requestAnimationFrame(()=>{if(k!=="pull"){drawMask();if(finished)ctx.clearRect(0,0,C.width,C.height);else restoreSavedMask(t)}else if(!finished)updatePullMeter(t)});update();}
+addPrintDetails(t);$("zone").querySelectorAll(".scratch-target").forEach(el=>el.setAttribute("aria-hidden",String(!finished)));if(finished)requestAnimationFrame(drawWinningLine);$("serial").textContent=t.serial;$("serial").title=t.serial;$("progress").style.width=percent+"%";C.classList.toggle("noScratch",finished);$("result").textContent=t.done?(t.prize?"本票返还 ¥"+t.prize+"（模拟）":"本票无奖，已结算"):finished?(t.prize?"揭晓：返还 "+t.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算"):"刮开票面各个涂层后核对中奖规则。";requestAnimationFrame(()=>{if(k!=="pull"){drawMask();if(finished)ctx.clearRect(0,0,C.width,C.height);else restoreSavedMask(t)}else if(!finished)updatePullMeter(t)});update();}
 function addPrintDetails(t){
  const grid=$("grid"),k=t.product.kind;
  // Layout details are deliberately not tied to prize generation.
@@ -281,56 +514,105 @@ if(foilPhoto.complete&&foilPhoto.naturalWidth){const fx=Math.round((x*3.07)%(foi
 let gr=ctx.createLinearGradient(x,y,x+rw*.16,y+rh);gr.addColorStop(0,"#49545e30");gr.addColorStop(.32,"#f8fbff36");gr.addColorStop(.58,"#d7dadd0c");gr.addColorStop(.88,"#41454a24");gr.addColorStop(1,"#ffffff23");ctx.fillStyle=gr;ctx.fillRect(x,y,rw,rh);
 ctx.strokeStyle="#65707940";ctx.lineWidth=.8;for(let k=-rh;k<rw;k+=14){ctx.beginPath();ctx.moveTo(x+k,y);ctx.lineTo(x+k+rh,y+rh);ctx.stroke()}ctx.strokeStyle="#f6f4ec9c";ctx.lineWidth=.8;ctx.strokeRect(x+1,y+1,rw-2,rh-2);ctx.fillStyle="#59616b";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="900 "+Math.min(24,rh*.42)+"px system-ui";ctx.fillText(theme==="w1"?"福":theme==="s2"?"图符":theme==="w2"?"金":theme==="w3"?"鲤":theme==="w4"?"萌":theme==="w5"?"花":theme==="s5"?"冠":"刮",x+rw/2,y+rh/2);ctx.restore();}
 initialOpaque=Math.max(1,opaquePixels(true));if(prev&&prevTargets.length===oldTargets.length){ctx.globalCompositeOperation="source-over";for(let i=0;i<oldTargets.length;i++){const a=prevTargets[i],b=oldTargets[i];ctx.clearRect(Math.floor(b.x),Math.floor(b.y),Math.ceil(b.w+1),Math.ceil(b.h+1));ctx.drawImage(prev,a.x,a.y,a.w,a.h,b.x,b.y,b.w,b.h)}}if(finished)ctx.clearRect(0,0,C.width,C.height);ctx.globalCompositeOperation="destination-out";ctx.strokeStyle="#000";maskReady=true;dirtyMask();if(prev){maskDirty=true;maskRev++}}
-function pos(e){let r=C.getBoundingClientRect();return {x:(e.clientX-r.left)*C.width/r.width,y:(e.clientY-r.top)*C.height/r.height}}
+function pos(e){
+ const r=C.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,w:r.width,h:r.height,left:r.left,top:r.top};
+}
 let lastParticle=0,checkTimer=0;
 function scheduleCheck(){if(checkTimer||frame)return;const wait=Math.max(0,135-(performance.now()-lastMeasure));checkTimer=setTimeout(()=>{checkTimer=0;frame=requestAnimationFrame(check)},wait)}
-function scratch(e){if(staleState||maskRestoring||!maskReady||finished||inspected||backFace||scanning)return;let p=pos(e);let dx=last?p.x-last.x:0,dy=last?p.y-last.y:0,dist=Math.hypot(dx,dy),scale=C.width/Math.max(1,C.clientWidth);ctx.lineCap="round";ctx.lineJoin="round";
- // Elliptical overlapping coin-edge stamps with deterministic paper-grain edges.
- ctx.globalCompositeOperation="destination-out";ctx.fillStyle="#000";
- const start=last||p,step=Math.max(2,scale*3.0),N=Math.max(1,Math.ceil(dist/step)),ang=dist>.1?Math.atan2(dy,dx):-.35;
- for(let k=0;k<=N;k++){const f=k/N,x=start.x+(p.x-start.x)*f,y=start.y+(p.y-start.y)*f;const grain=Math.sin(Math.floor(x/scale)*12.9898+Math.floor(y/scale)*78.233)*43758.5453,j=(grain-Math.floor(grain)-.5)*scale*3;ctx.beginPath();ctx.ellipse(x,y,(12.1+j/scale)*scale,(8.4+j/scale*.4)*scale,ang,0,Math.PI*2);ctx.fill();for(let q=0;q<4;q++){const theta=q*1.57+grain,rx=x+Math.cos(theta)*(10.8+Math.abs(j/scale))*scale,ry=y+Math.sin(theta)*(9.3+Math.abs(j/scale))*scale;ctx.globalAlpha=.35+.45*Math.abs(Math.sin(grain+q));ctx.beginPath();ctx.ellipse(rx,ry,(.7+Math.abs(Math.cos(grain+q)))*scale,.6*scale,theta,0,6.283);ctx.fill();ctx.globalAlpha=1}}
- dirtyMask(Math.min(start.y,p.y)-26*scale,Math.max(start.y,p.y)+26*scale);last=p;maskDirty=true;maskRev++;const now=performance.now();if(now-lastParticle>55&&dist>1){lastParticle=now;for(let j=0;j<3;j++){if(document.querySelectorAll(".fleck").length>=38)break;let f=document.createElement("i");f.className="fleck";f.style.left=e.clientX+"px";f.style.top=e.clientY+"px";f.style.setProperty("--fw",(1+Math.random()*5)+"px");f.style.setProperty("--fh",(1+Math.random()*3)+"px");f.style.setProperty("--dx",(Math.random()*58-29+dx*.45)+"px");f.style.setProperty("--dy",(Math.random()*26+12+dy*.35)+"px");f.style.setProperty("--rot",(Math.random()*350-175)+"deg");document.body.append(f);setTimeout(()=>f.remove(),690)}}
- // A small CSS tilt is visual only; the scratch plane retains stable coordinates.
- $("ticket").classList.add("scratching");scheduleCheck()}
+function scratch(e){
+ if(staleState||maskRestoring||!maskReady||finished||inspected||backFace||scanning||!down)return;
+ const p=pos(e);if(!(p.w>0&&p.h>0))return;
+ const stroke=window.paperScratchTools.planStroke(last,p,p.w,p.h);
+ if(!stroke){last=null;return}
+ const profile=currentScratchMetrics(),result=window.paperScratchTools.erase(ctx,stroke,profile,C.width/p.w,C.height/p.h);
+ dirtyMask(result.low,result.high);last=stroke.continueAt;maskDirty=true;maskRev++;
+ const dx=stroke.end.x-stroke.start.x,dy=stroke.end.y-stroke.start.y,dist=result.distance,now=performance.now();
+ if(now-lastParticle>55&&dist>1){
+  lastParticle=now;
+  for(let j=0;j<3;j++){
+   if(document.querySelectorAll(".fleck").length>=38)break;
+   const f=document.createElement("i");f.className="fleck";f.style.left=(p.left+stroke.end.x)+"px";f.style.top=(p.top+stroke.end.y)+"px";
+   f.style.setProperty("--fw",(1+Math.random()*5)+"px");f.style.setProperty("--fh",(1+Math.random()*3)+"px");
+   f.style.setProperty("--dx",(Math.random()*58-29+dx*.45)+"px");f.style.setProperty("--dy",(Math.random()*26+12+dy*.35)+"px");
+   f.style.setProperty("--rot",(Math.random()*350-175)+"deg");document.body.append(f);setTimeout(()=>f.remove(),690);
+  }
+ }
+ $("ticket").classList.add("scratching");scheduleCheck();
+}
 function check(){frame=0;lastMeasure=performance.now();if(staleState||maskRestoring||!ticket||!maskReady||finished||backFace||inspected)return;percent=100*Math.max(0,1-opaquePixels()/initialOpaque);$("progress").style.width=percent.toFixed(1)+"%";$("result").textContent="已刮开 "+Math.round(percent)+"%";if(percent>=85)finish();}
-function finish(){clearTearHand();handDuringScratch=false;scheduleSupport();if(staleState||maskRestoring||finished||!ticket)return;finished=true;$("zone").querySelectorAll(".scratch-target[aria-hidden]").forEach(el=>el.removeAttribute("aria-hidden"));if(ticket.product.kind==="pull"){ticket.openTabs=Array.from({length:ticket.product.rows},(_,i)=>i);ticket.pullProgress=Array(ticket.product.rows).fill(100);renderPull(ticket)}ticket.revealed=true;if(save())clearSavedMask();down=false;ctx.clearRect(0,0,C.width,C.height);C.classList.add("noScratch");$("coin").classList.remove("on");$("progress").style.width="100%";$("grid").querySelectorAll(".cell").forEach((el,i)=>{if(ticket.cells[i].hit)el.classList.add("hit")});if(ticket.bonus&&ticket.bonus.hit)$("bonus").classList.add("hit");drawWinningLine();$("result").textContent=ticket.prize?"揭晓：返还 "+ticket.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算";update();}
-function cursor(e){$("coin").style.left=e.clientX+"px";$("coin").style.top=e.clientY+"px";$("coin").classList.add("on")}
-C.addEventListener("pointerdown",e=>{if(staleState||maskRestoring||!maskReady||finished||inspected||backFace||scanning||down||e.pointerType==="mouse"&&e.button!==0)return;e.preventDefault();C.setPointerCapture(e.pointerId);down=true;handDuringScratch=true;scheduleSupport();last=null;cursor(e);scratch(e)});C.addEventListener("pointermove",e=>{if(staleState||maskRestoring||finished||inspected||backFace||scanning)return;cursor(e);if(down)scratch(e)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>C.addEventListener(ev,()=>{down=false;handDuringScratch=false;scheduleSupport();last=null;$("ticket").classList.remove("scratching");$("coin").classList.remove("on");if(!finished&&!staleState&&!maskRestoring){clearTimeout(checkTimer);checkTimer=0;if(frame)cancelAnimationFrame(frame);frame=0;check();if(!finished)persistMask()}}));C.addEventListener("pointerleave",()=>{$("coin").classList.remove("on")});
+function finish(){clearTearHand();handDuringScratch=false;scheduleSupport();if(staleState||maskRestoring||finished||!ticket)return;finished=true;activeScratchPointer=null;$("zone").querySelectorAll(".scratch-target[aria-hidden]").forEach(el=>el.removeAttribute("aria-hidden"));if(ticket.product.kind==="pull"){ticket.openTabs=Array.from({length:ticket.product.rows},(_,i)=>i);ticket.pullProgress=Array(ticket.product.rows).fill(100);renderPull(ticket)}ticket.revealed=true;if(save())clearSavedMask();down=false;ctx.clearRect(0,0,C.width,C.height);C.classList.add("noScratch");$("coin").classList.remove("on");$("progress").style.width="100%";$("grid").querySelectorAll(".cell").forEach((el,i)=>{if(ticket.cells[i].hit)el.classList.add("hit")});if(ticket.bonus&&ticket.bonus.hit)$("bonus").classList.add("hit");drawWinningLine();$("result").textContent=ticket.prize?"揭晓：返还 "+ticket.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算";update();}
+function cursor(e){
+ const p=pos(e),visible=p.w>0&&p.h>0&&window.paperScratchTools.inBounds(p,p.w,p.h);
+ if(!visible){$("coin").classList.remove("on");return}
+ $("coin").style.left=(p.left+p.x)+"px";$("coin").style.top=(p.top+p.y)+"px";$("coin").classList.add("on");
+}
+function validScratch(){return !staleState&&!maskRestoring&&maskReady&&!finished&&!inspected&&!backFace&&!scanning&&!$("ticket").classList.contains("receiving")&&!!ticket&&ticket.product.kind!=="pull"&&!ticket.done}
+function endScratchStroke(e){
+ if(e&&activeScratchPointer!==e.pointerId)return;
+ const hadStroke=down||activeScratchPointer!==null;
+ if(!hadStroke)return;
+ const old=activeScratchPointer;activeScratchPointer=null;down=false;handDuringScratch=false;scheduleSupport();last=null;
+ $("ticket").classList.remove("scratching");$("coin").classList.remove("on");
+ if(old!==null&&C.hasPointerCapture?.(old))try{C.releasePointerCapture(old)}catch{}
+ if(!finished&&!staleState&&!maskRestoring){clearTimeout(checkTimer);checkTimer=0;if(frame)cancelAnimationFrame(frame);frame=0;check();if(!finished)persistMask()}
+}
+C.addEventListener("pointerdown",e=>{
+ if(!validScratch()||down||(e.pointerType==="mouse"&&e.button!==0))return;
+ const p=pos(e);if(!window.paperScratchTools.inBounds(p,p.w,p.h))return;
+ e.preventDefault();activeScratchPointer=e.pointerId;
+ try{C.setPointerCapture(e.pointerId)}catch{}
+ down=true;handDuringScratch=true;scheduleSupport();last=null;cursor(e);scratch(e);
+});
+C.addEventListener("pointermove",e=>{
+ if(!validScratch())return;
+ if(down&&e.pointerId!==activeScratchPointer)return;
+ if(!down&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return;
+ cursor(e);if(down)scratch(e);
+});
+["pointerup","pointercancel","lostpointercapture"].forEach(ev=>C.addEventListener(ev,endScratchStroke));
+C.addEventListener("pointerleave",()=>$("coin").classList.remove("on"));
+window.addEventListener("blur",()=>{endScratchStroke();$("coin").classList.remove("on")});
+window.addEventListener("scroll",()=>{if(!down)$("coin").classList.remove("on")},{passive:true});
 $("ticket").querySelector(".ticket-head").addEventListener("pointermove",e=>{if(down||inspected||backFace||scanning||!document.body.classList.contains("handMode")||!matchMedia("(pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=$("ticket").getBoundingClientRect();$("ticket").style.setProperty("--bend-y",((e.clientX-r.left)/r.width-.5)*4+"deg");$("ticket").style.setProperty("--bend-x","1.6deg")});$("ticket").querySelector(".ticket-head").addEventListener("pointerleave",()=>{$("ticket").style.setProperty("--bend-x","0deg");$("ticket").style.setProperty("--bend-y","0deg")});
-$("buy").onclick=()=>rankedMode?rankedIssue():gameTransaction(()=>{if(ticket&&!ticket.done||state.balance<selected.cost||!remaining(selected))return false;const old=JSON.parse(JSON.stringify(state));state.balance-=selected.cost;state.spent+=selected.cost;state.count++;state.pending=createTicket(selected);if(!save()){state=old;return false}clearSavedMask();place(state.pending);window.dispatchEvent(new CustomEvent("paper:take"));return true;});
+$("buy").onclick=()=>rankedMode?rankedIssue():gameTransaction(()=>{if(ticket&&!ticket.done||state.balance<selected.cost||!remaining(selected))return false;const old=JSON.parse(JSON.stringify(state));state.balance-=selected.cost;state.spent+=selected.cost;state.count++;state.pending=createTicket(selected,selectedBookKey(selected));if(!save()){state=old;return false}clearSavedMask();place(state.pending);window.dispatchEvent(new CustomEvent("paper:take"));return true;});
 function commitSettlement(t){if(rankedMode)return rankedSettle(t);return gameTransaction(()=>{if(!t||t.done||!state.pending||state.pending.serial!==t.serial||state.history.some(h=>h.serial&&h.serial===t.serial)){return false}const old=JSON.parse(JSON.stringify(state));t.done=true;state.balance+=t.prize;state.won+=t.prize;if(t.prize)state.hits++;state.history.unshift({serial:t.serial,name:t.product.name,cost:t.product.cost,prize:t.prize});state.history=state.history.slice(0,40);state.pending=null;if(!save()){t.done=false;state=old;state.pending=t;return false}clearSavedMask();$("result").textContent=t.prize?"已结算，返还 ¥"+t.prize+"（模拟）":"已结算，本票无奖";return true})}
 
 $("settle").onclick=()=>{if(staleState||transactionBusy||!ticket||ticket.done||!finished||scanning||backFace)return;let t=ticket;if(!document.body.classList.contains("handMode")){commitSettlement(t);return}scanning=true;$("ticket").classList.add("handed");$("scanPanel").hidden=false;$("scanPanel").classList.remove("verified");$("scanLed").textContent="核验中";$("scanLine").textContent="店员已接票，正在核验模拟票号…";$("scanSerial").textContent=t.serial;$("scanOutcome").textContent="";$("scanReceipt").textContent="店员：请稍候。";$("result").textContent="正在模拟核验";window.dispatchEvent(new CustomEvent("paper:scan"));update();setTimeout(async()=>{if(ticket!==t||t.done)return;scanning=false;const committed=await commitSettlement(t);if(!committed){$("ticket").classList.remove("handed");$("scanPanel").hidden=true;update();return}$("scanPanel").classList.add("verified");$("scanLed").textContent="核验完成";$("scanLine").textContent=t.product.name+" · 模拟核验结果";$("scanOutcome").textContent=t.prize?"返还 ¥"+t.prize+"（模拟）":"本票无奖";$("scanReceipt").textContent="店员：已结算；余额为 "+state.balance+"。";window.dispatchEvent(new CustomEvent("paper:verified"));update();$("handClose").focus({preventScroll:true})},1250);};
 $("flip").onclick=()=>{if(staleState||maskRestoring||!ticket||scanning)return;clearTearHand();if(ticket.product.kind==="pull"){pullBack=!pullBack;ticket.pullBack=pullBack;$("ticket").classList.remove("pullTurn");void $("ticket").offsetWidth;$("ticket").classList.add("pullTurn");setTimeout(()=>$("ticket").classList.remove("pullTurn"),280);if(!ticket.done)save();setPullSide();update();return}backFace=!backFace;inspected=false;$("ticket").classList.remove("tilt");$("tilt").textContent="立体查看";$("ticket").classList.toggle("flipped",backFace);$("ticketBack").hidden=!backFace;$("flip").textContent=backFace?"返回正面":"查看背面";C.classList.toggle("noScratch",backFace||finished);if(!backFace&&!finished&&maskReady)requestAnimationFrame(()=>{const z=$("zone"),ratio=Math.min(1.65,Math.max(1,window.devicePixelRatio||1));if(Math.abs(C.width-z.clientWidth*ratio)>2||Math.abs(C.height-z.clientHeight*ratio)>2)drawMask(true)});$("coin").classList.remove("on");update();};
 $("reveal").onclick=()=>{if(ticket?.product.kind==="pull"&&!pullBack)return;finish()};$("tilt").onclick=()=>{if(staleState||maskRestoring||!ticket||backFace||scanning)return;inspected=!inspected;$("ticket").classList.toggle("tilt",inspected);C.classList.toggle("noScratch",inspected||finished);$("tilt").textContent=inspected?"返回正面":"立体查看";update();};
 function switchShop(s){if(ticket&&!ticket.done){$("result").textContent="请先结算当前票券再换店。";return}ticket=null;maskReady=false;oldTargets=[];finished=false;backFace=false;scanning=false;$("scanPanel").hidden=true;$("ticket").classList.remove("handed","flipped");document.body.classList.remove("handTicket");$("ticket").hidden=true;$("empty").hidden=false;$("progress").style.width="0";$("result").textContent="请选择本店模拟票券。";showShop(s)}
+$("bookPicker").onchange=()=>changeBook($("bookPicker").value);
 $("sport").onclick=()=>switchShop("sport");$("welfare").onclick=()=>switchShop("welfare");$("intl").onclick=()=>switchShop("intl");
-$("reset").onclick=()=>{if(rankedMode||staleState||transactionBusy||!confirm("清空历史并重新开始 200 模拟元的模拟？"))return;gameTransaction(()=>{const before=state;state=fresh();if(!save()){state=before;return false}ticket=null;clearSavedMask();switchShop(shop);update();return true})};
+$("reset").onclick=()=>{if(rankedMode||staleState||transactionBusy||!confirm("清空历史并重新开始 500 模拟元的模拟？"))return;gameTransaction(()=>{const before=state;state=fresh();if(!save()){state=before;return false}ticket=null;for(const k of Object.keys(bookChoices))delete bookChoices[k];clearSavedMask();switchShop(shop);update();return true})};
 let resizeTimer=0;if(window.ResizeObserver)new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(ticket&&maskReady&&!maskRestoring&&!finished&&!down&&!inspected&&!backFace){const z=$("zone");const ratio=Math.min(1.65,Math.max(1,window.devicePixelRatio||1));if(Math.abs(C.width-z.clientWidth*ratio)>2||Math.abs(C.height-z.clientHeight*ratio)>2){drawMask(true);scheduleCheck()}}},180)}).observe($("zone"));
 window.addEventListener("keydown",e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||!$("rankDialog")?.hidden||!$("ledger").hidden||!$("guide").hidden||["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;const explorer=$("explorer");if(explorer&&!explorer.hidden&&!document.body.classList.contains("handMode"))return;let key=e.key.toLowerCase();if(/^[1-8]$/.test(key)&&(!ticket||ticket.done)){const p=templates[shop][Number(key)-1];if(p){selectProduct(p);e.preventDefault()}return}
+if(["z","x","c"].includes(key)&&!$("scratchTools").hidden){e.preventDefault();pickScratchTool(({z:"coin",x:"scraper",c:"card"})[key]);return}
 let button=key==="v"?$("flip"):key==="t"?$("tilt"):key==="r"?$("reveal"):key==="enter"&&e.target.tagName!=="BUTTON"?((ticket&&!ticket.done)?$("settle"):$("buy")):null;if(button&&!button.disabled&&!button.hidden){e.preventDefault();button.click()}});window.addEventListener("pagehide",()=>persistMask(true));
 $("saveReload").onclick=()=>location.reload();
 if(volatileStorage)noticeSave("浏览器禁止本地存档；当前仅临时试玩，刷新可能丢失记录。");
 window.addEventListener("storage",e=>{if(rankedMode)return;if(e.key===saveKey){try{const other=e.newValue?JSON.parse(e.newValue):null;const rev=Number.isSafeInteger(other?.revision)?other.revision:0;if(rev!==diskRevision||!other)markStale()}catch{markStale()}}else if(e.key==="paper-scratch-mask-v1"&&e.newValue&&ticket&&!ticket.done){try{if(JSON.parse(e.newValue)?.serial===ticket.serial)markStale()}catch{}}});
 if(ticket){shop=ticket.shop;selected=ticket.product;showShop(shop);place(ticket)}else showShop(shop);
 </script>
-<section id="explorer" hidden aria-label="第一人称 3D 街区"><canvas id="world" aria-label="3D 街区，使用 WASD 或屏幕按钮移动"></canvas><div class="hudtop"><div class="hudpanel"><div class="hudtitle">纸上乐 · 5D 体验</div><div id="locationText">街区</div><span id="worldBalance" class="hudbalance">¥200 模拟</span></div><div class="hudbuttons"><button id="qualityToggle">画质：中</button><button id="nightToggle">灯光：夜</button><button id="exploreSound">声音：关</button><button id="worldGuide">指南</button><button id="worldLedger">账本</button><button id="worldRank">排行榜</button><button id="directPlay">直接刮票</button></div></div><div class="shortcut"><button id="fastSport">进入运动店</button><button id="fastWelfare">进入公益店</button><button id="fastIntl">进入海外店</button><button id="backStreet" hidden>返回街区</button><button id="fastCounter" hidden>到柜台选票</button></div><div class="crosshair"></div><div class="worldbottom"><div class="joystick"><button data-move="w" aria-label="向前">↑ <small>W</small></button><button data-move="a" aria-label="左移">← <small>A</small></button><button data-move="s" aria-label="向后">↓ <small>S</small></button><button data-move="d" aria-label="右移">→ <small>D</small></button><button class="turn" data-move="left" aria-label="向左转">左转</button><button class="turn" data-move="right" aria-label="向右转">右转</button></div><div id="worldHint" class="worldhint">WASD 行走 · 方向键转向 · E 互动 · Esc 返回</div><button id="interaction" class="interact">互动 <kbd>E</kbd></button></div><div id="transitionShade"></div><div id="welcomeTip" hidden><b>初次来到纸上乐？</b><span>三家主题店、24款模拟票。点店招进入，或快速选票。</span><button id="tipGuide">查看玩法</button><button id="tipClose" aria-label="关闭引导">×</button></div><div class="worldnote">非官方模拟 · 模拟人民币不可兑换</div></section>
+<section id="explorer" hidden aria-label="第一人称 3D 街区"><canvas id="world" aria-label="3D 街区，使用 WASD 或屏幕按钮移动"></canvas><div class="hudtop"><div class="hudpanel"><div class="hudtitle">纸上乐 · 5D 体验</div><div id="locationText">街区</div><span id="worldBalance" class="hudbalance">¥500 模拟</span></div><div class="hudbuttons"><button id="qualityToggle">画质：中</button><button id="nightToggle">灯光：夜</button><button id="exploreSound">声音：关</button><button id="worldGuide">指南</button><button id="worldLedger">账本</button><button id="worldRank">排行榜</button><button id="directPlay">直接刮票</button></div></div><div class="shortcut"><button id="fastSport">进入运动店</button><button id="fastWelfare">进入公益店</button><button id="fastIntl">进入海外店</button><button id="backStreet" hidden>返回街区</button><button id="fastCounter" hidden>到柜台选票</button></div><div class="crosshair"></div><div class="worldbottom"><div class="joystick"><button data-move="w" aria-label="向前">↑ <small>W</small></button><button data-move="a" aria-label="左移">← <small>A</small></button><button data-move="s" aria-label="向后">↓ <small>S</small></button><button data-move="d" aria-label="右移">→ <small>D</small></button><button class="turn" data-move="left" aria-label="向左转">左转</button><button class="turn" data-move="right" aria-label="向右转">右转</button></div><div id="worldHint" class="worldhint">WASD 行走 · 方向键转向 · E 互动 · Esc 返回</div><button id="interaction" class="interact">互动 <kbd>E</kbd></button></div><div id="transitionShade"></div><div id="welcomeTip" hidden><b>初次来到纸上乐？</b><span>三家主题店、24款模拟票。点店招进入，或快速选票。</span><button id="tipGuide">查看玩法</button><button id="tipClose" aria-label="关闭引导">×</button></div><div class="worldnote">非官方模拟 · 模拟人民币不可兑换</div></section>
 <section id="rankDialog" hidden role="dialog" aria-modal="true" aria-label="在线排行榜">
 <div class="rank-card"><div class="rank-head"><div><div class="rank-kicker">纸上乐 · ONLINE</div><h2>在线排行榜</h2></div><button id="rankClose" aria-label="关闭排行榜">×</button></div>
 <p class="rank-note">排行榜只计算独立的在线模拟余额，不涉及真实金钱或奖品。游客的本地账本不会上传。</p>
 <div id="rankStatus" role="status">正在连接排行榜…</div>
-<div id="rankLoginArea"><button id="rankLogin" disabled>QQ 一键登录</button><a id="rankPrimary" hidden href="https://xiaozhangzzza-afk.github.io/paper-scratch/">前往正式网站登录</a></div>
+<section id="rankLoginArea"><div class="rank-auth-tabs" aria-label="账号操作"><button type="button" data-rank-auth="login" aria-pressed="true">登录</button><button type="button" data-rank-auth="register" aria-pressed="false">注册账号</button><button type="button" data-rank-auth="reset" aria-pressed="false">忘记密码</button></div><form id="rankAuthForm">
+<label class="rank-field" for="rankUsername">用户名<input id="rankUsername" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="3–24 位字母、数字、_ 或 -" required></label>
+<label class="rank-field" for="rankPassword">密码<input id="rankPassword" name="password" type="password" maxlength="128" autocomplete="current-password" placeholder="建议至少12位，使用独立密码" required></label>
+<label class="rank-field" id="rankRecoveryRow" hidden for="rankRecoveryInput">恢复码<input id="rankRecoveryInput" name="recovery-code" type="text" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="注册时保存的恢复码"></label>
+<label class="rank-check" id="rankConsentRow" hidden><input type="checkbox" id="rankConsent"> 同意<a href="https://paper-scratch-rank.xiaozhangzzza.chatgpt.site/privacy" target="_blank" rel="noopener">隐私说明</a>，确认仅为虚拟模拟游戏</label><p class="rank-auth-hint">不用手机号或第三方账号。注册后请妥善保存恢复码；在线账本从500模拟元开始，与游客存档分开。</p><button id="rankLogin" type="submit" disabled>登录</button></form></section>
+<section id="rankRecoveryPanel" class="rank-recovery" hidden><h3>请妥善保存你的恢复码</h3><p>只显示这一次，丢失密码时用于找回账号。不要发给其他人。</p><input type="text" id="rankRecoveryCode" readonly aria-label="账号恢复码"><div class="rank-actions"><button type="button" id="rankCopyRecovery">复制恢复码</button><button type="button" id="rankDismissRecovery">我已保存</button></div></section>
 <div id="rankProfile" hidden><label for="rankAlias">显示昵称</label><input id="rankAlias" maxlength="15" autocomplete="off"><label class="rank-check"><input type="checkbox" id="rankListed"> 对其他玩家公开昵称及模拟成绩</label><div class="rank-actions"><button id="rankProfileSave">保存设置</button><button id="rankLogout">退出登录</button></div><button class="rank-delete" id="rankDelete">删除在线账号</button></div>
 <div class="rank-table"><div class="rank-row rank-label"><span>排名</span><span>昵称</span><span>模拟余额</span><span>已结算</span></div><div id="rankEntries"><p>正在加载…</p></div></div>
 <div class="rank-foot"><a href="https://paper-scratch-rank.xiaozhangzzza.chatgpt.site/privacy" target="_blank" rel="noopener">排行榜隐私说明</a><button id="rankRefresh">刷新</button></div>
 </div></section><script>
 'use strict';
 const rankApi='https://paper-scratch-rank.xiaozhangzzza.chatgpt.site';
-const rankPrimary='https://xiaozhangzzza-afk.github.io/paper-scratch/';
 const rankDialog=$('rankDialog');
 const rankStatus=$('rankStatus');
-const isRankPrimary=location.origin===new URL(rankPrimary).origin&&location.pathname.startsWith('/paper-scratch/');
-let rankToken='',rankHealth=null,rankProfile=null,rankBusy=false;
+let rankToken='',rankHealth=null,rankProfile=null,rankBusy=false,rankAuthMode='login';
 function rankStore(k,v){try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{}}
 function rankStored(k){try{return sessionStorage.getItem(k)||''}catch{return ''}}
 function rankText(s){rankStatus.textContent=s}
@@ -340,12 +622,25 @@ async function rankRequest(path,body){
  if(rankToken)options.headers.Authorization='Bearer '+rankToken;
  const r=await fetch(rankApi+path,options);const j=await r.json();if(!r.ok){const e=new Error(j.error||'排行榜连接失败');e.status=r.status;throw e}return j;
 }
-function rankHex(a){return Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join('')}
-async function beginRankLogin(){
- if(rankBusy||!rankHealth?.qqConfigured||!isRankPrimary)return;
- rankBusy=true;try{const verifier=rankHex(crypto.getRandomValues(new Uint8Array(32)));rankStore('paper-rank-verifier',verifier);if(rankStored('paper-rank-verifier')!==verifier)throw Error('浏览器禁止会话存储，请使用支持的浏览器。');
- const challenge=rankHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));location.assign(rankApi+'/api/oauth/qq/start?challenge='+challenge)
- }catch(e){rankText(e.message);rankBusy=false}
+function authMode(mode){
+ rankAuthMode=mode;const reg=mode==='register',reset=mode==='reset';
+ $('rankConsentRow').hidden=!reg;$('rankRecoveryRow').hidden=!reset;$('rankPassword').autocomplete=mode==='login'?'current-password':'new-password';
+ $('rankPassword').value='';$('rankRecoveryInput').value='';$('rankConsent').checked=false;
+ $('rankLogin').textContent=reg?'创建账号':reset?'重置密码':'登录';
+ document.querySelectorAll('[data-rank-auth]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rankAuth===mode)));
+}
+function showRecovery(code){
+ if(!code)return;$('rankRecoveryCode').value=code;$('rankRecoveryPanel').hidden=false;
+}
+async function submitRankAuth(e){
+ e.preventDefault();if(rankBusy||!rankHealth?.localAuth)return;rankBusy=true;$('rankLogin').disabled=true;
+ const username=$('rankUsername').value.trim(),password=$('rankPassword').value,mode=rankAuthMode;
+ try{let payload={username,password};if(mode==='register')payload.accept=$('rankConsent').checked;if(mode==='reset')payload.recoveryCode=$('rankRecoveryInput').value.trim();
+  const result=await rankRequest('/api/auth/'+mode,payload);
+  rankToken=result.token;rankStore('paper-rank-token',rankToken);rankStore('paper-rank-username',username);rankStore('paper-rank-view',null);
+  $('rankPassword').value='';$('rankRecoveryInput').value='';
+  await rankedSync();renderRankProfile();showRecovery(result.recoveryCode);await refreshRankPanel();
+ }catch(err){rankText(err.message||'账号操作失败，请重试')}finally{rankBusy=false;$('rankLogin').disabled=!rankHealth?.localAuth}
 }
 function renderRankRows(entries){
  const el=$('rankEntries');el.replaceChildren();
@@ -355,19 +650,19 @@ function renderRankRows(entries){
 function renderRankProfile(){
  $('rankProfile').hidden=!rankProfile;$('rankLoginArea').hidden=!!rankProfile;
  if(rankProfile){$('rankAlias').value=rankProfile.alias;$('rankListed').checked=rankProfile.listed}
- $('rankLogin').disabled=!rankHealth?.database||!rankHealth?.qqConfigured||!isRankPrimary;
- $('rankPrimary').hidden=isRankPrimary;
+ $('rankLogin').disabled=!rankHealth?.database||!rankHealth?.localAuth||rankBusy;
 }
 async function refreshRankPanel(){
+ if(rankBusy&&!rankedMode)return;
  try{const [health,list]=await Promise.all([rankRequest('/api/health'),rankRequest('/api/leaderboard')]);rankHealth=health;renderRankRows(list.entries||[]);
- rankText(rankedMode&&rankProfile?'已登录 · 在线模拟账本独立保存。':!health.qqConfigured?'排行榜数据库已连接；QQ 网站应用尚待审核，登录暂未开放。':!isRankPrimary?'可查看实时榜；请到正式网站 QQ 登录。':'QQ 登录后可选择公开昵称与成绩。');
+ rankText(rankedMode&&rankProfile?'已登录 · 在线模拟账本独立保存。':!health.localAuth?'排行榜数据库已连接；账号服务暂未开放。':'注册独立账号即可同步存档，也可以继续游客试玩。');
  }catch(e){rankText('排行榜暂时无法连接，请稍后刷新。');$('rankEntries').replaceChildren();const p=document.createElement('p');p.textContent='暂不可用';$('rankEntries').append(p)}
  renderRankProfile();
 }
 function openRank(){rankDialog.hidden=false;$('rankClose').focus();refreshRankPanel()}
 function closeRank(){rankDialog.hidden=true}
 ['rankOpen','worldRank','handRank'].forEach(id=>$(id).onclick=openRank);
-$('rankClose').onclick=closeRank;$('rankRefresh').onclick=refreshRankPanel;$('rankLogin').onclick=beginRankLogin;
+$('rankClose').onclick=closeRank;$('rankRefresh').onclick=refreshRankPanel;$('rankAuthForm').addEventListener('submit',submitRankAuth);document.querySelectorAll('[data-rank-auth]').forEach(b=>b.onclick=()=>authMode(b.dataset.rankAuth));authMode('login');$('rankUsername').value=rankStored('paper-rank-username');$('rankCopyRecovery').onclick=async()=>{try{await navigator.clipboard.writeText($('rankRecoveryCode').value);$('rankCopyRecovery').textContent='已复制'}catch{$('rankRecoveryCode').select();$('rankCopyRecovery').textContent='请长按复制'}};$('rankDismissRecovery').onclick=()=>{$('rankRecoveryPanel').hidden=true;$('rankRecoveryCode').value=''};
 rankDialog.addEventListener('click',e=>{if(e.target===rankDialog)closeRank()});
 window.addEventListener('keydown',e=>{if(!rankDialog.hidden){if(e.key==='Escape'){closeRank();e.preventDefault()}e.stopImmediatePropagation()}},true);
 function persistRankedView(){
@@ -388,7 +683,7 @@ async function rankedSync(){
 function rankGuestReload(){rankStore('paper-rank-token',null);rankStore('paper-rank-view',null);location.reload()}
 async function rankedIssue(){
  if(transactionBusy||staleState||ticket&&!ticket.done)return false;
- transactionBusy=true;update();try{const p=await rankRequest('/api/issue',{productId:selected.id,version:rankedVersion});rankedVersion=p.version;state=p.state;rankStore('paper-rank-view',null);place(state.pending);window.dispatchEvent(new CustomEvent('paper:take'));return true}
+ transactionBusy=true;update();try{const p=await rankRequest('/api/issue',{productId:selected.id,version:rankedVersion,...(state.bookSchema===3?{bookKey:selectedBookKey(selected)}:{})});rankedVersion=p.version;state=p.state;rankStore('paper-rank-view',null);place(state.pending);window.dispatchEvent(new CustomEvent('paper:take'));return true}
  catch(e){if(e.status===401){rankGuestReload();return false}if(e.status===409)try{await rankedSync()}catch{}$('result').textContent=e.message||'在线领票失败';return false}finally{transactionBusy=false;update()}
 }
 async function rankedSettle(t){
@@ -400,12 +695,10 @@ $('rankProfileSave').onclick=async()=>{if(rankBusy||!rankToken)return;rankBusy=t
 $('rankLogout').onclick=async()=>{if(rankBusy)return;rankBusy=true;try{await rankRequest('/api/logout',{});rankGuestReload()}catch(e){if(e.status===401)rankGuestReload();else rankText(e.message)}finally{rankBusy=false}};
 $('rankDelete').onclick=async()=>{if(rankBusy||!confirm('永久删除在线账号、历史和榜单成绩？游客本地存档不会被删除。'))return;rankBusy=true;try{await rankRequest('/api/account/delete',{confirm:'DELETE_RANKED_ACCOUNT'});rankGuestReload()}catch(e){rankText(e.message)}finally{rankBusy=false}};
 (async()=>{
- if(!isRankPrimary)return;const match=/^#qq-login=([a-f0-9]{64})$/.exec(location.hash);
  rankToken=rankStored('paper-rank-token');
- if(!match&&!rankToken)return;transactionBusy=true;update();
- try{if(match){const verifier=rankStored('paper-rank-verifier');history.replaceState(null,'',location.pathname+location.search);if(!verifier)throw Error('登录已过期，请重新扫码。');const p=await rankRequest('/api/oauth/exchange',{code:match[1],verifier});rankToken=p.token;rankStore('paper-rank-token',rankToken);rankStore('paper-rank-verifier',null)}
- await rankedSync();openRank()
+ if(!rankToken)return;transactionBusy=true;update();
+ try{await rankedSync();openRank()
  }catch(e){rankToken='';rankStore('paper-rank-token',null);openRank();rankText(e.message||'登录失败，请重试。')}finally{transactionBusy=false;update()}
 })();
 
-</script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=12p1"></script></body></html>
+</script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=12p2"></script></body></html>

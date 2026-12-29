@@ -1,0 +1,34 @@
+/* Scratch tools are a separate control bar, not a modification to printed ticket artwork. */
+#scratchTools{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:center;gap:6px;margin:8px auto 13px;padding:7px 8px;max-width:560px;border:1px solid #cbd0c849;border-radius:9px;background:#15282ded;color:#f6eed9;box-shadow:0 5px 14px #0b101359}
+#scratchTools .toolTitle{font-size:12px;font-weight:800;white-space:nowrap;padding:0 3px}
+#scratchTools button{display:grid;grid-template-columns:20px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:6px;align-items:center;min-height:43px;border:1px solid #ffffff36;border-radius:6px;padding:4px 7px;background:#ffffff08;text-align:left;white-space:nowrap;color:#f5eedb;line-height:1.1}
+#scratchTools button b{font:750 13px/1.1 "Microsoft YaHei",system-ui,sans-serif}
+#scratchTools button small{font:500 10px/1.1 "Microsoft YaHei",system-ui,sans-serif;color:#c8d5d0}
+#scratchTools button[aria-pressed=true]{background:#c3a66a;color:#211f17;border-color:#ffde9d;box-shadow:inset 0 0 0 1px #f9e3b26a}
+#scratchTools button[aria-pressed=true] small{color:#3d3a2e}
+#scratchTools button:hover:not(:disabled){border-color:#f3d798}
+#scratchTools button .tool-icon{width:18px;height:18px;display:block;grid-row:1/3;justify-self:center;box-shadow:0 1px 3px #1118;position:relative}
+#scratchTools [data-scratch-tool=coin] .tool-icon{border-radius:100%;border:2px ridge #e4c07c;background:radial-gradient(circle at 30% 22%,#fff0b6,#be9b58 55%,#856b3d)}
+#scratchTools [data-scratch-tool=scraper] .tool-icon{height:20px;width:17px;border:1px solid #829aa2;border-radius:4px;background:linear-gradient(0deg,#b6bbb9 0 23%,#304e58 25% 100%);transform:rotate(-28deg)}
+#scratchTools [data-scratch-tool=card] .tool-icon{width:22px;height:14px;border:1px solid #c5d4ce;border-radius:2px;background:linear-gradient(0deg,#e0e5db 0 19%,#4f8587 23%,#acc9c4 100%);transform:rotate(-24deg)}
+/* The contact guide and 3D rendering share one exact parent point.
+   World camera bounds: left -1.1, right 3, top .65, bottom -3.45. */
+#coin.coin,#coin.coin.modelReady{z-index:80;width:0;height:0;padding:0;background:none;border:0;box-shadow:none;transform:none;filter:none;border-radius:0;overflow:visible;pointer-events:none;opacity:1}
+#coin #coin3d{position:absolute;width:232px;height:232px;left:0;top:0;transform:translate(-26.8292683%,-15.8536585%);filter:drop-shadow(1px 3px 3px #24190955);pointer-events:none;z-index:1}
+#coin .toolContact{position:absolute;display:block;width:var(--scratch-width,24px);height:var(--scratch-height,17px);left:0;top:0;transform:translate(-50%,-50%) rotate(var(--scratch-angle,-.59rad));border-radius:var(--scratch-radius,50%);box-shadow:0 0 0 1px #263239ed,0 0 0 2px #fef3c6ad;background:#ffffff08;border:1px dashed #fffef3bf;z-index:2;pointer-events:none}
+#coin:not(.modelReady) .scratchFallback{position:absolute;display:block;width:34px;height:34px;left:0;top:0;transform:translate(-50%,-50%) rotate(-.59rad);border-radius:50%;border:2px ridge #dfba74;background:radial-gradient(circle at 31% 22%,#fff3bf,#c5a063 55%,#7d6841);box-shadow:0 2px 4px #261b1366}
+#coin[data-tool=scraper]:not(.modelReady) .scratchFallback{width:39px;height:46px;transform-origin:50% 10%;transform:translate(-50%,-10%) rotate(-.59rad);border:1px solid #82979b;border-radius:6px;background:linear-gradient(0deg,#294952 0 70%,#bfc7c4 76%,#f2f4ee 92%,#787f84 100%)}
+#coin[data-tool=card]:not(.modelReady) .scratchFallback{width:58px;height:42px;transform-origin:50% 10%;transform:translate(-50%,-10%) rotate(-.59rad);border:1px solid #b3c6b9;border-radius:5px;background:linear-gradient(0deg,#3c666c,#659a9e 76%,#d6e5d9 82%,#f3f1e9 100%)}
+#coin.modelReady .scratchFallback{display:none}
+#coin[data-tool=coin] .toolContact{--scratch-radius:50%}
+#coin[data-tool=scraper] .toolContact{--scratch-radius:7px}
+#coin[data-tool=card] .toolContact{--scratch-radius:6px}
+@media(max-width:640px){
+ #scratchTools{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;margin:5px auto 9px}
+ #scratchTools .toolTitle{grid-column:1/-1;padding:2px 4px;font-size:11px}
+ #scratchTools button{padding:3px 4px;column-gap:4px;min-height:44px}
+ #scratchTools button b{font-size:12px}#scratchTools button small{font-size:9px}
+ #coin #coin3d{width:179.8px;height:179.8px}
+ #coin:not(.modelReady) .scratchFallback{scale:.775}
+}
+@media(prefers-reduced-motion:reduce){#coin #coin3d{filter:none}}
