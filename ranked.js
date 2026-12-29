@@ -1,5 +1,5 @@
 'use strict';
-const rankApi='https://paper-scratch-rank.xiaozhangzzza.chatgpt.site';
+const rankApi='https://ofowyiyqlsepgxvtaiqc.supabase.co/functions/v1/paper-rank';
 const rankDialog=$('rankDialog');
 const rankStatus=$('rankStatus');
 let rankToken='',rankHealth=null,rankProfile=null,rankBusy=false,rankAuthMode='login';
