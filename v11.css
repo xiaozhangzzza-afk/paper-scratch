@@ -49,3 +49,54 @@
 .perf-panel[hidden]{display:none!important}
 @media(max-width:640px){.ticket[data-theme] .ticket-head{min-height:126px!important}.ticket[data-theme] .ticket-head .ticket-price{top:8px;right:8px}.ticket[data-theme=s6] .ticket-head .ticket-price{top:auto;bottom:8px}.perf-panel{max-width:calc(100vw - 16px);bottom:8px;right:8px}}
 .ticket[data-theme] .ticket-head{background-image:linear-gradient(90deg,var(--plate) 0%,var(--plate) 36%,color-mix(in srgb,var(--plate) 70%,transparent) 51%,transparent 67%),var(--art),url(v9-security.webp)!important}
+.save-notice{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:160;background:#302a20f7;border:1px solid #d7c389;color:#fff1d0;border-radius:8px;padding:9px 12px;box-shadow:0 8px 22px #0005;display:flex;align-items:center;gap:9px;width:max-content;max-width:calc(100vw - 22px);font:13px/1.5 system-ui}
+.save-notice[hidden]{display:none!important}
+.save-notice button{border:1px solid #ac8d54;background:#59482c;color:#fff1cd;padding:6px 12px;border-radius:5px;white-space:nowrap;min-height:36px}
+
+.pack[data-theme=i1]{--art:url(thumb-i1.webp)}
+
+.pack[data-theme=i2]{--art:url(thumb-i2.webp)}
+
+.pack[data-theme=i3]{--art:url(thumb-i3.webp)}
+
+.pack[data-theme=i4]{--art:url(thumb-i4.webp)}
+
+.pack[data-theme=i5]{--art:url(thumb-i5.webp)}
+
+.pack[data-theme=i6]{--art:url(thumb-i6.webp)}
+
+.pack[data-theme=i7]{--art:url(thumb-i7.webp)}
+
+.pack[data-theme=i8]{--art:url(thumb-i8.webp)}
+
+.pack[data-theme=s1]{--art:url(thumb-s1.webp)}
+
+.pack[data-theme=s2]{--art:url(thumb-s2.webp)}
+
+.pack[data-theme=s3]{--art:url(thumb-s3.webp)}
+
+.pack[data-theme=s4]{--art:url(thumb-s4.webp)}
+
+.pack[data-theme=s5]{--art:url(thumb-s5.webp)}
+
+.pack[data-theme=s6]{--art:url(thumb-s6.webp)}
+
+.pack[data-theme=s7]{--art:url(thumb-s7.webp)}
+
+.pack[data-theme=s8]{--art:url(thumb-s8.webp)}
+
+.pack[data-theme=w1]{--art:url(thumb-w1.webp)}
+
+.pack[data-theme=w2]{--art:url(thumb-w2.webp)}
+
+.pack[data-theme=w3]{--art:url(thumb-w3.webp)}
+
+.pack[data-theme=w4]{--art:url(thumb-w4.webp)}
+
+.pack[data-theme=w5]{--art:url(thumb-w5.webp)}
+
+.pack[data-theme=w6]{--art:url(thumb-w6.webp)}
+
+.pack[data-theme=w7]{--art:url(thumb-w7.webp)}
+
+.pack[data-theme=w8]{--art:url(thumb-w8.webp)}
