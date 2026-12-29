@@ -1,0 +1,14 @@
+/* V12 retains the V9 photographic hands and the V11 24 individually drawn ticket illustrations. */
+#tearHand{transform:rotate(var(--grip-rotation,0deg)) scaleX(-1);transform-origin:14% 20%;filter:drop-shadow(1px 4px 3px #31221788)}
+#supportHand{filter:drop-shadow(0 4px 3px #32211580)}
+.ticket[data-kind=pull].paper-tension .pull-row.tearing .pull-window{box-shadow:inset 0 1px 3px #57432d55,0 1px 1px #fff8}
+.ticket[data-kind=pull].paper-tension .pull-row.tearing .pull-flap{filter:contrast(1.08) saturate(.93)}
+.ticket .ticket-price{font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.ticket .ticket-price::before{content:"面值";display:block;font-size:9px;letter-spacing:1px;font-weight:600;line-height:1}
+#topPrize{font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.pull-payline strong,.pull-prize b,.scratch-target small{font-variant-numeric:tabular-nums}
+.pull-prize b{font-size:clamp(10px,2.8vw,15px);letter-spacing:-.5px;white-space:nowrap}
+.fleck{background:linear-gradient(125deg,#e3e1d9 0%,#a9a9a5 42%,#686b6a 55%,#cececa 82%);border-radius:20% 60% 35% 45%;box-shadow:0 1px 1px #39352d65}
+.ticket[data-kind=pull] .pull-window{background-image:linear-gradient(0deg,#a79a7c24,transparent 34%,#fff7 60%,#a79a7c1c),url(v9-paper.webp);background-size:100%,160px}
+.ticket[data-kind=pull] .pull-grip{box-shadow:inset 0 1px 1px #fff9,0 1px 2px #6b543a5e}
+@media(prefers-reduced-motion:reduce){#tearHand{transform:scaleX(-1)}}
