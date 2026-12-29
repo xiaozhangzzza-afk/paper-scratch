@@ -1,0 +1,74 @@
+/* V10 review pass: no root overflow; geometry and rules remain independent. */
+main.layout,.store,.desk,.worktop,.side,.rack{min-width:0}
+.ticket-front{min-width:0}
+@media(max-width:850px){
+ body:not(.handMode) main.layout{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;padding:8px 10px 22px}
+ body:not(.handMode) .store,body:not(.handMode) .desk,body:not(.handMode) .worktop,body:not(.handMode) .side{min-width:0;max-width:100%}
+ body .rack{min-width:0;max-width:100%;width:100%;grid-template-columns:none;grid-template-rows:auto;grid-auto-flow:column;grid-auto-columns:clamp(126px,38vw,176px);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding-inline:4px}
+ body .rack .pack{min-width:0;scroll-snap-align:start;min-height:90px}
+ body:not(.handMode) .desk{padding:12px 8px 20px;overflow:visible}
+ body:not(.handMode) .controls{gap:6px;margin:12px 0 0}
+ .controls button{min-width:0;min-height:44px}
+ header nav.switch{min-width:0;max-width:100%;flex-wrap:wrap}
+ .ticket{max-width:100%;min-width:0}
+ .ticket[data-kind=cash] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ticket[data-kind=multiplier] .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .ticket[data-kind=multiplier] .scratch-target{font-size:13px}
+ .ticket[data-kind=multiplier] .scratch-target small{font-size:8px}
+}
+/* Same physical card silhouette on both sides; both contribute their intrinsic size. */
+.ticket[data-kind=pull]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+.ticket[data-kind=pull]>.ticket-front,.ticket[data-kind=pull]>.pull-zone{grid-area:1/1;min-width:0}
+.ticket[data-kind=pull]>.ticket-front{align-self:start}
+.ticket[data-kind=pull]>.ticket-foot{grid-area:2/1}
+.ticket[data-kind=pull]>.pull-zone{display:flex;flex-direction:column;justify-content:space-evenly;align-self:stretch;visibility:hidden;pointer-events:none}
+.ticket[data-kind=pull].pullReverse>.ticket-front{visibility:hidden;pointer-events:none}
+.ticket[data-kind=pull].pullReverse>.pull-zone{visibility:visible;pointer-events:auto}
+.ticket[data-kind=pull].pullReverse .ticket-head{display:block!important}
+.pull-row-label{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.pull-single{position:relative;border:1px solid #ae9c7a;border-radius:4px;padding:3px 8px;color:#4c412a;background:#f8efd7;font-size:10px;line-height:1.1;min-height:25px!important;cursor:pointer}
+.pull-single:disabled{opacity:.32}
+.pull-window{touch-action:none}
+.pull-row .pull-prize{grid-column:1;grid-row:1;visibility:hidden}
+.pull-row .pull-cell:nth-child(1){grid-column:2;grid-row:1}
+.pull-row .pull-cell:nth-child(2){grid-column:3;grid-row:1}
+.pull-row .pull-cell:nth-child(3){grid-column:4;grid-row:1}
+.pull-row.opened .pull-prize{visibility:visible}
+.pull-window .pull-content{grid-template-columns:minmax(0,.85fr) repeat(3,minmax(0,1fr))}
+.pull-row.partial .pull-grip{right:calc(var(--pull)*1%);border-top-right-radius:2px}
+.pull-row.partial .pull-label{opacity:.24}
+.pull-row.partial:not(.opened) .pull-fold{width:17px;transform:translateX(8px) skewY(7deg)}
+.pull-row.tearing:not(.opened) .pull-fold{width:28px;transform:translateX(14px) skewY(10deg);background:linear-gradient(90deg,#5c4d37 0%,#c5b497 13%,#e9dec5 31%,#f7ecd9 47%,#cdbba0 70%,#7c6b55 100%),url(v9-pullPaper.webp)}
+/* Keep target words and printed symbols on the same line and vary by play format. */
+.target-number{width:auto!important;min-width:62px;max-width:100%;padding:0 8px}
+.target-number b{white-space:nowrap;display:flex;align-items:center;gap:3px;letter-spacing:0!important}
+.target-number .printedGlyph{display:inline-block!important}
+.ticket .grid{grid-template-columns:repeat(var(--print-cols,4),minmax(0,1fr))}
+.ticket[data-kind=grid9] .grid .cell:last-child{grid-column:1/-1}
+.ticket[data-kind=pair] .cell:nth-child(3n) .scratch-target,.ticket[data-kind=higher] .cell:nth-child(3n) .scratch-target,.ticket[data-kind=sum] .cell:nth-child(3n) .scratch-target,.ticket[data-kind=row] .cell:nth-child(4n) .scratch-target{border-left:2px solid #b19a6c}
+.ticket[data-kind=sum] .cell:nth-child(3n+2){position:relative}
+.ticket[data-kind=sum] .cell:nth-child(3n+2)::before{content:"+";position:absolute;left:-5px;top:50%;font-weight:bold;color:#775837;z-index:1;pointer-events:none}
+.ticket[data-kind=pair] .scratch-target{border-radius:12px}
+.ticket[data-kind=grid9] .scratch-target{border-radius:5px}
+.ticket[data-kind=grid9] .grid .cell:last-child .scratch-target{border:2px double #b29a54}
+.ticket[data-theme=s2] .ticket-head{background-size:100% 100%,auto 112%,230px auto!important}
+.ticket[data-theme=w8] .ticket-head{background-size:100% 100%,auto 115%,230px auto!important}
+.ticket[data-theme=i8] .ticket-head{background-size:100% 100%,auto 115%,230px auto!important}
+.coin.modelReady{width:160px!important;height:520px!important;transform:translate(-22.7%,-35.2px)!important}
+@media(max-width:640px){.coin.modelReady{width:124px!important;height:403px!important;transform:translate(-22.7%,-27.3px)!important}}
+@media(prefers-reduced-motion:reduce){.pull-row.tearing .pull-fold,.pull-row.opened .pull-content{animation:none!important;transition:none!important}}
+.ticket[data-kind=pull].pullReverse .ticket-info{display:block!important}
+.ticket[data-kind=pull]>.pull-zone,.ticket[data-kind=pull].pullReverse>.pull-zone{margin:8px 9px 10px;padding:7px 8px 12px}
+.ticket[data-kind=pull]>.ticket-foot,.ticket[data-kind=pull].pullReverse>.ticket-foot{padding:6px 10px 10px}
+.ticket[data-kind] .grid{grid-template-columns:repeat(var(--print-cols,4),minmax(0,1fr))}
+@media(max-width:850px){.ticket[data-kind=cash] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.empty{min-height:122px!important;padding:18px 8px!important}.ticket[data-kind=multiplier] .scratch-target small{white-space:nowrap;font-size:8px!important}}
+.printedGlyph{width:1.12em;height:1.12em;display:inline-block!important;vertical-align:-.18em;flex-shrink:0;margin-right:3px;color:#634627}
+.pull-combo .printedGlyph{width:19px;height:19px;margin:0;color:#87462a}
+.pull-cell .printedGlyph{width:18px;height:18px;margin:0 2px 0 0;color:#6c4b2f}
+.pull-curl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.pull-row.partial .pull-window:has(.pull-curl:not([hidden])) .pull-fold{opacity:.36;width:11px}
+.ticket[data-kind=pull],.ticket[data-kind=pull].pullReverse{border-width:1px!important}
+.coin.modelReady{width:600px!important;height:520px!important;transform:translate(-36.3px,-35.2px)!important}
+@media(max-width:640px){.coin.modelReady{width:465px!important;height:403px!important;transform:translate(-28.1px,-27.3px)!important}}
+#supportSleeve{position:fixed;z-index:63;pointer-events:none;transform:rotate(31deg);transform-origin:50% 0;clip-path:polygon(3% 0,97% 0,125% 100%,-25% 100%);background:repeating-linear-gradient(115deg,#9ba4b104 0 1px,transparent 1px 3px),linear-gradient(90deg,#192027,#35414a 48%,#27313b 72%,#131b23);box-shadow:inset 1px 0 3px #a9b5be21}
+#supportSleeve[hidden]{display:none!important}
