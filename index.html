@@ -116,7 +116,7 @@ body.handMode.handTicket .book-picker-row[data-held="true"]{display:none} /* Han
 
 .rank-auth-tabs{display:flex;gap:6px;margin:8px 0 12px}.rank-auth-tabs button{flex:1;padding:9px 5px;background:#192b2e;border:1px solid #5c7e79;border-radius:7px;color:#cddbd5;font-weight:600;white-space:nowrap}.rank-auth-tabs button[aria-pressed=true]{background:#4b645e;color:#f8e8b1;border-color:#d1b97c}.rank-field{display:block;font-size:13px;color:#dbe3dc;margin-block:6px}.rank-field input,.rank-recovery input{display:block;width:100%;box-sizing:border-box;padding:10px;margin:5px 0 10px;background:#142629;color:#f4efe4;border:1px solid #819c98;border-radius:6px;font:inherit;min-height:40px}.rank-auth-hint{margin:0 0 8px;font-size:12px;color:#bed0c9;line-height:1.55}.rank-check a,.rank-auth-hint a{color:#e2cc97}.rank-recovery{margin:12px 0;padding:12px;border:1px solid #d3b77d;background:#222e29;border-radius:8px}.rank-recovery h3{font-size:15px;color:#ead69a;margin:0 0 6px}.rank-recovery p{font-size:12px;line-height:1.5;margin:4px 0}.rank-recovery input{font:12px monospace}#rankConsentRow[hidden],#rankRecoveryRow[hidden],#rankRecoveryPanel[hidden]{display:none!important}
 
-</style><link rel="preload" as="image" href="v9-foil.webp"></head><body data-shop="sport">
+</style><link rel="preload" as="image" href="v9-foil.webp"><link rel="stylesheet" href="rank-live.css?v=13r1"></head><body data-shop="sport">
 <header><div><h1>纸上乐 <span class="chip">V12</span></h1><div class="small">第一人称纸票体验 · 模拟人民币不可兑换</div></div><nav class="switch" aria-label="选择模拟彩票店"><button id="exploreAgain">返回街区</button><button id="ledgerOpen">模拟账本</button><button id="rankOpen">排行榜</button><button id="guideOpen">操作指南</button><button id="soundToggle">声音：关</button><button class="sel" id="sport">体彩风格店</button><button id="welfare">福彩风格店</button><button id="intl">海外撕票店</button></nav></header>
 <main class="layout"><section class="store"><div class="sign"><div><h2 id="storeTitle">运动主题彩票店</h2><div class="en" id="storeEn">SPORTS SCRATCH STUDIO</div></div><div class="register">模拟柜台<br>虚拟票券 · 非真实彩票</div></div><div class="desk"><div class="rack" id="rack"></div><div class="worktop"><div class="empty" id="empty"><strong>挑一张纸票</strong><p>从柜台选一款票，再用鼠标或手指<br>刮开票面银色涂层。</p></div><div id="scratchTools" hidden role="group" aria-label="选择刮票工具"><span class="toolTitle">刮票工具</span><button type="button" data-scratch-tool="coin" aria-pressed="true" title="Z：硬币 · 精细、小范围"><i class="tool-icon" aria-hidden="true"></i><b>硬币</b><small>小范围 · Z</small></button><button type="button" data-scratch-tool="scraper" aria-pressed="false" title="X：刮片 · 中范围"><i class="tool-icon" aria-hidden="true"></i><b>刮片</b><small>中范围 · X</small></button><button type="button" data-scratch-tool="card" aria-pressed="false" title="C：宽刮卡 · 大范围"><i class="tool-icon" aria-hidden="true"></i><b>宽刮卡</b><small>大范围 · C</small></button></div><article id="ticket" class="ticket" hidden><div class="ticket-front" id="ticketFront"><div class="ticket-head"><div class="ticket-brand" id="brand"></div><div class="ticket-title" id="name"></div><div class="ticket-price" id="face"></div><div style="font-size:12px" id="topPrize"></div></div><div class="ticket-info" id="rule"></div><div class="scratch-zone" id="zone"><div id="winners" class="winners"></div><div id="zoneTitle" class="zone-title"></div><div class="grid" id="grid"></div><div id="bonus" class="bonus-zone" hidden></div><canvas class="canvas" id="cover" aria-label="刮奖区，移动手指刮开或使用下方揭晓按钮"></canvas></div><div id="pullFace" class="pull-face" hidden></div></div><div id="pullZone" class="pull-zone" hidden></div><div class="ticket-foot"><div class="barcode" aria-hidden="true"></div><div class="simfoil">模拟核验区<br>SIM ONLY</div><div class="ticket-footer-right"><div class="disclaimer">SIMULATION ONLY<br>仅模拟 · 不能提现</div><div class="serial" id="serial" aria-label="模拟票号"></div></div></div><div id="ticketBack" class="ticket-back" hidden><div class="back-heading"><b>纸上乐</b><span>模拟即开票 · 背面</span></div><h4 id="backName"></h4><p id="backRule"></p><div class="back-lines"><p>票面值 <b id="backValue"></b>（模拟人民币）</p><p id="backBookInfo">本批次按本配奖 · 无放回发出</p><section class="printed-prize"><strong>模拟奖级对照表</strong><div id="backPrizeTiers" class="printed-prize-grid"></div><small>仅游戏模拟，各奖级金额以本票面值计算。</small></section><p>全部揭晓后，交给模拟店员核验；以游戏内模拟结果为准。</p></div><div class="back-stamp">SIMULATION ONLY<br><small>非真实彩票 · 无法兑现</small></div><div id="backSerial" class="serial back-serial" aria-label="模拟票号"></div></div></article><div class="controlHint" id="controlHint" aria-live="polite">1–8 选票 · Enter 领取 · V 翻面 · R 揭晓</div><div class="controls"><button id="buy" class="gold">领取本款模拟票</button><button id="tilt" disabled>立体查看</button><button id="flip" disabled>查看背面</button><button id="reveal" disabled>全部揭开</button><button id="settle" disabled>结算票券</button></div><div class="book-picker-row"><label for="bookPicker">选择票本</label><select id="bookPicker" aria-label="选择模拟票本"></select><small id="bookPickerNote"></small></div><div id="stock" class="stock-line"></div><div class="meter"><div id="progress" style="width:0"></div></div><div class="result" id="result" aria-live="polite">每轮 500 模拟元 · 按本配奖</div></div></div></section>
 <aside class="side"><section class="panel"><h3>余额 · 模拟人民币</h3><div class="balance" id="balance">¥500 <small>虚拟</small></div><details class="fold"><summary>本轮统计</summary><div class="stats"><div class="stat"><label>已领票数</label><b id="count">0</b></div><div class="stat"><label>有奖张数</label><b id="hits">0</b></div><div class="stat"><label>累计投入</label><b id="spent">0</b></div><div class="stat"><label>累计返还</label><b id="won">0</b></div><div class="stat"><label>模拟净损益</label><b id="net">0</b></div><div class="stat"><label>本轮返还率</label><b id="rate">—</b></div></div><button class="reset" id="reset">清空本轮模拟</button></details></section><section class="panel"><details><summary>票券记录</summary><div id="history" class="history small">还没有结算记录</div></details></section><section class="panel"><details><summary>模拟概率</summary><div class="small">新批次每款 10,000 张，2/3/5 模拟元票每本100张、10元50张、20元25张、30/50元20张（参照现实包装的仿真设定，非官方统一规格）。各本预配奖并无放回发出；已领库存不会因换本而恢复。普通奖级在整批中均衡分配，另有10本配高额模拟奖。旧批次保留既有规格与库存，中奖结果不因换本改变。</div><div id="prizeTierTitle" class="small"></div><div class="odds" id="selectedPrizeTiers"></div><p class="small">全批返还率为 63.5%，有奖票占 30%。一本的模拟返还不代表其中任何一张的结果；长期模拟的净损益为负。非官方游戏，不提供购彩、充值或提现功能。</p></details></section></aside></main><div class="footer">非官方模拟 · 无真实充值、支付或兑奖 · <a href="credits.html" target="_blank" rel="noopener">素材许可</a></div><div id="coin" class="coin" data-tool="coin" aria-hidden="true"><span class="scratchFallback"></span><canvas id="coin3d" aria-hidden="true"></canvas><i class="toolContact"></i></div>
@@ -597,108 +597,17 @@ if(ticket){shop=ticket.shop;selected=ticket.product;showShop(shop);place(ticket)
 <section id="rankDialog" hidden role="dialog" aria-modal="true" aria-label="在线排行榜">
 <div class="rank-card"><div class="rank-head"><div><div class="rank-kicker">纸上乐 · ONLINE</div><h2>在线排行榜</h2></div><button id="rankClose" aria-label="关闭排行榜">×</button></div>
 <p class="rank-note">排行榜只计算独立的在线模拟余额，不涉及真实金钱或奖品。游客的本地账本不会上传。</p>
-<div id="rankStatus" role="status">正在连接排行榜…</div>
-<section id="rankLoginArea"><div class="rank-auth-tabs" aria-label="账号操作"><button type="button" data-rank-auth="login" aria-pressed="true">登录</button><button type="button" data-rank-auth="register" aria-pressed="false">注册账号</button><button type="button" data-rank-auth="reset" aria-pressed="false">忘记密码</button></div><form id="rankAuthForm">
+<div id="rankConnection" data-state="connecting"><span class="rank-connection-main"><i class="rank-connection-dot" aria-hidden="true"></i><span id="rankConnectionLabel" role="status">正在连接服务器…</span></span><time id="rankConnectionTime">尚未取得联网数据</time></div>
+<div id="rankStatus" role="status">可创建独立联网账号或联网游客；本地账本不会上传。</div>
+<div id="rankSelf" hidden><div class="rank-self-heading"><span id="rankSelfName">我的排名</span><strong id="rankSelfPlace">尚无排名</strong></div><div class="rank-self-metrics"><span>模拟余额 <b id="rankSelfBalance">—</b></span><span>已结算 <b id="rankSelfSettled">—</b></span></div><p id="rankSelfNote"></p></div>
+<button id="rankLocalFallback" type="button" hidden>停止恢复联网账本，返回独立本地游客</button>
+<section id="rankLoginArea"><section id="rankGuestPanel" aria-label="联网游客"><div class="rank-guest-title">联网游客（无需注册）<span id="rankGuestResume" hidden>检测到已保存身份</span></div><p>独立联网账本从500模拟元开始。此设备保存随机身份，重新打开可继续；本地旧账本不会上传，清理浏览器数据可能无法恢复联网游客。</p><label class="rank-check"><input type="checkbox" id="rankGuestConsent"> 同意在联网榜单公开自动昵称、模拟余额和已结算数，可在设置中取消公开。</label><button id="rankGuestStart" type="button" disabled>以联网游客身份开始／继续</button></section><div class="rank-auth-tabs" aria-label="账号操作"><button type="button" data-rank-auth="login" aria-pressed="true">登录</button><button type="button" data-rank-auth="register" aria-pressed="false">注册账号</button><button type="button" data-rank-auth="reset" aria-pressed="false">忘记密码</button></div><form id="rankAuthForm">
 <label class="rank-field" for="rankUsername">用户名<input id="rankUsername" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="3–24 位字母、数字、_ 或 -" required></label>
 <label class="rank-field" for="rankPassword">密码<input id="rankPassword" name="password" type="password" maxlength="128" autocomplete="current-password" placeholder="建议至少12位，使用独立密码" required></label>
 <label class="rank-field" id="rankRecoveryRow" hidden for="rankRecoveryInput">恢复码<input id="rankRecoveryInput" name="recovery-code" type="text" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="注册时保存的恢复码"></label>
 <label class="rank-check" id="rankConsentRow" hidden><input type="checkbox" id="rankConsent"> 同意<a href="https://paper-scratch-rank.xiaozhangzzza.chatgpt.site/privacy" target="_blank" rel="noopener">隐私说明</a>，确认仅为虚拟模拟游戏</label><p class="rank-auth-hint">不用手机号或第三方账号。注册后请妥善保存恢复码；在线账本从500模拟元开始，与游客存档分开。</p><button id="rankLogin" type="submit" disabled>登录</button></form></section>
 <section id="rankRecoveryPanel" class="rank-recovery" hidden><h3>请妥善保存你的恢复码</h3><p>只显示这一次，丢失密码时用于找回账号。不要发给其他人。</p><input type="text" id="rankRecoveryCode" readonly aria-label="账号恢复码"><div class="rank-actions"><button type="button" id="rankCopyRecovery">复制恢复码</button><button type="button" id="rankDismissRecovery">我已保存</button></div></section>
-<div id="rankProfile" hidden><label for="rankAlias">显示昵称</label><input id="rankAlias" maxlength="15" autocomplete="off"><label class="rank-check"><input type="checkbox" id="rankListed"> 对其他玩家公开昵称及模拟成绩</label><div class="rank-actions"><button id="rankProfileSave">保存设置</button><button id="rankLogout">退出登录</button></div><button class="rank-delete" id="rankDelete">删除在线账号</button></div>
-<div class="rank-table"><div class="rank-row rank-label"><span>排名</span><span>昵称</span><span>模拟余额</span><span>已结算</span></div><div id="rankEntries"><p>正在加载…</p></div></div>
-<div class="rank-foot"><a href="https://paper-scratch-rank.xiaozhangzzza.chatgpt.site/privacy" target="_blank" rel="noopener">排行榜隐私说明</a><button id="rankRefresh">刷新</button></div>
-</div></section><script>
-'use strict';
-const rankApi='https://paper-scratch-rank.xiaozhangzzza.chatgpt.site';
-const rankDialog=$('rankDialog');
-const rankStatus=$('rankStatus');
-let rankToken='',rankHealth=null,rankProfile=null,rankBusy=false,rankAuthMode='login';
-function rankStore(k,v){try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{}}
-function rankStored(k){try{return sessionStorage.getItem(k)||''}catch{return ''}}
-function rankText(s){rankStatus.textContent=s}
-async function rankRequest(path,body){
- const options={method:body===undefined?'GET':'POST',headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(12000)};
- if(body!==undefined){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}
- if(rankToken)options.headers.Authorization='Bearer '+rankToken;
- const r=await fetch(rankApi+path,options);const j=await r.json();if(!r.ok){const e=new Error(j.error||'排行榜连接失败');e.status=r.status;throw e}return j;
-}
-function authMode(mode){
- rankAuthMode=mode;const reg=mode==='register',reset=mode==='reset';
- $('rankConsentRow').hidden=!reg;$('rankRecoveryRow').hidden=!reset;$('rankPassword').autocomplete=mode==='login'?'current-password':'new-password';
- $('rankPassword').value='';$('rankRecoveryInput').value='';$('rankConsent').checked=false;
- $('rankLogin').textContent=reg?'创建账号':reset?'重置密码':'登录';
- document.querySelectorAll('[data-rank-auth]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rankAuth===mode)));
-}
-function showRecovery(code){
- if(!code)return;$('rankRecoveryCode').value=code;$('rankRecoveryPanel').hidden=false;
-}
-async function submitRankAuth(e){
- e.preventDefault();if(rankBusy||!rankHealth?.localAuth)return;rankBusy=true;$('rankLogin').disabled=true;
- const username=$('rankUsername').value.trim(),password=$('rankPassword').value,mode=rankAuthMode;
- try{let payload={username,password};if(mode==='register')payload.accept=$('rankConsent').checked;if(mode==='reset')payload.recoveryCode=$('rankRecoveryInput').value.trim();
-  const result=await rankRequest('/api/auth/'+mode,payload);
-  rankToken=result.token;rankStore('paper-rank-token',rankToken);rankStore('paper-rank-username',username);rankStore('paper-rank-view',null);
-  $('rankPassword').value='';$('rankRecoveryInput').value='';
-  await rankedSync();renderRankProfile();showRecovery(result.recoveryCode);await refreshRankPanel();
- }catch(err){rankText(err.message||'账号操作失败，请重试')}finally{rankBusy=false;$('rankLogin').disabled=!rankHealth?.localAuth}
-}
-function renderRankRows(entries){
- const el=$('rankEntries');el.replaceChildren();
- if(!entries.length){let p=document.createElement('p');p.textContent='暂无已公开成绩。';el.append(p);return}
- for(const row of entries){let d=document.createElement('div');d.className='rank-row';for(const val of [row.rank,row.alias,'¥'+Number(row.balance).toLocaleString('zh-CN'),row.settled]){let x=document.createElement('span');x.textContent=String(val);d.append(x)}el.append(d)}
-}
-function renderRankProfile(){
- $('rankProfile').hidden=!rankProfile;$('rankLoginArea').hidden=!!rankProfile;
- if(rankProfile){$('rankAlias').value=rankProfile.alias;$('rankListed').checked=rankProfile.listed}
- $('rankLogin').disabled=!rankHealth?.database||!rankHealth?.localAuth||rankBusy;
-}
-async function refreshRankPanel(){
- if(rankBusy&&!rankedMode)return;
- try{const [health,list]=await Promise.all([rankRequest('/api/health'),rankRequest('/api/leaderboard')]);rankHealth=health;renderRankRows(list.entries||[]);
- rankText(rankedMode&&rankProfile?'已登录 · 在线模拟账本独立保存。':!health.localAuth?'排行榜数据库已连接；账号服务暂未开放。':'注册独立账号即可同步存档，也可以继续游客试玩。');
- }catch(e){rankText('排行榜暂时无法连接，请稍后刷新。');$('rankEntries').replaceChildren();const p=document.createElement('p');p.textContent='暂不可用';$('rankEntries').append(p)}
- renderRankProfile();
-}
-function openRank(){rankDialog.hidden=false;$('rankClose').focus();refreshRankPanel()}
-function closeRank(){rankDialog.hidden=true}
-['rankOpen','worldRank','handRank'].forEach(id=>$(id).onclick=openRank);
-$('rankClose').onclick=closeRank;$('rankRefresh').onclick=refreshRankPanel;$('rankAuthForm').addEventListener('submit',submitRankAuth);document.querySelectorAll('[data-rank-auth]').forEach(b=>b.onclick=()=>authMode(b.dataset.rankAuth));authMode('login');$('rankUsername').value=rankStored('paper-rank-username');$('rankCopyRecovery').onclick=async()=>{try{await navigator.clipboard.writeText($('rankRecoveryCode').value);$('rankCopyRecovery').textContent='已复制'}catch{$('rankRecoveryCode').select();$('rankCopyRecovery').textContent='请长按复制'}};$('rankDismissRecovery').onclick=()=>{$('rankRecoveryPanel').hidden=true;$('rankRecoveryCode').value=''};
-rankDialog.addEventListener('click',e=>{if(e.target===rankDialog)closeRank()});
-window.addEventListener('keydown',e=>{if(!rankDialog.hidden){if(e.key==='Escape'){closeRank();e.preventDefault()}e.stopImmediatePropagation()}},true);
-function persistRankedView(){
- if(!rankedMode||!ticket?.rankedTicketId||ticket.done)return;
- rankStore('paper-rank-view',JSON.stringify({id:ticket.rankedTicketId,pullProgress:ticket.pullProgress,openTabs:ticket.openTabs,pullBack:ticket.pullBack,revealed:ticket.revealed}));
-}
-function restoreRankedView(pending){
- try{const v=JSON.parse(rankStored('paper-rank-view'));if(v?.id===pending.rankedTicketId){if(pending.product.kind==='pull'&&Array.isArray(v.pullProgress)&&v.pullProgress.length===pending.product.rows){pending.pullProgress=v.pullProgress;pending.openTabs=Array.isArray(v.openTabs)?v.openTabs:[];pending.pullBack=!!v.pullBack}pending.revealed=!!v.revealed}}catch{}
-}
-function setRankedState(p){
- rankedMode=true;rankedVersion=p.version;state=p.state;staleState=false;maskRestoring=false;rankProfile={alias:p.alias,listed:p.listed};$('saveNotice').hidden=true;
- ticket=null;if(state.pending){restoreRankedView(state.pending);shop=state.pending.shop;selected=state.pending.product;showShop(shop);place(state.pending)}else{switchShop(shop)}
- document.querySelector('.heldHud b').textContent='柜台 · 在线模拟';update();
-}
-async function rankedSync(){
- const p=await rankRequest('/api/me');setRankedState(p);renderRankProfile();return true;
-}
-function rankGuestReload(){rankStore('paper-rank-token',null);rankStore('paper-rank-view',null);location.reload()}
-async function rankedIssue(){
- if(transactionBusy||staleState||ticket&&!ticket.done)return false;
- transactionBusy=true;update();try{const p=await rankRequest('/api/issue',{productId:selected.id,version:rankedVersion,...(state.bookSchema===3?{bookKey:selectedBookKey(selected)}:{})});rankedVersion=p.version;state=p.state;rankStore('paper-rank-view',null);place(state.pending);window.dispatchEvent(new CustomEvent('paper:take'));return true}
- catch(e){if(e.status===401){rankGuestReload();return false}if(e.status===409)try{await rankedSync()}catch{}$('result').textContent=e.message||'在线领票失败';return false}finally{transactionBusy=false;update()}
-}
-async function rankedSettle(t){
- if(transactionBusy||!rankedMode||!t||t.done)return false;
- transactionBusy=true;update();try{const p=await rankRequest('/api/settle',{ticketId:t.rankedTicketId,version:rankedVersion});rankedVersion=p.version;state=p.state;t.done=true;clearSavedMask();rankStore('paper-rank-view',null);$('result').textContent=p.result?'已结算，返还 ¥'+p.result+'（在线模拟）':'已结算，本票无奖';return true}
- catch(e){if(e.status===401){rankGuestReload();return false}if(e.status===409){try{await rankedSync()}catch{}}$('result').textContent=e.message||'在线结算失败';return false}finally{transactionBusy=false;update()}
-}
-$('rankProfileSave').onclick=async()=>{if(rankBusy||!rankToken)return;rankBusy=true;try{rankProfile=await rankRequest('/api/profile',{alias:$('rankAlias').value,listed:$('rankListed').checked});await refreshRankPanel()}catch(e){rankText(e.message)}finally{rankBusy=false}};
-$('rankLogout').onclick=async()=>{if(rankBusy)return;rankBusy=true;try{await rankRequest('/api/logout',{});rankGuestReload()}catch(e){if(e.status===401)rankGuestReload();else rankText(e.message)}finally{rankBusy=false}};
-$('rankDelete').onclick=async()=>{if(rankBusy||!confirm('永久删除在线账号、历史和榜单成绩？游客本地存档不会被删除。'))return;rankBusy=true;try{await rankRequest('/api/account/delete',{confirm:'DELETE_RANKED_ACCOUNT'});rankGuestReload()}catch(e){rankText(e.message)}finally{rankBusy=false}};
-(async()=>{
- rankToken=rankStored('paper-rank-token');
- if(!rankToken)return;transactionBusy=true;update();
- try{await rankedSync();openRank()
- }catch(e){rankToken='';rankStore('paper-rank-token',null);openRank();rankText(e.message||'登录失败，请重试。')}finally{transactionBusy=false;update()}
-})();
-
-</script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=12p2"></script></body></html>
+<div id="rankProfile" hidden><p id="rankIdentityLabel"></p><label for="rankAlias">显示昵称</label><input id="rankAlias" maxlength="15" autocomplete="off"><label class="rank-check"><input type="checkbox" id="rankListed"> 对其他玩家公开昵称及模拟成绩</label><div class="rank-actions"><button id="rankProfileSave">保存设置</button><button id="rankLogout">退出登录</button></div><button class="rank-delete" id="rankDelete">删除在线账号</button></div>
+<div id="rankTableRegion"><div id="rankTotal">全服公开榜 · 前100名</div><div class="rank-table" role="table" aria-label="全服实时联网模拟排名"><div class="rank-row rank-label" role="row"><span role="columnheader">排名</span><span role="columnheader">昵称</span><span role="columnheader">模拟余额</span><span role="columnheader">已结算</span></div><div id="rankEntries" role="rowgroup"><p>正在加载…</p></div></div></div>
+<div class="rank-foot"><a href="https://paper-scratch-rank.xiaozhangzzza.chatgpt.site/privacy" target="_blank" rel="noopener">排行榜隐私说明</a><a class="rank-live-diagnostic" href="https://paper-scratch-rank.xiaozhangzzza.chatgpt.site/api/health" target="_blank" rel="noopener noreferrer">网络诊断</a><button id="rankRefresh">立即刷新</button></div>
+</div></section><script src="rank-live.js?v=13r1"></script><script src="ranked.js?v=13r1"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=12p2"></script></body></html>
