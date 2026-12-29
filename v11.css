@@ -1,0 +1,51 @@
+/* V11: 24 new individually composed print artworks and product-specific ticket furniture. */
+.pack[data-theme],.ticket[data-theme] .ticket-head{
+ background-image:linear-gradient(90deg,var(--plate) 0%,var(--plate) 16%,color-mix(in srgb,var(--plate) 82%,transparent) 34%,transparent 56%),var(--art),url(v9-security.webp)!important;
+ background-size:100% 100%,auto 100%,230px auto!important;background-position:left center,right center,left center!important
+}
+.ticket[data-theme] .ticket-head{min-height:140px}
+.ticket[data-theme] .ticket-head .ticket-price{top:11px;right:11px;box-shadow:none}
+.ticket[data-theme=s6] .ticket-head .ticket-price{top:auto;bottom:10px;right:12px}
+.ticket[data-theme=s6] .cell-label{font-family:system-ui;font-weight:900;font-variant-numeric:tabular-nums;color:#a14115}
+.ticket[data-theme=s6] .cell{border-top:2px solid #b25b30;border-bottom:2px solid #b25b30;margin:2px}
+.ticket[data-theme=s3] .grid .cell{border-bottom:1px solid #d29878;background:#b24b1b09}
+.ticket[data-theme=s3] .grid .cell:nth-child(3n+1){border-left:3px solid #bd4c2b}
+.ticket[data-theme=s1] .bonus-zone{border-style:dotted;border-color:#2b7b87;background:#bedfd55c}
+.ticket[data-theme=s7] .cell:nth-child(5n+1),.ticket[data-theme=w7] .cell:nth-child(5n+1){border-left:2px solid var(--paper-line)}
+.ticket[data-theme=s7] .cell-label,.ticket[data-theme=w7] .cell-label{font-variant-numeric:tabular-nums;text-transform:uppercase;letter-spacing:1px}
+.ticket[data-theme=s2] .winners{display:flex;align-items:center;gap:10px}
+.ticket[data-theme=s2] .target-number{border-radius:20px!important;border:1px solid #8e75a8}
+.ticket[data-theme=s8] .grid .cell:nth-child(3n+1),.ticket[data-theme=s8] .grid .cell:nth-child(3n+2){background:radial-gradient(ellipse at center,#d5c0e844 0 52%,transparent 60%)}
+.ticket[data-theme=s4] .zone-title{background:#783826;color:#fff3d7;letter-spacing:.35px;padding:5px 7px;text-shadow:none}
+.ticket[data-theme=s5] .grid .cell:nth-child(4n+1){border-left:3px double #8494b2}
+.ticket[data-theme=s5] .grid .cell{border-bottom:2px double #a3aec3}
+.ticket[data-theme=w6] .cell:nth-child(3n+1),.ticket[data-theme=w6] .cell:nth-child(3n+2){background:linear-gradient(90deg,#e4bf8d1c,#ba73393c,#e7c69522);border:1px solid #b9814d55;border-radius:5px;margin:1px}
+.ticket[data-theme=w6] .cell-label::after{content:"";display:inline-block;vertical-align:middle;background:#a77446;border-radius:50%;width:4px;height:4px;margin-left:4px}
+.ticket[data-theme=w3] .scratch-zone{background-image:linear-gradient(130deg,#deeee5c9,#b0cdbd80),url(v9-paper.webp)}
+.ticket[data-theme=w3] .grid .cell{border:1px solid #699e9650;border-radius:10px;margin:2px}
+.ticket[data-theme=w1] .grid .cell{border:0;background:transparent;margin:2px}
+.ticket[data-theme=w1] .grid .cell.hit .scratch-target{outline:2px solid #b47e20;outline-offset:-2px}
+.ticket[data-theme=w7] .winners{background:#f0d79c44;border-color:#a8822b}
+.ticket[data-theme=w4] .grid .cell:nth-child(3n+1){border-left:4px double #648454}
+.ticket[data-theme=w4] .grid .cell{border-bottom:1px solid #72926455}
+.ticket[data-theme=w2] .cell{border-bottom:2px solid #a7814b66}
+.ticket[data-theme=w2] .cell:nth-child(4n){border-left:2px solid #946535;background:#d8b87830}
+.ticket[data-theme=w8] .grid{position:relative;background:linear-gradient(90deg,#9ab28c40,#d6e9c44d)}
+.ticket[data-theme=w8] .grid .cell:not(:last-child){border:1px solid #4c766650;margin:1px}
+.ticket[data-theme=w8] .grid .cell:last-child{background:#c8dcae;grid-column:1/-1}
+.winningLine{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:3}
+.ticket[data-theme=w5] .grid .cell:nth-child(3n+1),.ticket[data-theme=w5] .grid .cell:nth-child(3n+2){background:radial-gradient(ellipse at center,#dc9fbb22 0 56%,transparent 62%)}
+.ticket[data-theme=i6] .pull-grip{border-radius:20% 45% 45% 20%;color:#892a27}
+.ticket[data-theme=i7] .pull-window{border-top:2px solid #a4915e;border-bottom:2px solid #9e8a4f}
+.ticket[data-theme=i1] .pull-window{border-left:3px solid #a3442f}
+.ticket[data-theme=i2] .pull-flap{background:linear-gradient(90deg,#cdb88b5c,#e3cba66e),url(v9-pullPaper.webp) center/170px!important}
+.ticket[data-theme=i3] .pull-row-label{color:#174671;border-bottom:1px dashed #50768b55}
+.ticket[data-theme=i8] .pull-row-label{color:#153858;letter-spacing:1.2px}
+.ticket[data-theme=i4] .pull-grip{border:2px double #b79a61;background-color:#e8d5a6}
+.ticket[data-theme=i5] .pull-window{border:1px solid #9f6954;background:#f1e2cd}
+.perf-start{display:block;margin:12px auto 0;padding:10px 16px;border:1px solid #86a0a4;color:#e8eceb;background:#27373d;border-radius:8px;min-height:44px}
+.perf-panel{position:fixed;right:10px;bottom:10px;z-index:150;max-width:min(325px,calc(100vw - 20px));background:#132127ee;border:1px solid #70939d;border-radius:10px;padding:10px 12px;color:#e5ecea;font:12px/1.35 system-ui;box-shadow:0 3px 16px #0008}
+.perf-panel div{display:flex;gap:6px;align-items:center}.perf-panel p{margin:4px 0;font-variant-numeric:tabular-nums}.perf-panel small{font-size:10px;color:#c0c8c7}.perf-panel button{margin-left:auto;border:0;background:#374a51;color:#fff;border-radius:5px;padding:1px 8px;min-height:26px!important}
+.perf-panel[hidden]{display:none!important}
+@media(max-width:640px){.ticket[data-theme] .ticket-head{min-height:126px!important}.ticket[data-theme] .ticket-head .ticket-price{top:8px;right:8px}.ticket[data-theme=s6] .ticket-head .ticket-price{top:auto;bottom:8px}.perf-panel{max-width:calc(100vw - 16px);bottom:8px;right:8px}}
+.ticket[data-theme] .ticket-head{background-image:linear-gradient(90deg,var(--plate) 0%,var(--plate) 36%,color-mix(in srgb,var(--plate) 70%,transparent) 51%,transparent 67%),var(--art),url(v9-security.webp)!important}

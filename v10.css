@@ -54,8 +54,6 @@ main.layout,.store,.desk,.worktop,.side,.rack{min-width:0}
 .ticket[data-theme=s2] .ticket-head{background-size:100% 100%,auto 112%,230px auto!important}
 .ticket[data-theme=w8] .ticket-head{background-size:100% 100%,auto 115%,230px auto!important}
 .ticket[data-theme=i8] .ticket-head{background-size:100% 100%,auto 115%,230px auto!important}
-.coin.modelReady{width:160px!important;height:520px!important;transform:translate(-22.7%,-35.2px)!important}
-@media(max-width:640px){.coin.modelReady{width:124px!important;height:403px!important;transform:translate(-22.7%,-27.3px)!important}}
 @media(prefers-reduced-motion:reduce){.pull-row.tearing .pull-fold,.pull-row.opened .pull-content{animation:none!important;transition:none!important}}
 .ticket[data-kind=pull].pullReverse .ticket-info{display:block!important}
 .ticket[data-kind=pull]>.pull-zone,.ticket[data-kind=pull].pullReverse>.pull-zone{margin:8px 9px 10px;padding:7px 8px 12px}
@@ -68,7 +66,3 @@ main.layout,.store,.desk,.worktop,.side,.rack{min-width:0}
 .pull-curl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .pull-row.partial .pull-window:has(.pull-curl:not([hidden])) .pull-fold{opacity:.36;width:11px}
 .ticket[data-kind=pull],.ticket[data-kind=pull].pullReverse{border-width:1px!important}
-.coin.modelReady{width:600px!important;height:520px!important;transform:translate(-36.3px,-35.2px)!important}
-@media(max-width:640px){.coin.modelReady{width:465px!important;height:403px!important;transform:translate(-28.1px,-27.3px)!important}}
-#supportSleeve{position:fixed;z-index:63;pointer-events:none;transform:rotate(31deg);transform-origin:50% 0;clip-path:polygon(3% 0,97% 0,125% 100%,-25% 100%);background:repeating-linear-gradient(115deg,#9ba4b104 0 1px,transparent 1px 3px),linear-gradient(90deg,#192027,#35414a 48%,#27313b 72%,#131b23);box-shadow:inset 1px 0 3px #a9b5be21}
-#supportSleeve[hidden]{display:none!important}
