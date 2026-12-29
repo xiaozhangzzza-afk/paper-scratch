@@ -1,0 +1,73 @@
+/* V9 print and material pass. All art is original fictional paper graphics. Numbers/rules remain real DOM text. */
+.pack,.ticket{--plate:#274953;--ink-gold:#d8c49c;--stock:#f7efdc;--paper-line:#8e8167;--print-text:#fff4d5}
+[data-theme=s1]{--plate:#07515a;--ink-gold:#a8d5c8;--stock:#e8efeb;--paper-line:#597d79}
+[data-theme=s2]{--plate:#402157;--ink-gold:#d6c1ed;--stock:#f0e9f4;--paper-line:#81749f}
+[data-theme=s3]{--plate:#843019;--ink-gold:#f7c89b;--stock:#f2e6d8;--paper-line:#ad744b}
+[data-theme=s4]{--plate:#71362e;--ink-gold:#e0aa86;--stock:#f2e0d1;--paper-line:#a6664d}
+[data-theme=s5]{--plate:#183653;--ink-gold:#d9dce4;--stock:#e5e9ee;--paper-line:#657e95}
+[data-theme=s6]{--plate:#862c1b;--ink-gold:#ffd5a0;--stock:#f6e2d1;--paper-line:#b27844}
+[data-theme=s7]{--plate:#085257;--ink-gold:#b8e3db;--stock:#dceeea;--paper-line:#5d9393}
+[data-theme=s8]{--plate:#4c2c63;--ink-gold:#e6c8a4;--stock:#efe8f1;--paper-line:#9b72a5}
+[data-theme=w1]{--plate:#841c1b;--ink-gold:#e9c477;--stock:#fff1d2;--paper-line:#b27043}
+[data-theme=w2]{--plate:#65451c;--ink-gold:#eaca7c;--stock:#f5ecd1;--paper-line:#a28245}
+[data-theme=w3]{--plate:#0f655b;--ink-gold:#dcce82;--stock:#e2eede;--paper-line:#70937f}
+[data-theme=w4]{--plate:#2b5132;--ink-gold:#d9c692;--stock:#e8efda;--paper-line:#73854b}
+[data-theme=w5]{--plate:#84284d;--ink-gold:#e9b98c;--stock:#f9e4e8;--paper-line:#af7d8d}
+[data-theme=w6]{--plate:#951c20;--ink-gold:#fff0b0;--stock:#f9e9d9;--paper-line:#af6740}
+[data-theme=w7]{--plate:#986517;--ink-gold:#ffed9e;--stock:#f6e8c6;--paper-line:#b9984b}
+[data-theme=w8]{--plate:#225945;--ink-gold:#e9cb87;--stock:#e3eddd;--paper-line:#79917d}
+[data-theme=i1]{--plate:#1e5149;--ink-gold:#e8b174;--stock:#f2e5ca;--paper-line:#828d72}
+[data-theme=i2]{--plate:#58401f;--ink-gold:#e8cf94;--stock:#f2e5cc;--paper-line:#9b8464}
+[data-theme=i3]{--plate:#1c3249;--ink-gold:#e0c282;--stock:#e9e6df;--paper-line:#8b8a79}
+[data-theme=i4]{--plate:#4b2a57;--ink-gold:#dec69a;--stock:#f0e5d9;--paper-line:#9b7896}
+[data-theme=i5]{--plate:#631d29;--ink-gold:#eec795;--stock:#f3e2d5;--paper-line:#a77867}
+[data-theme=i6]{--plate:#7a2625;--ink-gold:#f0c592;--stock:#f3e1ce;--paper-line:#a6755d}
+[data-theme=i7]{--plate:#163f32;--ink-gold:#e8c18a;--stock:#eee5cf;--paper-line:#848b66}
+[data-theme=i8]{--plate:#203959;--ink-gold:#e4c588;--stock:#eae3d3;--paper-line:#7a8ba0}
+body:not(.handMode) .desk{background:linear-gradient(100deg,#2621145c,transparent 48%,#24180d70),url(v9-walnut.webp) center/570px}
+body:not(.handMode)[data-shop=sport] .desk{background:linear-gradient(100deg,#243c42bb,#253a3c9e 55%,#162530c9),url(v9-limestone.webp) center/490px}
+body:not(.handMode)[data-shop=welfare] .desk{background:linear-gradient(100deg,#3a201e55,transparent 55%,#3f201b80),url(v9-walnut.webp) center/570px}
+body:not(.handMode) .desk:before{display:none}
+body:not(.handMode) .desk:after{box-shadow:inset 0 0 75px #10151868}
+.pack[data-theme],.ticket[data-theme] .ticket-head{
+  background-color:var(--plate)!important;
+  background-image:linear-gradient(90deg,var(--plate) 0%,var(--plate) 23%,color-mix(in srgb,var(--plate) 85%,transparent) 44%,transparent 70%),var(--art),url(v9-security.webp)!important;
+  background-position:left center,right top,left center!important;
+  background-size:100% 100%,auto 141%,230px auto!important;
+  background-repeat:no-repeat,no-repeat,repeat!important;
+  background-blend-mode:normal,normal,soft-light!important;
+}
+.pack[data-theme]{border:1px solid var(--ink-gold);box-shadow:0 2px 0 #decdb2,0 4px 0 #aca18c,0 8px 13px #211a1680;border-radius:1px;padding:13px 9px;position:relative}
+.pack[data-theme]::after{inset:3px!important;border:1px solid var(--ink-gold);background:none!important;opacity:.59!important}
+.pack b{font-weight:900;color:var(--print-text);font-size:15px;text-shadow:1px 1px #151918,0 1px 5px #000;max-width:85%;position:relative;z-index:1}
+.pack span{color:#f8ecd7;font-size:10px;font-style:normal;position:relative;z-index:1;max-width:76%;text-shadow:0 1px 3px #000}
+.pack strong{right:7px;top:auto;bottom:8px;border:1px solid #bda574;color:#261d13;background:#f0e4c7;font-size:17px;box-shadow:0 1px 4px #0005;border-radius:0;z-index:1}
+.ticket[data-theme]{background-color:var(--stock);background-image:linear-gradient(120deg,var(--stock),color-mix(in srgb,var(--stock) 68%,transparent)),url(v9-paper.webp);background-blend-mode:multiply,normal;background-size:100%,265px;border-color:#c5b89d;border-radius:1px;box-shadow:0 1px 0 #f3e7ca,0 3px 0 #bab094,0 4px 1px #84765f,0 10px 16px #0006,0 25px 30px #0003}
+.ticket[data-theme] .ticket-head{min-height:clamp(134px,32vw,165px);padding:20px 20px 10px;text-align:left;border-bottom:4px double var(--ink-gold);isolation:isolate}
+.ticket[data-theme] .ticket-head::before{inset:6px!important;border:1px solid var(--ink-gold);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink-gold) 31%,transparent);background:none!important;opacity:.73!important}
+.ticket[data-theme] .ticket-brand{font-family:"Microsoft YaHei",system-ui,sans-serif;font-size:10px;text-shadow:0 1px 2px #000;color:#f4ead2;letter-spacing:1.1px;padding-left:2px;max-width:calc(100% - 50px)}
+.ticket[data-theme] .ticket-title{font-family:"Microsoft YaHei",system-ui,sans-serif;font-weight:930;letter-spacing:2px;font-size:clamp(24px,5.6vw,39px);text-shadow:0 1px 0 #372612,1px 2px 0 #392914,0 3px 6px #1119;margin:15px 0 14px;padding-left:1px;color:var(--print-text);max-width:78%;line-height:1.05;transform:none}
+.ticket[data-theme^=s] .ticket-title{font-style:italic;letter-spacing:0;text-shadow:1px 1px #152332,2px 2px #152332,0 3px 5px #000}
+.ticket[data-theme^=w] .ticket-title{font-family:"KaiTi","STKaiti","SimSun",serif;letter-spacing:3px;font-weight:900;text-shadow:0 1px #4c271a,1px 2px #553126,0 3px 6px #0009}
+.ticket[data-theme^=i] .ticket-title{font-family:Georgia,"SimSun",serif;letter-spacing:1px;font-size:clamp(27px,5.1vw,32px);font-weight:900;max-width:84%;margin-top:14px;margin-bottom:9px}
+.ticket[data-kind=pull] .ticket-title .pull-en{letter-spacing:.8px;color:#fff1d2;font:700 10px/1.15 Georgia,serif;text-shadow:0 1px 2px #000}
+.ticket[data-theme] .ticket-price{right:13px;top:13px;padding:5px 10px;font-size:21px;color:#32251a;background:linear-gradient(110deg,#fdf3db,#e8d1ab);border:1px solid #c8ac76;border-radius:1px;box-shadow:inset 0 0 0 2px #fff7de99,1px 2px 4px #0005;font-variant-numeric:tabular-nums;font-family:Georgia,"Microsoft YaHei",sans-serif;letter-spacing:0}
+.ticket #topPrize{font-weight:750;color:#f2e5c8;max-width:75%;text-shadow:0 1px 2px #000;padding-left:2px}
+.ticket .ticket-info{background:linear-gradient(160deg,#fff9e88f,#fff9e84a),url(v9-paper.webp) center/260px;font-size:12px;line-height:1.45;border:1px solid color-mix(in srgb,var(--paper-line) 60%,transparent)}
+.ticket[data-theme] .scratch-zone{background-image:linear-gradient(130deg,color-mix(in srgb,var(--stock) 87%,transparent),color-mix(in srgb,var(--stock) 62%,transparent)),url(v9-paper.webp);background-size:100%,220px;background-blend-mode:multiply,normal;border:1px solid var(--paper-line);outline:1px solid color-mix(in srgb,var(--paper-line) 29%,transparent);outline-offset:2px}
+.ticket .winners{border-color:var(--paper-line)}
+.ticket .cell-label,.ticket .zone-title{color:#332c20;text-shadow:0 1px #fff7db}
+.ticket[data-theme] .scratch-target{background-image:url(v9-paper.webp);background-size:230px;background-blend-mode:multiply}
+.ticket .cell.hit .scratch-target{background-image:linear-gradient(0deg,#fff5aa8c,#fff7b98a),url(v9-paper.webp)}
+.ticket .ticket-foot{background:linear-gradient(0deg,#ad955d0c,transparent),url(v9-paper.webp) center/260px;border-color:var(--paper-line)}
+.ticket .ticket-foot .simfoil{background:linear-gradient(130deg,#f4f4e578,#bfc4c482,#d6d1c981),url(v9-security.webp) center/116px;border:1px solid #a3a7a1;font-weight:700;color:#333a3a;text-shadow:0 1px #fff;font-size:8.5px}
+.ticket-back{background:linear-gradient(100deg,#fff7e6a0,#e9dfc180),url(v9-pullPaper.webp) center/280px!important}
+.ticket[data-kind=pull] .pull-face{background:linear-gradient(0deg,#fff5daa0,#f6ead7b0),url(v9-paper.webp) center/230px}
+.ticket.pullReverse{background-image:linear-gradient(90deg,#d8ceb770,transparent 10%,transparent 90%,#b6ac9a60),url(v9-pullPaper.webp);background-size:100%,265px;border:1px solid #9c8a6e}
+.ticket.pullReverse .pull-zone{background:linear-gradient(90deg,#f5eedcb0,#e9dfcb90),url(v9-pullPaper.webp) center/235px}
+.ticket.pullReverse .pull-flap{background:linear-gradient(0deg,#b9b0a698,#fffeef55 23%,#f0e9db38 65%,#b4a89987),url(v9-pullPaper.webp) left center/180px!important;border-color:#9b8d79;box-shadow:inset 0 1px 2px #fff5,inset 0 -1px 3px #795b3267}
+.ticket .pull-grip{background:linear-gradient(90deg,#f4ede178,#dfd6b77a),url(v9-pullPaper.webp) center/100px!important}
+.ticket .pull-fold,.tornStrip{background-image:linear-gradient(90deg,#938472a0,#faf2db66 32%,#ece1c955 60%,#88775f8a),url(v9-pullPaper.webp);background-size:100%,115px}
+.ticket .pull-window .pull-content{background-image:url(v9-paper.webp);background-size:200px}
+body.handMode.handTicket .ticket[data-theme]{box-shadow:0 1px 0 #e8dbb9,0 3px 0 #b9a888,0 8px 20px #0007,0 21px 35px #0004}
+@media(max-width:640px){.ticket[data-theme] .ticket-head{min-height:125px!important;padding:13px 11px 9px}.ticket[data-theme] .ticket-title{font-size:clamp(22px,6vw,30px)!important;max-width:83%;margin:12px 0}.ticket[data-theme^=i] .ticket-title{font-size:26px!important}.ticket[data-theme] .ticket-price{top:10px;right:10px;font-size:16px;padding:4px 7px}.ticket #topPrize{font-size:11px!important}.pack strong{font-size:15px}}
