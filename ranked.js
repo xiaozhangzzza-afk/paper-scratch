@@ -320,7 +320,7 @@ async function restoreRankSession(forceGuest=false){
 }
 async function rankedIssue(){
  if(rankRestoring||!rankToken){openRank();return false}if(transactionBusy||staleState||ticket&&!ticket.done)return false;
- transactionBusy=true;update();try{const p=await rankRequest('/api/issue',{productId:selected.id,version:rankedVersion,...(state.bookSchema===3?{bookKey:selectedBookKey(selected)}:{})});rankedVersion=p.version;state=p.state;rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);place(state.pending);window.dispatchEvent(new CustomEvent('paper:take'));rankLive.refresh('issue');return true}
+ transactionBusy=true;update();try{const p=await rankRequest('/api/issue',{productId:selected.id,version:rankedVersion,...(state.bookSchema===3?{bookKey:selectedBookKey(selected),...(state.selectPositions===true?{bookPosition:selectedBookPosition(selected)}:{})}:{})});rankedVersion=p.version;state=p.state;rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);place(state.pending);window.dispatchEvent(new CustomEvent('paper:take'));rankLive.refresh('issue');return true}
  catch(e){if(e.status===401){onRankSessionExpired();openRank();return false}if(e.status===409)try{await rankedSync()}catch{}$('result').textContent=e.message||'在线领票失败';return false}finally{transactionBusy=false;update()}
 }
 async function rankedSettle(t){
