@@ -827,11 +827,11 @@ if(ticket){shop=ticket.shop;selected=ticket.product;showShop(shop);place(ticket)
 </script>
 <section id="explorer" hidden aria-label="第一人称 3D 街区"><canvas id="world" aria-label="3D 街区，使用 WASD 或屏幕按钮移动"></canvas><div class="hudtop"><div class="hudpanel"><div class="hudtitle">纸上乐 · 5D 体验</div><div id="locationText">街区</div><span id="worldBalance" class="hudbalance">¥500 模拟</span></div><div class="hudbuttons"><button type="button" id="worldSettings" class="game-settings-gear" aria-label="设置" title="设置" aria-haspopup="dialog" aria-controls="gameSettings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M9.4 3.1h5.2l.7 2.7 1.9 1.1 2.7-.8 2.5 4.3-2 1.9v2.2l2 1.9-2.5 4.3-2.7-.8-1.9 1.1-.7 2.7H9.4l-.7-2.7-1.9-1.1-2.7.8-2.5-4.3 2-1.9v-2.2l-2-1.9 2.5-4.3 2.7.8 1.9-1.1Z" transform="translate(0 -1) scale(1 .94)"/></svg></button><button id="worldGuide">指南</button><button id="worldLedger">账本</button><button id="worldRank">排行榜</button><button id="directPlay">直接刮票</button></div></div><div class="shortcut"><button id="fastSport">进入运动店</button><button id="fastWelfare">进入公益店</button><button id="fastIntl">进入海外店</button><button id="backStreet" hidden>返回街区</button><button id="fastCounter" hidden>到柜台选票</button></div><div class="crosshair"></div><div class="worldbottom"><div class="joystick"><button data-move="w" aria-label="向前">↑ <small>W</small></button><button data-move="a" aria-label="左移">← <small>A</small></button><button data-move="s" aria-label="向后">↓ <small>S</small></button><button data-move="d" aria-label="右移">→ <small>D</small></button><button class="turn" data-move="left" aria-label="向左转">左转</button><button class="turn" data-move="right" aria-label="向右转">右转</button></div><div id="worldHint" class="worldhint">WASD 行走 · 方向键转向 · E 互动 · Esc 返回</div><button id="interaction" class="interact">互动 <kbd>E</kbd></button></div><div id="transitionShade"></div><div id="welcomeTip" hidden><b>初次来到纸上乐？</b><span>三家主题店、24款模拟票。点店招进入，或快速选票。</span><button id="tipGuide">查看玩法</button><button id="tipClose" aria-label="关闭引导">×</button></div><div class="worldnote">非官方模拟 · 模拟人民币不可兑换</div></section>
 <section id="rankDialog" hidden role="dialog" aria-modal="true" aria-label="在线排行榜">
-<div class="rank-card"><div class="rank-head"><div><div class="rank-kicker">纸上乐 · ONLINE</div><h2>在线排行榜</h2></div><button id="rankClose" aria-label="关闭排行榜">×</button></div>
-<p class="rank-note">排行榜按账号历史最高实际模拟余额排名（重开只恢复500，不累加补给），同时记录最高单张模拟奖金。旧档缺失较早记录时标 *，本地试玩不参加全服榜。</p>
+<div class="rank-card"><div class="rank-head"><div><div class="rank-kicker">纸上乐 · ONLINE</div><h2>在线排行榜</h2></div><div class="rank-head-actions"><button id="rankProfileToggle" type="button" hidden aria-label="账号设置" title="账号设置" aria-expanded="false" aria-controls="rankProfile">⚙</button><button id="rankClose" aria-label="关闭排行榜">×</button></div></div>
+<p class="rank-note">全服实时成绩 · 仅限模拟币，不可兑换</p>
 <div id="rankConnection" data-state="connecting"><span class="rank-connection-main"><i class="rank-connection-dot" aria-hidden="true"></i><span id="rankConnectionLabel" role="status">正在连接服务器…</span></span><time id="rankConnectionTime">尚未取得联网数据</time></div>
 <div id="rankStatus" role="status">可创建独立联网账号或联网游客；本地账本不会上传。</div>
-<div id="rankSelf" hidden><div class="rank-self-heading"><span id="rankSelfName">我的排名</span><strong id="rankSelfPlace">尚无排名</strong></div><div class="rank-self-metrics"><span>历史最高余额 <b id="rankSelfBalance">—</b></span><span>最高单票 <b id="rankSelfMaxPrize">—</b></span><span>已结算 <b id="rankSelfSettled">—</b></span></div><p id="rankSelfNote"></p></div>
+
 <button id="rankLocalFallback" type="button" hidden>停止恢复联网账本，返回独立本地游客</button>
 <section id="rankLoginArea"><section id="rankGuestPanel" aria-label="联网游客"><div class="rank-guest-title">联网游客（无需注册）<span id="rankGuestResume" hidden>检测到已保存身份</span></div><p>独立联网账本从500模拟元开始。此设备保存随机身份，重新打开可继续；本地旧账本不会上传，清理浏览器数据可能无法恢复联网游客。</p><label class="rank-check"><input type="checkbox" id="rankGuestConsent"> 同意在联网榜单公开自动昵称、最高余额、最大单奖和已结算数，可在设置中取消公开。</label><button id="rankGuestStart" type="button" disabled>以联网游客身份开始／继续</button></section><div class="rank-auth-tabs" aria-label="账号操作"><button type="button" data-rank-auth="login" aria-pressed="true">登录</button><button type="button" data-rank-auth="register" aria-pressed="false">注册账号</button><button type="button" data-rank-auth="reset" aria-pressed="false">忘记密码</button></div><form id="rankAuthForm">
 <label class="rank-field" for="rankUsername">用户名<input id="rankUsername" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="3–24 位字母、数字、_ 或 -" required></label>
@@ -840,8 +840,9 @@ if(ticket){shop=ticket.shop;selected=ticket.product;showShop(shop);place(ticket)
 <div id="rankConsentRow" hidden><p class="rank-auth-hint rank-visible-notice">注册后默认加入全服榜，公开自动昵称、最高模拟余额、最大单奖及已结算张数。你可以在下方选择不公开，之后也可随时关闭。</p><label class="rank-check"><input type="checkbox" id="rankPrivateAtRegister"> 不公开我的模拟成绩</label><label class="rank-check"><input type="checkbox" id="rankConsent"> 我已阅读并同意<a href="https://ofowyiyqlsepgxvtaiqc.supabase.co/functions/v1/paper-rank/privacy" target="_blank" rel="noopener">隐私及上榜说明</a>，确认仅为虚拟模拟游戏</label></div><p class="rank-auth-hint">不用手机号或第三方账号。注册后请妥善保存恢复码；在线账本从500模拟元开始，与游客存档分开。</p><button id="rankLogin" type="submit" disabled>登录</button></form></section>
 <section id="rankRecoveryPanel" class="rank-recovery" hidden><h3>请妥善保存你的恢复码</h3><p>只显示这一次，丢失密码时用于找回账号。不要发给其他人。</p><input type="text" id="rankRecoveryCode" readonly aria-label="账号恢复码"><div class="rank-actions"><button type="button" id="rankCopyRecovery">复制恢复码</button><button type="button" id="rankDismissRecovery">我已保存</button></div></section>
 <div id="rankProfile" hidden><p id="rankIdentityLabel"></p><label for="rankAlias">显示昵称</label><input id="rankAlias" maxlength="15" autocomplete="off"><label class="rank-check"><input type="checkbox" id="rankListed"> 对其他玩家公开昵称及模拟成绩（最高余额、最大单奖和结算数）</label><div class="rank-actions"><button id="rankProfileSave">保存设置</button><button type="button" id="rankJoinNow" hidden>加入全服榜（公开昵称和成绩）</button><button id="rankLogout">退出登录</button></div><button class="rank-delete" id="rankDelete">删除在线账号</button></div>
-<div id="rankTableRegion"><div id="rankTotal">全服公开榜 · 前100名</div><div class="rank-table" role="table" aria-label="全服实时联网模拟排名"><div class="rank-row rank-label" role="row"><span role="columnheader">排名</span><span role="columnheader">昵称</span><span role="columnheader">最高余额</span><span role="columnheader">最大单奖</span><span role="columnheader">已结算</span></div><div id="rankEntries" role="rowgroup"><p>正在加载…</p></div></div></div>
-<div class="rank-foot"><a href="https://ofowyiyqlsepgxvtaiqc.supabase.co/functions/v1/paper-rank/privacy" target="_blank" rel="noopener">排行榜隐私说明</a><a class="rank-live-diagnostic" href="https://ofowyiyqlsepgxvtaiqc.supabase.co/functions/v1/paper-rank/api/health" target="_blank" rel="noopener noreferrer">网络诊断</a><button id="rankRefresh">立即刷新</button></div>
+<div id="rankTableRegion"><div class="rank-board-toolbar"><div class="rank-board-tabs" role="group" aria-label="排行榜分类"><button type="button" data-rank-metric="peak" aria-pressed="true">最高余额榜</button><button type="button" data-rank-metric="prize" aria-pressed="false">最大单奖榜</button></div><div id="rankTotal">前100名</div></div><div class="rank-table" role="table" aria-label="全服实时联网模拟排名"><div class="rank-row rank-label" role="row"><span role="columnheader">排名</span><span role="columnheader">昵称</span><span role="columnheader">最高余额</span><span role="columnheader">最大单奖</span><span role="columnheader">已结算</span></div><div id="rankEntries" role="rowgroup"><p>正在加载…</p></div></div></div>
+<div id="rankSelf" hidden><div class="rank-self-heading"><span id="rankSelfName">我的排名</span><strong id="rankSelfPlace">尚无排名</strong></div><div class="rank-self-metrics"><span>历史最高余额 <b id="rankSelfBalance">—</b></span><span>最高单票 <b id="rankSelfMaxPrize">—</b></span><span>已结算 <b id="rankSelfSettled">—</b></span></div><p id="rankSelfNote"></p></div>
+<div class="rank-foot"><details id="rankRecordInfo"><summary>＊ 纪录说明</summary><p>最高余额指实际达到的最高模拟余额；重开恢复500，不叠加补给。最大单奖指单张票累计奖金。＊表示旧档部分票据已不保留，数值是可验证的纪录下限。</p></details><a href="https://ofowyiyqlsepgxvtaiqc.supabase.co/functions/v1/paper-rank/privacy" target="_blank" rel="noopener">排行榜隐私说明</a><a class="rank-live-diagnostic" href="https://ofowyiyqlsepgxvtaiqc.supabase.co/functions/v1/paper-rank/api/health" target="_blank" rel="noopener noreferrer">网络诊断</a><button id="rankRefresh">立即刷新</button></div>
 </div></section><dialog id="bookNumberDialog" aria-labelledby="bookNumberTitle"><div class="game-settings-head"><div><span>任选一张未领取的模拟票</span><h2 id="bookNumberTitle">挑选张号</h2></div><button type="button" id="bookNumberClose" aria-label="关闭选号">×</button></div><p id="bookNumberSummary"></p><div id="bookNumberGrid"></div><p class="game-settings-note">灰色编号已经领取。只显示票号，不显示奖项。</p></dialog><script>initNumberPicker();</script><dialog id="gameSettings" aria-labelledby="gameSettingsTitle">
 <div class="game-settings-head"><div><span>纸上乐</span><h2 id="gameSettingsTitle">设置</h2></div><button type="button" id="settingsClose" aria-label="关闭设置">×</button></div>
 <div class="game-settings-body">
@@ -873,4 +874,59 @@ close.addEventListener('click',()=>panel.close());panel.addEventListener('click'
 panel.addEventListener('close',()=>{if(trigger?.isConnected)trigger.focus({preventScroll:true});trigger=null});
 window.addEventListener('keydown',e=>{if(document.getElementById('bookNumberDialog').open){if(e.key==='Escape'){e.preventDefault();document.getElementById('bookNumberDialog').close()}e.stopImmediatePropagation();return}if(!panel.open)return;if(e.key==='Escape'){e.preventDefault();panel.close()}e.stopImmediatePropagation()},true);
 })();
-</script><script src="rank-live.js?v=13r1"></script><script src="ranked.js?v=peak-round2"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=13-batch4"></script></body></html>
+</script><style>
+/* Competition board: only affects the existing rank dialog. */
+#rankDialog .rank-card{box-sizing:border-box;width:min(700px,100%);max-height:min(90vh,90dvh);padding:22px;display:flex;flex-direction:column;gap:9px;overflow:auto;background:linear-gradient(150deg,#263c40,#14282d);border-color:#77918a}
+#rankDialog [hidden]{display:none!important}
+#rankDialog .rank-head{flex-shrink:0}
+#rankDialog .rank-head h2{margin:3px 0 0}
+#rankDialog .rank-note{margin:0;color:#b8c9c2;font-size:12px}
+.rank-head-actions{display:flex;gap:7px;align-items:center}
+#rankDialog .rank-head-actions button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #627e78;background:#15282c;border-radius:9px;color:#eedabb;font-size:24px}
+#rankDialog #rankConnection{flex-shrink:0;margin:0;padding:3px 1px;border:0;background:none;font-size:11px;gap:5px}
+#rankDialog #rankConnectionTime{font-size:11px}
+#rankDialog #rankStatus{margin:0;padding:7px 9px;font-size:12px}
+#rankDialog #rankStatus.rank-quiet{display:none}
+#rankDialog #rankProfile{margin:0;background:#192e32;flex-shrink:0}
+#rankDialog #rankTableRegion{min-height:0;flex:1;display:flex;flex-direction:column;opacity:1}
+.rank-board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.rank-board-tabs{display:flex;gap:4px;background:#12262a;border:1px solid #45635d;padding:3px;border-radius:10px}
+.rank-board-tabs button{font-size:13px;font-weight:750;padding:9px 13px;border:1px solid transparent;border-radius:7px;background:transparent;color:#c2d1c8;white-space:nowrap}
+.rank-board-tabs button[aria-pressed=true]{background:#3e5145;border-color:#c5aa6b;color:#ffe5a4}
+#rankDialog #rankTotal{padding:0;font-size:11px;white-space:nowrap}
+#rankDialog .rank-table{margin:7px 0 0;border-top:0;overflow:auto;max-height:43dvh;min-height:90px;scrollbar-width:thin}
+#rankDialog .rank-row{grid-template-columns:44px minmax(80px,1fr) minmax(81px,110px) minmax(81px,110px) 57px;gap:7px;padding:10px 6px;border:1px solid transparent;border-bottom-color:#42605a;border-radius:7px;box-sizing:border-box}
+#rankDialog .rank-label{position:sticky;top:0;z-index:1;background:#20363a;min-height:34px;padding-block:7px;font-size:11px}
+#rankDialog .rank-row span:nth-child(1){text-align:center}
+#rankDialog .rank-row span:nth-child(n+3){text-align:right;white-space:normal;overflow-wrap:anywhere}
+#rankDialog .rank-row span:nth-child(3){color:#f1d79b}
+#rankDialog .rank-row span:nth-child(4){color:#b5e4d2}
+#rankDialog #rankTableRegion[data-metric=prize] .rank-row span:nth-child(3){color:#b5e4d2}
+#rankDialog #rankTableRegion[data-metric=prize] .rank-row span:nth-child(4){color:#f1d79b}
+#rankDialog #rankEntries .rank-row{min-height:48px}
+#rankDialog .rank-row[data-rank="1"]>span:first-child,#rankDialog .rank-row[data-rank="2"]>span:first-child,#rankDialog .rank-row[data-rank="3"]>span:first-child{justify-self:center;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:900;color:#253034;border:1px solid #fff5}
+#rankDialog .rank-row[data-rank="1"]>span:first-child{background:linear-gradient(150deg,#ffe5a2,#b8893d)}
+#rankDialog .rank-row[data-rank="2"]>span:first-child{background:linear-gradient(150deg,#f2f6ef,#9faead)}
+#rankDialog .rank-row[data-rank="3"]>span:first-child{background:linear-gradient(150deg,#f1c59a,#a86c45)}
+#rankDialog #rankSelf{flex-shrink:0;margin:0;padding:10px 12px;background:#30433a;border-color:#c3ab71}
+#rankDialog #rankSelfNote{margin-top:4px}
+#rankDialog .rank-foot{flex-shrink:0;flex-wrap:wrap;gap:8px}
+#rankDialog .rank-foot a,#rankRecordInfo summary{font-size:11px;color:#cfc49c}
+#rankDialog #rankRefresh{padding:6px 10px;font-size:12px;min-height:34px}
+#rankRecordInfo{position:relative;max-width:100%}#rankRecordInfo summary{cursor:pointer}
+#rankRecordInfo[open]{flex:1 1 100%}#rankRecordInfo p{margin:7px 0;line-height:1.5;font-size:12px;color:#c3d3cb}
+#rankDialog .rank-is-stale .rank-table{opacity:.70}
+#rankDialog .rank-card:has(#rankClose[hidden]) #rankTableRegion{flex:none}
+@media(max-width:520px){
+ #rankDialog .rank-card{padding:12px;max-height:94dvh;gap:8px}
+ .rank-board-toolbar{gap:5px;flex-wrap:wrap}
+ .rank-board-tabs button{font-size:12px;padding:8px 9px}
+ #rankDialog .rank-row{grid-template-columns:28px minmax(50px,1fr) minmax(53px,72px) minmax(53px,72px) 38px;gap:4px;padding:8px 3px;font-size:11px}
+ #rankDialog .rank-label{font-size:10px}
+ #rankDialog #rankEntries .rank-row span:nth-child(3){font-size:inherit}
+ #rankDialog .rank-row[data-rank="1"]>span:first-child,#rankDialog .rank-row[data-rank="2"]>span:first-child,#rankDialog .rank-row[data-rank="3"]>span:first-child{width:23px;height:23px}
+ #rankDialog .rank-self-metrics{gap:8px;flex-wrap:wrap;font-size:11px}
+ #rankDialog .rank-self-metrics b{font-size:12px}
+ #rankDialog .rank-table{max-height:34dvh}
+}
+</style><script src="rank-live.js?v=13r1"></script><script src="rank-board.js?v=dual-board1"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=13-batch4"></script></body></html>
