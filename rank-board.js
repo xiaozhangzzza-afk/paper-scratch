@@ -3,7 +3,7 @@ const rankApi='https://ofowyiyqlsepgxvtaiqc.supabase.co/functions/v1/paper-rank'
 const rankDialog=$('rankDialog');
 const rankStatus=$('rankStatus');
 let rankToken='',rankHealth=null,rankProfile=null,rankBusy=false,rankAuthMode='login';
-let rankSessionKind='account',rankRestoreTimer=null,rankRestoreRunning=false,rankRestoring=false,rankRestoreEpoch=0,rankHealthPending=null,lastRankHealthAttempt=0,rankRenderedAt=0,rankPublicRows=new Map(),rankSelf=null,rankIdentityEpoch=0;
+let rankViewOwner='',rankSessionKind='account',rankRestoreTimer=null,rankRestoreRunning=false,rankRestoring=false,rankRestoreEpoch=0,rankHealthPending=null,lastRankHealthAttempt=0,rankRenderedAt=0,rankPublicRows=new Map(),rankSelf=null,rankIdentityEpoch=0;
 const guestKeyStorage='paper-rank-guest-key-v1',guestActiveStorage='paper-rank-guest-active-v1',guestKindStorage='paper-rank-session-kind-v1';
 let rankMetric='peak',rankSnapshot=null,rankProfileExpanded=false;
 let guestMemoryKey='',rankEntryPending=false;const rankAccountStorage='paper-rank-account-session-v1';
@@ -36,7 +36,7 @@ Object.assign(authFeedback.style,{fontSize:'13px',lineHeight:'1.5',margin:'6px 0
 $('rankLogin').before(authFeedback);
 $('rankAuthForm').noValidate=true;
 const rankEntryActions=document.createElement('div');
-rankEntryActions.className='rank-actions';rankEntryActions.hidden=true;rankEntryActions.style.margin='12px 0';
+rankEntryActions.id='rankEntryActions';rankEntryActions.className='rank-actions';rankEntryActions.hidden=true;rankEntryActions.style.margin='12px 0';
 const rankEnterGame=document.createElement('button');rankEnterGame.type='button';rankEnterGame.textContent='进入游戏';rankEnterGame.hidden=true;
 const rankOfflineEntry=document.createElement('button');rankOfflineEntry.type='button';rankOfflineEntry.textContent='仅本地试玩（不参与全服榜）';rankOfflineEntry.style.fontSize='12px';
 rankEntryActions.append(rankEnterGame,rankOfflineEntry);$('rankProfile').after(rankEntryActions);
@@ -49,7 +49,7 @@ function refreshRankEntry(){
  rankDialog.querySelector('h2').textContent=rankEntryPending?'欢迎来到纸上乐 · 登录 / 注册':'在线排行榜';
 }
 function startRankEntry(){rankEntryPending=true;refreshRankEntry();openRank()}
-function finishRankEntry(){rankEntryPending=false;refreshRankEntry();closeRank()}
+function finishRankEntry(){rankEntryPending=false;refreshRankEntry();closeRank(true)}
 
 function authFeedbackText(message='',error=false){authFeedback.textContent=message;authFeedback.style.color=error?'#ffb7ad':'#c7e4d4'}
 function authValidationMessage(mode,username,password){
@@ -232,8 +232,8 @@ async function refreshRankHealth(){
 }
 const rankLive=PaperRankLive.create({request:()=>rankRequest('/api/leaderboard'),render:renderRankSnapshot,status:connectionStatus,streamUrl:rankApi+'/api/leaderboard/stream',sessionExpired:onRankSessionExpired});
 function refreshRankPanel(){refreshRankHealth();if(!rankDialog.hidden&&!document.hidden){if(rankLive.state().active)rankLive.refresh('manual');else rankLive.start()}}
-function openRank(){rankProfileExpanded=false;renderRankProfile();rankDialog.hidden=false;if(!rankEntryPending)$('rankClose').focus({preventScroll:true});refreshRankHealth();if(!document.hidden)rankLive.start()}
-function closeRank(){if(rankEntryPending)return;rankProfileExpanded=false;$('rankProfile').hidden=true;rankDialog.hidden=true;rankLive.stop()}
+function openRank(){rankProfileExpanded=false;renderRankProfile();rankDialog.hidden=false;rankDialog.querySelector('.rank-card').scrollTop=0;if(!rankEntryPending)$('rankClose').focus({preventScroll:true});refreshRankHealth();if(!document.hidden)rankLive.start()}
+function closeRank(force=false){if(rankEntryPending||(force!==true&&(rankBusy||rankRestoring)))return;rankProfileExpanded=false;$('rankProfile').hidden=true;rankDialog.hidden=true;rankLive.stop()}
 ['rankOpen','worldRank','handRank'].forEach(id=>$(id).onclick=openRank);
 $('rankProfileToggle').onclick=()=>{rankProfileExpanded=!rankProfileExpanded;$('rankProfile').hidden=!rankProfileExpanded;$('rankProfileToggle').setAttribute('aria-expanded',String(rankProfileExpanded));rankText(rankStatus.textContent);if(rankProfileExpanded)$('rankAlias').focus({preventScroll:true})};
 $('rankClose').onclick=closeRank;$('rankRefresh').onclick=()=>refreshRankPanel();
@@ -267,16 +267,19 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){rankLive.s
 window.addEventListener('pagehide',()=>{rankLive.stop();clearTimeout(rankRestoreTimer)});
 rankDialog.addEventListener('click',e=>{if(e.target===rankDialog)closeRank()});
 window.addEventListener('keydown',e=>{if(!rankDialog.hidden){if(e.key==='Escape'){closeRank();e.preventDefault()}e.stopImmediatePropagation()}},true);
+function rankAccountViewKey(id){return rankViewOwner&&id?'paper-rank-account-view-v2:'+rankViewOwner+':'+id:null}
 function persistRankedView(){
  if(!rankedMode||!ticket?.rankedTicketId||ticket.done)return;
- const view=JSON.stringify({id:ticket.rankedTicketId,pullProgress:ticket.pullProgress,openTabs:ticket.openTabs,pullBack:ticket.pullBack,revealed:ticket.revealed});rankStore('paper-rank-view',view);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',view);
+ const view=JSON.stringify({id:ticket.rankedTicketId,pullProgress:ticket.pullProgress,openTabs:ticket.openTabs,pullBack:ticket.pullBack,revealed:ticket.revealed});rankStore('paper-rank-view',view);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',view);else{const key=rankAccountViewKey(ticket.rankedTicketId);if(key)rankLocal(key,view)}
 }
 function restoreRankedView(pending){
- try{const v=JSON.parse((rankSessionKind==='guest'?rankLocal('paper-rank-guest-view-v1'):'')||rankStored('paper-rank-view'));if(v?.id===pending.rankedTicketId){if(pending.product.kind==='pull'&&Array.isArray(v.pullProgress)&&v.pullProgress.length===pending.product.rows){pending.pullProgress=v.pullProgress;pending.openTabs=Array.isArray(v.openTabs)?v.openTabs:[];pending.pullBack=!!v.pullBack}pending.revealed=!!v.revealed}}catch{}
+ const stored=rankStored('paper-rank-view'),key=rankAccountViewKey(pending.rankedTicketId);
+ const views=rankSessionKind==='guest'?[rankLocal('paper-rank-guest-view-v1'),stored]:[stored,key?rankLocal(key):''];
+ for(const raw of views){try{const v=JSON.parse(raw);if(v?.id!==pending.rankedTicketId)continue;if(pending.product.kind==='pull'&&Array.isArray(v.pullProgress)&&v.pullProgress.length===pending.product.rows){pending.pullProgress=v.pullProgress;pending.openTabs=Array.isArray(v.openTabs)?v.openTabs:[];pending.pullBack=!!v.pullBack}pending.revealed=!!v.revealed;break}catch{}}
 }
 function setRankedState(p){
- rankedMode=true;rankedVersion=p.version;state=p.state;staleState=false;maskRestoring=false;rankProfile={alias:p.alias,listed:p.listed,guest:p.guest===true||rankSessionKind==='guest'};if(p.guest===true)rankSessionKind='guest';$('saveNotice').hidden=true;
- ticket=null;if(state.pending){restoreRankedView(state.pending);shop=state.pending.shop;selected=state.pending.product;showShop(shop);place(state.pending)}else{switchShop(shop)}
+ rankViewOwner=String(p.playerId||'');rankedMode=true;rankedVersion=p.version;state=p.state;staleState=false;maskRestoring=false;rankProfile={alias:p.alias,listed:p.listed,guest:p.guest===true||rankSessionKind==='guest'};if(p.guest===true)rankSessionKind='guest';$('saveNotice').hidden=true;
+ ticket=null;if(state.pending){restoreRankedView(state.pending);shop=state.pending.shop;selected=state.pending.product;showShop(shop);place(state.pending)}else{switchShop(shop,true)}
  document.querySelector('.heldHud b').textContent='柜台 · 在线模拟';update();
 }
 async function rankedSync(){
@@ -339,18 +342,18 @@ async function restoreRankSession(forceGuest=false){
 }
 async function rankedIssue(){
  if(rankRestoring||!rankToken){openRank();return false}if(transactionBusy||staleState||ticket&&!ticket.done)return false;
- transactionBusy=true;update();try{const p=await rankRequest('/api/issue',{productId:selected.id,version:rankedVersion,...(state.bookSchema===3?{bookKey:selectedBookKey(selected),...(state.selectPositions===true?{bookPosition:selectedBookPosition(selected)}:{})}:{})});rankedVersion=p.version;state=p.state;rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);place(state.pending);window.dispatchEvent(new CustomEvent('paper:take'));rankLive.refresh('issue');return true}
- catch(e){if(e.status===401){onRankSessionExpired();openRank();return false}if(e.status===409)try{await rankedSync()}catch{}$('result').textContent=e.message||'在线领票失败';return false}finally{transactionBusy=false;update()}
+ const request={productId:selected.id,version:rankedVersion,...(state.bookSchema===3?{bookKey:selectedBookKey(selected),...(state.selectPositions===true?{bookPosition:selectedBookPosition(selected)}:{})}:{})};transactionBusy=true;update();try{const p=await rankRequest('/api/issue',request);rankedVersion=p.version;state=p.state;rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);place(state.pending);window.dispatchEvent(new CustomEvent('paper:take'));rankLive.refresh('issue');return true}
+ catch(e){if(e.status===401){onRankSessionExpired();openRank();return false}if(e.status===409||!e.status||e.status>=500){try{await rankedSync();if(state.pending){$('result').textContent='已同步在线账本，恢复手中的待结算票。';return true}}catch{}}$('result').textContent=e.message||'在线领票未确认，请查看账本后再试';return false}finally{transactionBusy=rankRestoring;update()}
 }
 async function rankedRestart(early=false){
  if(rankRestoring||!rankToken||transactionBusy||!rankedMode||state.pending||(early?!state.canEndRound:state.balance>=3))return false;
- transactionBusy=true;update();try{const p=await rankRequest('/api/restart',{version:rankedVersion,confirm:early?'END_ROUND_SIMULATION':'RESTART_SIMULATION'});rankedVersion=p.version;state=p.state;clearSavedMask();rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);switchShop(shop);rankLive.refresh('restart');return true}
- catch(e){if(e.status===401){onRankSessionExpired();throw new Error('登录已失效，请重新登录。')}if(e.status===409)try{await rankedSync()}catch{}throw e}finally{transactionBusy=false;update()}
+ const priorRestarts=state.restarts||0;transactionBusy=true;update();try{const p=await rankRequest('/api/restart',{version:rankedVersion,confirm:early?'END_ROUND_SIMULATION':'RESTART_SIMULATION'});rankedVersion=p.version;state=p.state;clearSavedMask();rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);switchShop(shop,true);rankLive.refresh('restart');return true}
+ catch(e){if(e.status===401){onRankSessionExpired();throw new Error('登录已失效，请重新登录。')}if(e.status===409||!e.status||e.status>=500){try{await rankedSync();if((state.restarts||0)>priorRestarts)return true}catch{}}throw e}finally{transactionBusy=rankRestoring;update()}
 }
 async function rankedSettle(t){
  if(rankRestoring||!rankToken){openRank();return false}if(transactionBusy||!rankedMode||!t||t.done)return false;
- transactionBusy=true;update();try{const p=await rankRequest('/api/settle',{ticketId:t.rankedTicketId,version:rankedVersion});rankedVersion=p.version;state=p.state;t.done=true;clearSavedMask();rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);$('result').textContent=p.result?'已结算，返还 ¥'+p.result+'（在线模拟）':'已结算，本票无奖';rankLive.refresh('settle');return true}
- catch(e){if(e.status===401){onRankSessionExpired();openRank();return false}if(e.status===409){try{await rankedSync()}catch{}}$('result').textContent=e.message||'在线结算失败';return false}finally{transactionBusy=false;update()}
+ transactionBusy=true;update();try{const p=await rankRequest('/api/settle',{ticketId:t.rankedTicketId,version:rankedVersion});rankedVersion=p.version;state=p.state;t.done=true;clearSavedMask();if(rankSessionKind==='account'){const key=rankAccountViewKey(t.rankedTicketId);if(key)rankLocal(key,null)}rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);$('result').textContent=p.result?'已结算，返还 ¥'+p.result+'（在线模拟）':'已结算，本票无奖';rankLive.refresh('settle');return true}
+ catch(e){if(e.status===401){onRankSessionExpired();openRank();return false}if(e.status===409||!e.status||e.status>=500){try{await rankedSync();if(!state.pending&&state.history.some(h=>h.serial===t.serial)){t.done=true;clearSavedMask();const key=rankAccountViewKey(t.rankedTicketId);if(key)rankLocal(key,null);$('result').textContent='已同步，确认本票已结算。';return true}}catch{}}$('result').textContent=e.message||'在线结算未确认，请检查账本后再试';return false}finally{transactionBusy=rankRestoring;update()}
 }
 $('rankEntryHint').onclick=()=>{openRank();if(rankProfile&&!rankProfile.listed)$('rankProfileToggle').click()};$('rankJoinNow').onclick=()=>{if(!rankProfile||rankBusy)return;$('rankListed').checked=true;$('rankProfileSave').click()};
 $('rankProfileSave').onclick=async()=>{
@@ -358,8 +361,8 @@ $('rankProfileSave').onclick=async()=>{
  try{const updated=await rankRequest('/api/profile',{alias:$('rankAlias').value,listed:$('rankListed').checked});rankProfile={...rankProfile,...updated};renderRankProfile();rankText('榜单设置已保存。');rankLive.refresh('profile')}
  catch(e){rankText(e.message)}finally{rankBusy=false;syncRankAuthAvailability()}
 };
-$('rankLogout').onclick=async()=>{if(rankBusy)return;rankBusy=true;try{await rankRequest('/api/logout',{});rankGuestReload(false)}catch(e){if(e.status===401||rankSessionKind==='guest')rankGuestReload(false);else rankText(e.message)}finally{rankBusy=false}};
-$('rankDelete').onclick=async()=>{if(rankBusy||!confirm('永久删除此在线身份、历史和榜单成绩？本地游客存档不会被删除。'))return;rankBusy=true;try{await rankRequest('/api/account/delete',{confirm:'DELETE_RANKED_ACCOUNT'});rankGuestReload(rankSessionKind==='guest')}catch(e){rankText(e.message)}finally{rankBusy=false}};
+$('rankLogout').onclick=async()=>{if(rankBusy||transactionBusy||scanning)return;if(ticket&&!ticket.done)persistRankedView();rankBusy=true;try{await rankRequest('/api/logout',{});rankGuestReload(false)}catch(e){if(e.status===401||rankSessionKind==='guest')rankGuestReload(false);else rankText(e.message)}finally{rankBusy=false}};
+$('rankDelete').onclick=async()=>{if(rankBusy||transactionBusy||scanning||!confirm('永久删除此在线身份、历史和榜单成绩？本地游客存档不会被删除。'))return;rankBusy=true;try{await rankRequest('/api/account/delete',{confirm:'DELETE_RANKED_ACCOUNT'});if(rankSessionKind==='account'){const key=rankAccountViewKey(ticket?.rankedTicketId);if(key)rankLocal(key,null)}rankGuestReload(rankSessionKind==='guest')}catch(e){rankText(e.message)}finally{rankBusy=false}};
 (async()=>{
  rankToken=rankStored('paper-rank-token')||rankLocal(rankAccountStorage);
  rankSessionKind=rankStored(guestKindStorage)==='guest'||(!rankToken&&rankLocal(guestActiveStorage)==='1')?'guest':'account';
