@@ -39,3 +39,80 @@ body[data-shop=europe]{--accent:#ebd39a;--deep:#1b4248;--bright:#8ac7b7;--ink:#2
 .ticket[data-kind=euLine] .cell:not(.eu-board-prize) .scratch-target .value-ink{font-size:21px!important;font-weight:800}
 /* The legacy premium accent separators apply only to prior multi-section tickets. */
 .ticket[data-theme^=e] .grid .cell{border-top:0!important;padding-top:0!important}
+
+/* Real printed instant-paper Bingo tickets; gameplay numbers live under opaque latex. */
+.bingo-microprint{display:none}
+body:has(.ticket[data-kind=euBingo]:not([hidden])) .worktop{max-width:760px!important}
+.ticket[data-kind=euBingo]{
+ --bingo-ink:#253850;--bingo-stripe:#1d4e78;--bingo-cream:#f4e8c9;--bingo-accent:#ca9b46;
+ width:100%;max-width:740px!important;color:var(--bingo-ink);border-radius:3px!important;
+ border:2px solid var(--bingo-stripe)!important;background:var(--bingo-cream) url(v9-paper.webp) repeat!important;
+ box-shadow:0 2px 0 #d8c5a0,0 5px 0 #a99a7f,0 18px 35px #0006!important;
+}
+.ticket[data-theme=e3][data-kind=euBingo]{--bingo-stripe:#963f35;--bingo-ink:#692c2b;--bingo-accent:#d6af65;--bingo-cream:#fcf0d1}
+.ticket[data-theme=e8][data-kind=euBingo]{--bingo-stripe:#344379;--bingo-ink:#273463;--bingo-accent:#e6bc61;--bingo-cream:#f3eedb}
+.ticket[data-kind=euBingo] .ticket-head{
+ min-height:106px!important;aspect-ratio:auto!important;display:grid!important;align-content:center!important;
+ background-image:linear-gradient(90deg,var(--bingo-stripe) 0%,var(--bingo-stripe) 26%,#1c2541a6 56%,#1113),var(--art)!important;
+ border:4px double var(--bingo-accent)!important;border-radius:0!important;padding:11px 15px!important;
+}
+.ticket[data-kind=euBingo] .ticket-title{font-family:Georgia,"Songti SC",serif;font-size:clamp(25px,4.1vw,37px)!important;color:#fff7da;text-shadow:0 2px #0007}
+.ticket[data-kind=euBingo] .ticket-title .pull-en{font-size:clamp(9px,1.6vw,12px);letter-spacing:1.1px}
+.ticket[data-kind=euBingo] .ticket-brand{font-size:10px!important;color:#ffe6a0;letter-spacing:1px}
+.ticket[data-kind=euBingo] .ticket-price{background:#ffebad!important;color:#2c3140!important;border:1px solid #ac7d35!important;border-radius:0!important}
+.ticket[data-kind=euBingo] .ticket-info{background:var(--bingo-cream)!important;color:var(--bingo-ink);font-size:11px;line-height:1.45;padding:7px 11px!important;border-bottom:1px solid var(--bingo-accent)}
+.ticket[data-kind=euBingo] .scratch-zone{
+ display:grid;grid-template-columns:minmax(116px,.8fr) minmax(0,2.25fr);
+ grid-template-rows:auto minmax(0,1fr);gap:3px 9px;margin:6px 8px 5px!important;padding:6px!important;
+ border:2px solid var(--bingo-stripe);border-radius:1px;background:linear-gradient(125deg,#fff9e7,#f3e5c0)!important;
+}
+.ticket[data-kind=euBingo] .winners{
+ grid-area:1/1/3/2!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+ align-content:start;align-items:stretch;gap:4px!important;margin:0!important;padding:5px!important;
+ border:1px solid var(--bingo-stripe);background:rgba(255,255,255,.35)!important
+}
+.ticket[data-kind=euBingo] .winners .print-label{grid-column:1/-1;width:100%;color:var(--bingo-stripe);font-size:10px!important;letter-spacing:.3px;margin:0 0 3px!important}
+.ticket[data-kind=euBingo] .winners .print-label small,.ticket[data-kind=euBingo] .zone-title small{display:block;font:700 8px/1.3 system-ui;letter-spacing:0}
+.ticket[data-kind=euBingo] .winners .target-number{
+ width:auto!important;min-width:0!important;padding:0!important;height:34px!important;min-height:34px!important;
+ border:1px solid #6b789b;border-radius:1px!important;background:#e8eced!important;color:#243b66!important
+}
+.ticket[data-kind=euBingo] .zone-title{grid-area:1/2/2/3;padding:3px!important;text-align:center;background:var(--bingo-stripe)!important;color:#ffefbd;border:1px solid var(--bingo-accent);font:800 12px/1.2 Georgia,serif;letter-spacing:.7px}
+.ticket[data-kind=euBingo] .grid{grid-area:2/2/3/3!important;gap:2px!important;padding:1px!important;align-content:start}
+.ticket[data-kind=euBingo] .grid .cell{grid-template-rows:0px minmax(0,1fr)!important;gap:0;min-width:0}
+.ticket[data-kind=euBingo] .grid .cell:has(.cell-label:not(:empty)){grid-template-rows:14px minmax(0,1fr)!important}
+.ticket[data-kind=euBingo] .grid .cell-label{font:900 10px/1 system-ui!important;color:var(--bingo-ink);letter-spacing:.4px;padding:0!important}
+.ticket[data-kind=euBingo] .grid .scratch-target{
+ background:linear-gradient(135deg,#f5f7ed,#dee7e7)!important;border:1px solid #7786a2!important;border-radius:1px!important;
+ min-height:37px!important;color:#182d4f!important;box-shadow:inset 0 0 0 1px #fff7
+}
+.ticket[data-kind=euBingo] .grid .scratch-target .value-ink{font-size:clamp(11px,46cqw,20px)!important;font-family:Arial,sans-serif;font-weight:850}
+.ticket[data-kind=euBingo] .grid .bingo-amount .scratch-target{background:#e9dcb5!important;border:1px solid #a4854e!important}
+.ticket[data-kind=euBingo] .grid .bingo-amount .value-ink{font-size:clamp(8px,17cqw,16px)!important}
+.ticket[data-kind=euBingo] .bingo-free .scratch-target{background:#e3d1ae!important}
+.ticket[data-kind=euBingo] .bingo-free .value-ink{font-size:clamp(8px,26cqw,13px)!important}
+.ticket[data-kind=euBingo] .bingo-legend{grid-column:1/-1;align-self:start;border-top:1px solid var(--bingo-stripe);padding-top:6px;margin-top:4px;font-size:10px;text-align:center;color:var(--bingo-ink)}
+.ticket[data-kind=euBingo] .bingo-legend b{display:block;font:800 9px/1.2 Georgia,serif;letter-spacing:.4px}
+.ticket[data-kind=euBingo] .bingo-line-demo{display:flex;align-items:center;justify-content:center;gap:2px;margin:5px 0 3px}
+.ticket[data-kind=euBingo] .bingo-line-demo i{width:10px;height:10px;background:var(--bingo-stripe);border:1px solid var(--bingo-accent)}
+.ticket[data-kind=euBingo] .bingo-line-demo span{font-weight:900;font-size:10px}
+.ticket[data-kind=euBingo] .bingo-legend small{font-size:8px;line-height:1.25}
+.ticket[data-kind=euBingo] .ticket-foot{background:var(--bingo-cream)!important;border-top:1px solid var(--bingo-stripe);padding:5px 8px!important;color:var(--bingo-ink)}
+.ticket[data-kind=euBingo] .bingo-microprint{display:flex;min-width:30px;max-width:82px;flex:0 1 82px;flex-direction:column;gap:2px;color:var(--bingo-ink)}
+.ticket[data-kind=euBingo] .bingo-microprint b{font-size:5.7px;line-height:1.1}
+.ticket[data-kind=euBingo] .bingo-microprint i{height:2px;width:100%;background:repeating-linear-gradient(90deg,#26385099 0 1px,transparent 1px 3px)}
+.ticket[data-kind=euBingo] .bingo-microprint i:last-child{width:72%}
+@media(max-width:640px){
+ .ticket[data-kind=euBingo] .ticket-head{min-height:98px!important;padding:8px 9px!important}
+ .ticket[data-kind=euBingo] .ticket-title{font-size:23px!important}
+ .ticket[data-kind=euBingo] .scratch-zone{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:5px;margin:4px 5px!important;padding:4px!important}
+ .ticket[data-kind=euBingo] .winners{grid-area:1/1/2/2!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px!important}
+ .ticket[data-kind=euBingo] .winners .target-number{min-height:29px!important;height:29px!important}
+ .ticket[data-kind=euBingo] .zone-title{grid-area:2/1/3/2}
+ .ticket[data-kind=euBingo] .grid{grid-area:3/1/4/2!important}
+ .ticket[data-kind=euBingo] .bingo-legend{display:flex;align-items:center;gap:5px;justify-content:center;margin-top:0;padding-top:3px}
+ .ticket[data-kind=euBingo] .bingo-legend small{font-size:7px}
+ .ticket[data-kind=euBingo] .grid .scratch-target{min-height:35px!important}
+ .ticket[data-kind=euBingo] .grid .cell-label{font-size:9px!important}
+ .ticket[data-kind=euBingo] .bingo-microprint{display:none}
+}
