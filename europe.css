@@ -1,0 +1,41 @@
+/* Fictional European-inspired paper house. No real currency, logos or official ticket artwork. */
+body[data-shop=europe]{--accent:#ebd39a;--deep:#1b4248;--bright:#8ac7b7;--ink:#254447;--paper:#f6f0db}
+.ticket[data-theme^=e]{--brand-line:#48656a;--paper-line:#a28d64;--stock:#f6f0de;--ink-gold:#e4c785;--print-text:#fff2ca;border-color:#bfa877!important}
+.ticket[data-theme^=e] .ticket-head{border:4px double #dfc182!important}
+.ticket[data-theme^=e] .ticket-brand{letter-spacing:1.2px}
+.ticket[data-theme^=e] .ticket-title{font-family:Georgia,"Songti SC",serif;letter-spacing:1px}
+.ticket[data-theme^=e] .ticket-title .pull-en,.ticket[data-theme^=e] .eu-subtitle{display:block;color:#f0c981;font-weight:700;letter-spacing:.8px;font-size:clamp(8px,1.7vw,12px);margin-top:4px}
+.ticket[data-theme^=e] .zone-title{background:#203c49;color:#fff1c7;border:1px solid #c5a66b;font-family:Georgia,"Microsoft YaHei",serif;letter-spacing:0;font-weight:700}
+.ticket[data-theme^=e] .winners{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px;background:#e6dfc8;border:1px solid #a28d64;margin:4px}
+.ticket[data-theme^=e] .winners .print-label{width:100%;text-align:center;font-size:11px}
+.ticket[data-theme^=e] .winners .target-number{flex:0 0 clamp(22px,8.5%,34px);width:auto;height:31px;min-width:0;margin:0}
+.ticket[data-kind=euWords] .grid,.ticket[data-kind=euBingo] .grid,.ticket[data-kind=euCash] .grid,.ticket[data-kind=euLine] .grid{grid-template-columns:repeat(var(--print-cols),minmax(0,1fr));gap:3px}
+.ticket[data-theme^=e] .cell{min-width:0}
+.ticket[data-theme^=e] .cell-label{font-size:clamp(8px,1.5vw,10px);white-space:nowrap;overflow:hidden;text-overflow:clip}
+.ticket[data-theme^=e] .scratch-target{border:1px solid #a39067;background:#f7f2de;color:#243a43;box-sizing:border-box;min-width:0}
+.ticket[data-kind=euBingo] .scratch-target span,.ticket[data-kind=euWords] .scratch-target span{font-size:clamp(10px,2.3vw,16px)}
+.ticket[data-kind=euBingo] .scratch-target small,.ticket[data-kind=euWords] .scratch-target small{font-size:8px}
+.ticket[data-kind=euLine] .eu-board-label{grid-column:1/-1;background:#4c5a50;color:#f5e7b7;letter-spacing:.5px;font-size:11px;font-weight:700;text-align:center;padding:5px}
+.ticket[data-kind=euLine] .eu-board-prize{grid-column:1/-1}
+.ticket[data-kind=euLine] .cell:not(.eu-board-prize) .scratch-target span{font-size:21px;font-weight:800;font-family:Georgia,serif}
+.ticket[data-kind=euWords] .cell:nth-child(5n) .scratch-target,.ticket[data-kind=euBingo][data-theme=e3] .cell:nth-child(5n) .scratch-target,.ticket[data-kind=euBingo][data-theme=e8] .cell:nth-child(6n) .scratch-target{border-left:2px solid #806b45;background:#f1e0b4}
+.ticket[data-theme^=e] .cell.hit .scratch-target{outline:2px solid #d4a64c;outline-offset:-3px}
+@media(max-width:640px){.ticket[data-theme^=e] .winners .target-number{flex-basis:28px;height:28px}.ticket[data-theme^=e] .ticket-head{min-height:132px!important}.ticket[data-theme^=e] .ticket-title{font-size:clamp(22px,5vw,29px)!important}.ticket[data-kind=euBingo] .grid,.ticket[data-kind=euWords] .grid{gap:2px}.ticket[data-kind=euBingo] .cell-label,.ticket[data-kind=euWords] .cell-label{font-size:8px}.ticket[data-kind=euBingo] .scratch-target small,.ticket[data-kind=euWords] .scratch-target small{font-size:7px}}
+
+.pack[data-theme="e1"],.ticket[data-theme="e1"]{--plate:#342654;--art:url(art-e1.webp)}.pack[data-theme="e1"]{--art:url(thumb-e1.webp);background-image:linear-gradient(90deg,#342654 0%,#342654aa 45%,transparent 85%),var(--art)!important}.ticket[data-theme="e1"] .ticket-head{background-color:#342654;border-color:#e3c080}
+.pack[data-theme="e2"],.ticket[data-theme="e2"]{--plate:#164359;--art:url(art-e2.webp)}.pack[data-theme="e2"]{--art:url(thumb-e2.webp);background-image:linear-gradient(90deg,#164359 0%,#164359aa 45%,transparent 85%),var(--art)!important}.ticket[data-theme="e2"] .ticket-head{background-color:#164359;border-color:#e3c080}
+.pack[data-theme="e3"],.ticket[data-theme="e3"]{--plate:#713b2f;--art:url(art-e3.webp)}.pack[data-theme="e3"]{--art:url(thumb-e3.webp);background-image:linear-gradient(90deg,#713b2f 0%,#713b2faa 45%,transparent 85%),var(--art)!important}.ticket[data-theme="e3"] .ticket-head{background-color:#713b2f;border-color:#e3c080}
+.pack[data-theme="e4"],.ticket[data-theme="e4"]{--plate:#2a4052;--art:url(art-e4.webp)}.pack[data-theme="e4"]{--art:url(thumb-e4.webp);background-image:linear-gradient(90deg,#2a4052 0%,#2a4052aa 45%,transparent 85%),var(--art)!important}.ticket[data-theme="e4"] .ticket-head{background-color:#2a4052;border-color:#e3c080}
+.pack[data-theme="e5"],.ticket[data-theme="e5"]{--plate:#684c2b;--art:url(art-e5.webp)}.pack[data-theme="e5"]{--art:url(thumb-e5.webp);background-image:linear-gradient(90deg,#684c2b 0%,#684c2baa 45%,transparent 85%),var(--art)!important}.ticket[data-theme="e5"] .ticket-head{background-color:#684c2b;border-color:#e3c080}
+.pack[data-theme="e6"],.ticket[data-theme="e6"]{--plate:#50253a;--art:url(art-e6.webp)}.pack[data-theme="e6"]{--art:url(thumb-e6.webp);background-image:linear-gradient(90deg,#50253a 0%,#50253aaa 45%,transparent 85%),var(--art)!important}.ticket[data-theme="e6"] .ticket-head{background-color:#50253a;border-color:#e3c080}
+.pack[data-theme="e7"],.ticket[data-theme="e7"]{--plate:#174d46;--art:url(art-e7.webp)}.pack[data-theme="e7"]{--art:url(thumb-e7.webp);background-image:linear-gradient(90deg,#174d46 0%,#174d46aa 45%,transparent 85%),var(--art)!important}.ticket[data-theme="e7"] .ticket-head{background-color:#174d46;border-color:#e3c080}
+.pack[data-theme="e8"],.ticket[data-theme="e8"]{--plate:#312950;--art:url(art-e8.webp)}.pack[data-theme="e8"]{--art:url(thumb-e8.webp);background-image:linear-gradient(90deg,#312950 0%,#312950aa 45%,transparent 85%),var(--art)!important}.ticket[data-theme="e8"] .ticket-head{background-color:#312950;border-color:#e3c080}
+/* Keep long virtual award amounts readable next to compact bingo/word grids. */
+.ticket[data-kind=euBingo][data-theme=e8] .grid{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(64px,1.5fr)}
+.ticket[data-kind=euBingo][data-theme=e3] .grid,.ticket[data-kind=euWords] .grid{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(62px,1.3fr)}
+.ticket[data-kind=euBingo] .grid .cell,.ticket[data-kind=euWords] .grid .cell{grid-template-rows:18px minmax(0,1fr)}
+.ticket[data-kind=euBingo] .grid .scratch-target,.ticket[data-kind=euWords] .grid .scratch-target{min-height:44px!important}
+.ticket[data-theme^=e] .winners .target-number{min-width:28px!important;height:32px!important;min-height:32px!important;padding:0 5px}
+.ticket[data-kind=euLine] .cell:not(.eu-board-prize) .scratch-target .value-ink{font-size:21px!important;font-weight:800}
+/* The legacy premium accent separators apply only to prior multi-section tickets. */
+.ticket[data-theme^=e] .grid .cell{border-top:0!important;padding-top:0!important}

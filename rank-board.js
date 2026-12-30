@@ -70,7 +70,7 @@ async function rankRequest(path,body,opts={}){
  if(body!==undefined){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}
  if(rankToken&&!opts.anonymous&&!path.startsWith('/api/auth/'))options.headers.Authorization='Bearer '+rankToken;
  let timedOut=false;
- const perform=async()=>{const r=await fetch(rankApi+path+(path.includes("?")?"&":"?")+"rules=4",options);let j;try{j=await r.json()}catch{const e=new Error(r.status===403?'站点拒绝访问（403），可能为网站访问限制。':'排行榜服务器返回非 JSON 响应');e.status=r.status;throw e}if(!r.ok){const e=new Error(r.status===403?'站点拒绝访问（403），可能为网站访问限制。':j.error||'排行榜连接失败');e.status=r.status;throw e}return j};
+ const perform=async()=>{const r=await fetch(rankApi+path+(path.includes("?")?"&":"?")+"rules=5",options);let j;try{j=await r.json()}catch{const e=new Error(r.status===403?'站点拒绝访问（403），可能为网站访问限制。':'排行榜服务器返回非 JSON 响应');e.status=r.status;throw e}if(!r.ok){const e=new Error(r.status===403?'站点拒绝访问（403），可能为网站访问限制。':j.error||'排行榜连接失败');e.status=r.status;throw e}return j};
  try{
   if(controller||path==='/api/leaderboard')return await Promise.race([perform(),new Promise((_,reject)=>{timer=setTimeout(()=>{timedOut=true;controller?.abort();reject(new Error('服务器连接超时'))},timeout)})]);
   return await perform();
