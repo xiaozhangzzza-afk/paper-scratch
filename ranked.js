@@ -323,6 +323,11 @@ async function rankedIssue(){
  transactionBusy=true;update();try{const p=await rankRequest('/api/issue',{productId:selected.id,version:rankedVersion,...(state.bookSchema===3?{bookKey:selectedBookKey(selected),...(state.selectPositions===true?{bookPosition:selectedBookPosition(selected)}:{})}:{})});rankedVersion=p.version;state=p.state;rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);place(state.pending);window.dispatchEvent(new CustomEvent('paper:take'));rankLive.refresh('issue');return true}
  catch(e){if(e.status===401){onRankSessionExpired();openRank();return false}if(e.status===409)try{await rankedSync()}catch{}$('result').textContent=e.message||'在线领票失败';return false}finally{transactionBusy=false;update()}
 }
+async function rankedRestart(){
+ if(rankRestoring||!rankToken||transactionBusy||!rankedMode||state.pending||state.balance>=3)return false;
+ transactionBusy=true;update();try{const p=await rankRequest('/api/restart',{version:rankedVersion,confirm:'RESTART_SIMULATION'});rankedVersion=p.version;state=p.state;clearSavedMask();rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);switchShop(shop);rankLive.refresh('restart');return true}
+ catch(e){if(e.status===401){onRankSessionExpired();throw new Error('登录已失效，请重新登录。')}if(e.status===409)try{await rankedSync()}catch{}throw e}finally{transactionBusy=false;update()}
+}
 async function rankedSettle(t){
  if(rankRestoring||!rankToken){openRank();return false}if(transactionBusy||!rankedMode||!t||t.done)return false;
  transactionBusy=true;update();try{const p=await rankRequest('/api/settle',{ticketId:t.rankedTicketId,version:rankedVersion});rankedVersion=p.version;state=p.state;t.done=true;clearSavedMask();rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);$('result').textContent=p.result?'已结算，返还 ¥'+p.result+'（在线模拟）':'已结算，本票无奖';rankLive.refresh('settle');return true}
