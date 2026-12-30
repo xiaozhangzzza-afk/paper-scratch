@@ -119,3 +119,29 @@ body:has(.ticket[data-kind=euBingo]:not([hidden])) .worktop{max-width:760px!impo
 /* A marked number remains readable after the foil is scraped; no auto-selection. */
 .ticket[data-kind=euBingo] .bingo-number .scratch-target{background:#e7edf0!important}
 .ticket[data-kind=euBingo] .bingo-number .scratch-target.bingo-matched-ink{background:#d8eadf!important;box-shadow:inset 0 0 0 2px #3c8152!important;color:#12462b!important}
+/* Two-dimensional Bingo paytable: row prizes at right, columns underneath,
+   the two diagonals have separate low rectangular panels. */
+.ticket[data-kind=euBingo][data-bingo-all=true] .grid .bingo-col-prize{
+ grid-column:var(--bingo-col);grid-row:var(--bingo-row);grid-template-rows:16px minmax(0,1fr)!important;
+}
+.ticket[data-kind=euBingo][data-bingo-all=true] .grid .bingo-diag-prize{
+ grid-row:var(--bingo-diag-row);grid-template-rows:17px minmax(0,1fr)!important;
+}
+.ticket[data-kind=euBingo][data-bingo-all=true] .grid .bingo-diag-a{grid-column:1/4}
+.ticket[data-kind=euBingo][data-bingo-all=true] .grid .bingo-diag-b{grid-column:4/-1}
+.ticket[data-kind=euBingo][data-bingo-all=true][data-theme=e3] .grid .bingo-diag-a{grid-column:1/3}
+.ticket[data-kind=euBingo][data-bingo-all=true][data-theme=e3] .grid .bingo-diag-b{grid-column:3/-1}
+.ticket[data-kind=euBingo][data-bingo-all=true] .grid .bingo-col-prize .value-ink{font-size:clamp(8px,17cqw,16px)!important}
+.ticket[data-kind=euBingo][data-bingo-all=true] .grid .bingo-diag-prize .value-ink{font-size:clamp(12px,15cqw,18px)!important}
+.ticket[data-kind=euBingo] .bingo-all-patterns{display:grid;grid-template-columns:1fr;gap:4px;text-align:left}
+.ticket[data-kind=euBingo] .bingo-all-patterns b,.ticket[data-kind=euBingo] .bingo-all-patterns small{grid-column:1/-1;text-align:center}
+.ticket[data-kind=euBingo] .bingo-pattern{display:flex;align-items:center;gap:6px;white-space:nowrap;font:700 9px/1.15 system-ui;color:var(--bingo-ink)}
+.ticket[data-kind=euBingo] .bingo-mini{display:grid;grid-template-columns:repeat(3,5px);gap:1px;padding:1px;border:1px solid var(--bingo-stripe)}
+.ticket[data-kind=euBingo] .bingo-mini i{width:5px;height:5px;background:#dcd6c2}
+.ticket[data-kind=euBingo] .bingo-mini i.marked{background:var(--bingo-stripe)}
+.ticket[data-kind=euBingo] .grid .bingo-winning-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+@media(max-width:640px){
+ .ticket[data-kind=euBingo] .bingo-all-patterns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .ticket[data-kind=euBingo] .bingo-pattern{justify-content:center}
+ .ticket[data-kind=euBingo] .grid .bingo-col-prize .cell-label{font-size:8px!important}
+}

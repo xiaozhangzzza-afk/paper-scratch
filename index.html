@@ -303,7 +303,7 @@ templates.intl=[
 {"id": "i8", "name": "星光大道", "en": "STAR AVENUE", "cost": 20, "rows": 5, "kind": "pull", "desc": "撕拉票 · 5条", "rule": "从右向左撕开全部5条纸盖；任一条出现正面列示的三个相同图符，按正面奖级获得模拟金额。"}
 ].sort((a,b)=>a.cost-b.cost);
 const specialArt=id=>id;
-templates.europe=[{"id":"e1","name":"巴黎三连","en":"TROIS EN LIGNE","cost":10,"kind":"euLine","boards":1,"desc":"井字棋 · 单盘","rule":"刮开3×3棋盘。任意一条横、竖或斜线出现三个相同符号（X或O），即可获得该盘右下方的模拟奖金。每盘只计一次。"},{"id":"e2","name":"蓝岸数字","en":"CÔTE AZUR","cost":10,"kind":"euCash","numberCount":12,"targetCount":3,"desc":"号码匹配 · 12格/3号","rule":"刮开3个中奖号码，再刮开12个我的号码。任意号码与上方中奖号码相同，即获该号码对应的模拟奖金；各项相加。"},{"id":"e3","name":"威尼斯宾果","en":"VENICE BINGO","cost":20,"kind":"euBingo","bingoSize":4,"targetCount":8,"desc":"宾果 · 4×4/8号","rule":"刮开8个呼叫号码及4×4棋盘。任一横行4个号码均出现在呼叫号码中，即获该行右侧模拟奖金。仅计横行，各行相加。"},{"id":"e4","name":"伦敦字谜","en":"LONDON WORDS","cost":20,"kind":"euWords","desc":"单词拼图 · 4词/8字母","rule":"刮开8个我的字母，再揭开4个四字母单词。任一单词的所有字母均出现在我的字母中，即获该词右侧模拟奖金；各词相加。"},{"id":"e5","name":"皇室徽章","en":"ROYAL EMBLEMS","cost":30,"kind":"pair","desc":"图符配对 · 6局","rule":"刮开6局。任一局两个图符相同，即获得该局右侧模拟奖金，各局相加。"},{"id":"e6","name":"双盘之夜","en":"DOUBLE GRID","cost":50,"kind":"euLine","boards":2,"desc":"井字棋 · 双盘","rule":"分别刮开两个3×3棋盘。每盘任意横、竖或斜线出现三个相同符号（X或O），即可获得该盘下方模拟奖金。各盘分别结算。"},{"id":"e7","name":"里维埃拉","en":"GRAND RIVIERA","cost":100,"kind":"euCash","numberCount":20,"targetCount":5,"desc":"号码匹配 · 20格/5号","rule":"刮开5个中奖号码，再刮开20个我的号码。我的任意号码与任意中奖号码相同，即获对应模拟奖金；各项相加。"},{"id":"e8","name":"大剧院宾果","en":"GRAND THEATRE BINGO","cost":200,"kind":"euBingo","bingoSize":5,"targetCount":12,"desc":"宾果 · 5×5 / FREE 中心格","rule":"刮开12个呼叫号码及5×5棋盘。任一横行5个号码均出现在呼叫号码中，即获该行右侧模拟奖金。仅计横行，各行相加。"}];
+templates.europe=[{"id":"e1","name":"巴黎三连","en":"TROIS EN LIGNE","cost":10,"kind":"euLine","boards":1,"desc":"井字棋 · 单盘","rule":"刮开3×3棋盘。任意一条横、竖或斜线出现三个相同符号（X或O），即可获得该盘右下方的模拟奖金。每盘只计一次。"},{"id":"e2","name":"蓝岸数字","en":"CÔTE AZUR","cost":10,"kind":"euCash","numberCount":12,"targetCount":3,"desc":"号码匹配 · 12格/3号","rule":"刮开3个中奖号码，再刮开12个我的号码。任意号码与上方中奖号码相同，即获该号码对应的模拟奖金；各项相加。"},{"id":"e3","name":"威尼斯宾果","en":"VENICE BINGO","cost":20,"kind":"euBingo","bingoFormat":2,"bingoSize":4,"targetCount":8,"desc":"宾果 · 4×4 横竖斜","rule":"刮开8个呼叫号码；号码盘任一横行、竖列、两条对角线全匹配，即得对应连线模拟奖金。多线累加。"},{"id":"e4","name":"伦敦字谜","en":"LONDON WORDS","cost":20,"kind":"euWords","desc":"单词拼图 · 4词/8字母","rule":"刮开8个我的字母，再揭开4个四字母单词。任一单词的所有字母均出现在我的字母中，即获该词右侧模拟奖金；各词相加。"},{"id":"e5","name":"皇室徽章","en":"ROYAL EMBLEMS","cost":30,"kind":"pair","desc":"图符配对 · 6局","rule":"刮开6局。任一局两个图符相同，即获得该局右侧模拟奖金，各局相加。"},{"id":"e6","name":"双盘之夜","en":"DOUBLE GRID","cost":50,"kind":"euLine","boards":2,"desc":"井字棋 · 双盘","rule":"分别刮开两个3×3棋盘。每盘任意横、竖或斜线出现三个相同符号（X或O），即可获得该盘下方模拟奖金。各盘分别结算。"},{"id":"e7","name":"里维埃拉","en":"GRAND RIVIERA","cost":100,"kind":"euCash","numberCount":20,"targetCount":5,"desc":"号码匹配 · 20格/5号","rule":"刮开5个中奖号码，再刮开20个我的号码。我的任意号码与任意中奖号码相同，即获对应模拟奖金；各项相加。"},{"id":"e8","name":"大剧院宾果","en":"GRAND THEATRE BINGO","cost":200,"kind":"euBingo","bingoFormat":2,"bingoSize":5,"targetCount":12,"desc":"宾果 · 5×5 FREE 横竖斜","rule":"刮开12个呼叫号码；FREE中心格自动匹配；任一横行、竖列、两条对角线全匹配，即得对应连线模拟奖金。多线累加。"}];
 const retiredTicketIds=new Set(["s6", "s3", "w6", "w3", "i6", "i1"]);
 const newSpecialTickets={"sport":[{"id":"s9","name":"极限三关","cost":100,"kind":"race","desc":"进阶闯关 · 四局","rule":"每一局连续刮开三个计时号码，若从左至右严格递增，赢该局右侧模拟奖金。"},{"id":"s10","name":"全能冠军","cost":200,"kind":"combo","desc":"三合一 · 金额/号码/图符","rule":"A区直接刮出金额即中；B区我的号码与任一中奖号码相同，得对应奖金；C区图符与中奖图符相同，得对应奖金。各区奖金合计。"}],"welfare":[{"id":"w9","name":"锦绣寻宝","cost":100,"kind":"map","desc":"四乘四藏宝图 · 坐标","rule":"刮出三个藏宝坐标，再刮开4×4宝图；指定坐标出现模拟金额即获得该金额，其他格不计奖。"},{"id":"w10","name":"金福三宝","cost":200,"kind":"combo","desc":"三合一 · 金额/号码/图符","rule":"A区直接刮出金额即中；B区我的号码与任一中奖号码相同，得对应奖金；C区图符与中奖图符相同，得对应奖金。各区奖金合计。"}],"intl":[{"id":"i9","name":"黄金密码","en":"GOLDEN VAULT","cost":100,"kind":"pull","rows":5,"desc":"五窗撕拉 · 三同","rule":"从右向左撕开5条纸盖；同一条出现正面表列三个相同图符，获得对应模拟奖金。"},{"id":"i10","name":"极光宝库","en":"AURORA VAULT","cost":200,"kind":"pull","rows":5,"desc":"五窗撕拉 · 三同","rule":"从右向左撕开5条纸盖；同一条出现正面表列三个相同图符，获得对应模拟奖金。"}]};
 for(const [shop,list] of Object.entries(newSpecialTickets))templates[shop].push(...list);
@@ -312,7 +312,7 @@ const pullTiers=["樱桃","金铃","金钥匙","钻石","皇冠","幸运七"];co
 const symbolSets={europe:["钻石","皇冠","幸运星","金钥匙","金铃","樱桃","金币","马蹄","红宝石","幸运七"],intl:["幸运七","金铃","樱桃","金币","皇冠","幸运星","马蹄","钻石","金钥匙","红宝石"],sport:["足球","篮球","奖杯","球鞋","哨子","球拍","泳镜","计时器","旗帜","奖牌","球衣","头盔"],welfare:["金元宝","福袋","锦鲤","铜钱","灯笼","如意","牡丹","梅花","熊猫","寿桃","葫芦","喜鹊"]};const oldShapes=["★","●","◆","♥","♣","▲","☀","☾","✿","⬟","■","✦"];const displaySymbol=(v,s)=>oldShapes.includes(v)?(symbolSets[s]?.[oldShapes.indexOf(v)]??v):v==="鲤"?"锦鲤":v;const printedGlyphs={"足球": "⚽", "篮球": "🏀", "奖杯": "🏆", "球鞋": "👟", "哨子": "📣", "球拍": "🎾", "泳镜": "🥽", "计时器": "⏱", "旗帜": "🏁", "奖牌": "🏅", "球衣": "👕", "头盔": "⛑", "金元宝": "🪙", "福袋": "🧧", "锦鲤": "🐟", "铜钱": "💰", "灯笼": "🏮", "如意": "☁", "牡丹": "🌺", "梅花": "🌸", "熊猫": "🐼", "寿桃": "🍑", "葫芦": "🍐", "喜鹊": "🐦", "荷花": "🪷", "祥云": "☁", "竹叶": "🎋", "金鱼": "🐠", "莲蓬": "🪷", "幸运七": "7️⃣", "金铃": "🔔", "樱桃": "🍒", "金币": "🪙", "皇冠": "👑", "幸运星": "⭐", "马蹄": "🧲", "钻石": "💎", "金钥匙": "🔑", "红宝石": "♦"};const inkGlyphs={"足球":"M12 2a10 10 0 1 0 .01 20A10 10 0 0 0 12 2M12 7l5 4-2 6H9l-2-6zM12 7V2M7 11l-5 2m7 4-3 4m9-4 3 4m-1-10 5 2","篮球":"M12 2a10 10 0 1 0 .01 20A10 10 0 0 0 12 2M2 12h20M12 2v20M5 4q10 8 0 16M19 4q-10 8 0 16","奖杯":"M7 3h10v7q0 5-5 5t-5-5zM7 5H3v3q0 4 5 4m9-7h4v3q0 4-5 4M12 15v5m-5 1h10","球鞋":"M3 15l4-7 4 3 1 3 6 1 3 3v3H2v-4zM6 14l3 1m2 1 3 1M2 18h19","哨子":"M3 8h13l5 3v5H9a6 6 0 1 1-6-8zM9 10a3 3 0 1 0 0 6m4-6h7","球拍":"M15 2q7 0 7 7t-7 7q-7 0-7-7t7-7zM10 14l-8 8m11-19v12m4-12v12M9 6h12M9 10h12","泳镜":"M2 9q3-3 9 0l1 2 1-2q6-3 9 0v4q-1 5-6 4-3 0-4-4-1 4-4 4-5 1-6-4z","计时器":"M12 5a8 8 0 1 0 .01 16A8 8 0 0 0 12 5m-2-3h4m-2 0v3m5 2 2-2m-7 4v5l3 2","旗帜":"M4 22V2m0 1q4-3 8 0t8 0v12q-4 3-8 0t-8 0M8 3v11m8-12v12M4 8h16","奖牌":"M8 2h4l3 7m5-7h-4l-4 7m0 0a6 6 0 1 0 0 12 6 6 0 0 0 0-12m0 3 1 3h3l-2 2 1 3-3-2-3 2 1-3-2-2h3z","球衣":"M4 5l5-3 3 3 3-3 5 3 3 6-5 2v9H6v-9l-5-2zM9 2q3 7 6 0M10 11h4v5","头盔":"M2 13a10 10 0 0 1 20 0v3h-7l-2-4H2zM2 13v4l5 3h5l2-4m2-4v4","金元宝":"M3 9q3 5 9 5t9-5l-2 8q-7 6-14 0zM5 11q0-8 7-8t7 8M8 10q4 2 8 0","福袋":"M8 7 5 2q7 3 14 0l-3 5m-8 0h8q6 5 6 10t-10 5q-10 0-10-5t6-10zM6 8h12M9 12h6m-3 0v7m-3-3h6","锦鲤":"M3 12Q9 2 18 12 9 22 3 12m15 0 5-5v10zM6 10h.1m3-3q3 5 0 10m3-8 3 3-3 3","铜钱":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8 8h8v8H8zM5 12H3m18 0h-2M12 3v2m0 14v2","灯笼":"M9 2h6v3H9zM12 0v2M12 5q-8 0-8 7t8 7 8-7-8-7m0 0q-4 3-4 7t4 7m0-14q4 3 4 7t-4 7M8 19h8v2H8m4 0v3","如意":"M6 19q5-6 10-6t5-5q0-5-5-4-2-3-5 0-5-1-5 4 0 3 4 4l-7 7z","牡丹":"M12 5Q7-1 6 7 0 4 3 12-2 16 7 17q0 8 5 3 5 5 5-3 9-1 4-5 3-8-3-5-1-8-6-2zM12 9q-7 4 0 7 7-3 0-7","梅花":"M12 7q-4-8-7-3-2 3 3 6-9-2-7 4 1 4 8 1-5 8 1 8 4 0 3-7 5 7 8 3 3-4-4-7 8-4 3-8-4-3-8 3zM12 10v4m-2-2h4","熊猫":"M6 6a4 4 0 1 0-5-2m17 2a4 4 0 1 1 5-2M12 4q10 0 10 9t-10 9Q2 22 2 13t10-9m-5 5q-4 4 2 6 4-4-2-6m10 0q4 4-2 6-4-4 2-6m-7 7h4l-2 2z","寿桃":"M12 7Q6 1 3 8-1 18 12 23 25 18 21 8 18 1 12 7m0 0q-3 9 0 16m0-16q2-6 8-5m-8 5Q7 1 3 2","葫芦":"M12 2q4 0 5 4 0 3-2 5 6 3 5 7-2 5-8 5t-8-5q-1-4 5-7-2-2-2-5 1-4 5-4m0 0 2-2m-7 11h10","喜鹊":"M2 19l7-7q-2-5 4-7 6-1 7 4l3 2-5 1q-2 6-8 6zM10 13l5 2m1-7h.1M8 19l-2 3m6-4 1 4","荷花":"M12 3q-6 6 0 12 6-6 0-12M2 7q-1 10 10 11Q9 9 2 7m20 0q1 10-10 11 3-9 10-11M3 21h18","祥云":"M5 18q-4 0-4-4t5-4q0-6 6-6 5 0 5 5 6-1 6 4t-7 5H5m2-3q0-3 4-3m2 3h5","竹叶":"M5 22 19 2M8 17q-1-7-6-9 0 6 6 9m4-5q3-9 8-8-1 7-8 8m-2 2q-3-9-6-10-1 5 6 10m-5 7q7-7 14-5-4 5-14 5","金鱼":"M4 12q5-8 12-3l5-6v18l-5-6q-7 5-12-3m3-2h.1m4-1 3 3-3 3","莲蓬":"M5 5q7-5 14 0l-4 10H9zM12 15v7m-5-16h1m4-2h1m4 2h1m-7 4h1m3 0h1","幸运七":"M5 3h14v4L9 21H4L15 7H5z","金铃":"M12 2v3m-7 13h14l-2-3V9q0-4-5-4T7 9v6zM9 18q0 4 3 4t3-4","樱桃":"M10 12a5 5 0 1 0-1 10 5 5 0 0 0 1-10m8 0a5 5 0 1 0 0 10 5 5 0 0 0 0-10M8 12q5-3 6-11m4 11q-1-7-4-11 6 1 8 4","金币":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 5v14m4-10q-2-3-5-2t-3 4 4 2q5 1 4 3t-6 2l-2-1","皇冠":"M3 7l5 5 4-8 4 8 5-5-2 13H5zM5 17h14M3 5v2m9-5v2m9 1v2","幸运星":"M12 2l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z","马蹄":"M4 3h5v9q0 4 3 4t3-4V3h5v9q0 10-8 10T4 12zM6 6h1m10 0h1M6 10h1m10 0h1","钻石":"M2 8l5-5h10l5 5-10 14zM2 8h20M7 3l5 19 5-19M7 3l5 5 5-5","金钥匙":"M16 2a6 6 0 1 1-5 9L3 22H0v-4l9-9a6 6 0 0 1 7-7m0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4","红宝石":"M12 2l8 5v10l-8 5-8-5V7zM12 2v20M4 7l16 10M20 7 4 17"};const openPrintSymbols={"奖杯":[0.0,0.0],"足球":[20.0,0.0],"篮球":[40.0,0.0],"球鞋":[60.0,0.0],"球拍":[80.0,0.0],"泳镜":[100.0,0.0],"计时器":[0.0,33.333],"旗帜":[20.0,33.333],"奖牌":[40.0,33.333],"灯笼":[60.0,33.333],"熊猫":[80.0,33.333],"寿桃":[100.0,33.333],"荷花":[0.0,66.667],"祥云":[20.0,66.667],"金铃":[40.0,66.667],"樱桃":[60.0,66.667],"金币":[80.0,66.667],"皇冠":[100.0,66.667],"幸运星":[0.0,100.0],"钻石":[20.0,100.0],"金钥匙":[40.0,100.0]};const glyphMarkup=name=>Object.hasOwn(openPrintSymbols,name)?'<i class="printedGlyph printedAsset" aria-hidden="true" style="--glyph-x:'+openPrintSymbols[name][0]+'%;--glyph-y:'+openPrintSymbols[name][1]+'%"></i>':inkGlyphs[name]?'<svg class="printedGlyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="'+inkGlyphs[name]+'"/></svg>':"";const printEscape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const printSymbol=(v,s)=>{const name=displaySymbol(v,s),glyph=glyphMarkup(name);if(glyph)return '<span class="symbol-mark" role="img" aria-label="'+printEscape(name)+'">'+glyph+'</span>';const value=String(name??"");return '<span class="value-ink" style="--value-fit:'+Math.min(42,Math.max(9,148/(value.length||1))).toFixed(2)+'cqw">'+printEscape(value)+'</span>'};const multipliers=[0,1,2,5,10,50,100], cumulative=[.70,.88,.96,.99,.999,.9999,1], choice=a=>a[Math.floor(Math.random()*a.length)], shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}, unique=(n,excluded=[])=>shuffle(Array.from({length:30},(_,i)=>i+1).filter(i=>!excluded.includes(i))).slice(0,n);
 // Printed structure is shared by physical rack and interactive ticket; independent of random outcomes.
 const printLayout={cash:[5,5,0,0],higher:[12,3,0,0],number:[8,4,2,1],multiplier:[10,5,2,0],icon:[12,3,1,1],pair:[18,3,0,0],sum:[12,3,0,0],row:[16,4,0,0],find:[8,4,0,0],triple:[12,4,0,0],grid9:[9,3,0,1],race:[16,4,0,0],combo:[16,4,3,0],map:[16,4,3,0],race4:[24,4,0,0],map4:[25,5,4,0],sportGrand:[40,4,3,0],welfareGrand:[44,4,3,0]};
-function ticketLayout(product){if(product.kind==="euCash")return {count:product.numberCount,cols:4,targets:product.targetCount,extra:0,rows:Math.ceil(product.numberCount/4)};if(product.kind==="euBingo")return {count:product.bingoSize*(product.bingoSize+1),cols:product.bingoSize+1,targets:product.targetCount,extra:0,rows:product.bingoSize};if(product.kind==="euLine")return {count:10*(product.boards||1),cols:3,targets:0,extra:0,rows:4*(product.boards||1)};if(product.kind==="euWords")return {count:20,cols:5,targets:8,extra:0,rows:4};if(product.kind==="pull")return {count:product.rows,cols:1,targets:0,extra:0,rows:product.rows};const [count,cols,targets,extra]=printLayout[product.kind]||[8,4,0,0];return {count,cols,targets,extra,rows:Math.ceil(count/cols)}}
+function ticketLayout(product){if(product.kind==="euCash")return {count:product.numberCount,cols:4,targets:product.targetCount,extra:0,rows:Math.ceil(product.numberCount/4)};if(product.kind==="euBingo")return {count:product.bingoSize*(product.bingoSize+1)+(product.bingoFormat===2?product.bingoSize+2:0),cols:product.bingoSize+1,targets:product.targetCount,extra:0,rows:product.bingoSize+(product.bingoFormat===2?2:0)};if(product.kind==="euLine")return {count:10*(product.boards||1),cols:3,targets:0,extra:0,rows:4*(product.boards||1)};if(product.kind==="euWords")return {count:20,cols:5,targets:8,extra:0,rows:4};if(product.kind==="pull")return {count:product.rows,cols:1,targets:0,extra:0,rows:product.rows};const [count,cols,targets,extra]=printLayout[product.kind]||[8,4,0,0];return {count,cols,targets,extra,rows:Math.ceil(count/cols)}}
 let rankedMode=false,rankedVersion=0;
 const fresh=()=>({balance:500,count:0,hits:0,spent:0,won:0,history:[],pending:null,printRuns:{}});let state;try{state=JSON.parse(localStorage.getItem("paper-scratch-v1"))||fresh()}catch{state=fresh()}
 if(!state.printRuns||typeof state.printRuns!=="object")state.printRuns={};
@@ -525,6 +525,68 @@ function save(){if(!canWrite())return false;if(rankedMode){if(typeof persistRank
 async function gameTransaction(fn){if(transactionBusy||staleState)return false;transactionBusy=true;update();try{const run=()=>canWrite()?fn():false;if(navigator.locks?.request&&!volatileStorage)return await navigator.locks.request("paper-scratch-ledger-v1",{mode:"exclusive"},run);return run()}catch(e){console.warn("ledger transaction",e);noticeSave("本次模拟操作未完成，请重试。");return false}finally{transactionBusy=false;update()}}
 
 
+// These are all permitted printed paylines, ordered row, column, diagonals.
+// Board indices refer to the canonical number+row-award cell grid.
+function bingoPaylines(size){
+ const step=size+1,base=size*step,grid=(r,c)=>r*step+c;
+ return [
+  ...Array.from({length:size},(_,r)=>({kind:"row",number:r+1,cells:Array.from({length:size},(_,c)=>grid(r,c)),award:grid(r,size)})),
+  ...Array.from({length:size},(_,c)=>({kind:"col",number:c+1,cells:Array.from({length:size},(_,r)=>grid(r,c)),award:base+c})),
+  {kind:"diag",number:1,cells:Array.from({length:size},(_,i)=>grid(i,i)),award:base+size},
+  {kind:"diag",number:2,cells:Array.from({length:size},(_,i)=>grid(i,size-1-i)),award:base+size+1}
+ ];
+}
+function makeBingoLines(t,prize,randomAmount){
+ const size=t.bingoSize,step=size+1,base=size*step,lines=bingoPaylines(size),values=Array(base+size+2).fill(null);
+ // Generate the board independently of the preset prize. Standard 5×5 column
+ // bands use B1–15, I16–30, N31–45, G46–60, O61–75. FREE is canonical.
+ const numbers=Array.from({length:75},(_,i)=>i+1);
+ if(size===5){
+  for(let c=0;c<size;c++){const col=shuffle(numbers.slice(c*15,c*15+15)).slice(0,size);for(let r=0;r<size;r++)values[r*step+c]=(r===2&&c===2)?"FREE":col[r]}
+ }else{const board=shuffle(numbers.slice()).slice(0,size*size);for(let r=0;r<size;r++)for(let c=0;c<size;c++)values[r*step+c]=board[r*size+c]}
+ const lineNumbers=l=>l.cells.map(i=>values[i]).filter(v=>v!=="FREE"),matches=(l,n)=>lineNumbers(l).every(v=>n.has(v));
+ let chosen=[];
+ if(prize>0){
+  const first=choice(lines);chosen=[first];
+  // More than one completed line may appear, but the fixed ticket total is
+  // conserved by splitting the awarded amount, never by rerolling its tier.
+  if(prize>=2*t.cost&&random()<.28){
+   const legal=lines.filter(l=>l!==first).filter(l=>{const union=new Set([...lineNumbers(first),...lineNumbers(l)]);return union.size<=t.targetCount&&lines.every(x=>x===first||x===l||!matches(x,union))});
+   if(legal.length)chosen.push(choice(legal));
+  }
+ }
+ const called=new Set(chosen.flatMap(lineNumbers)),allBoard=values.filter(v=>typeof v==="number"),nonBoard=numbers.filter(v=>!allBoard.includes(v));
+ for(const v of shuffle(allBoard.slice())){
+  if(called.has(v)||called.size>=t.targetCount||random()>.55)continue;
+  called.add(v);if(lines.some(l=>!chosen.includes(l)&&matches(l,called)))called.delete(v);
+ }
+ const targets=shuffle([...called,...shuffle(nonBoard).slice(0,t.targetCount-called.size)]);
+ const allocations=new Map();
+ if(chosen.length===1)allocations.set(chosen[0].award,prize);
+ else if(chosen.length===2){const half=Math.floor(prize/t.cost/2)*t.cost;allocations.set(chosen[0].award,half);allocations.set(chosen[1].award,prize-half)}
+ const hitCells=new Set(chosen.flatMap(l=>l.cells));
+ const cells=values.map((v,i)=>v!==null?{v:v==="FREE"?v:String(v).padStart(2,"0"),hit:hitCells.has(i)}:{v:String(allocations.has(i)?allocations.get(i):randomAmount()),label:"模拟元",hit:allocations.has(i)});
+ return {cells,targets};
+}
+
+// The configured tier still decides the prize. Generate varied printed evidence for that tier.
+const paperLines3=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const badRaceOrders=[[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const raceEvidence=hit=>{const values=unique(3).sort((a,b)=>a-b);return hit?values:choice(badRaceOrders).map(i=>values[i])};
+const higherEvidence=hit=>{const pairs=[];for(let a=1;a<=20;a++)for(let b=1;b<=20;b++)if((a>b)===hit)pairs.push([a,b]);return choice(pairs)};
+const paperWordBank=["ROSE","MINT","LUCK","WAVE","GOLD","STAR","LAMP","FROG","BIRD","SHIP","WIND","SNOW","LAKE","COIN","TOWN","RING","GATE","PARK","WOLF","LION","DECK","SILK","ROAD","SAND","RUST","JADE","ONYX","OPAL","PEAR","PLUM","CLAY","COVE","FISH","MUSE","PINE","HARP","BOLT","WREN","SWAN","FERN","DUSK","DAWN","SAGE","FURY"];
+function wordEvidence(){
+ const chosen=[],sets=new Set();
+ for(const word of shuffle(paperWordBank.slice())){const key=word.split("").sort().join("");if(sets.has(key))continue;sets.add(key);chosen.push(word);if(chosen.length===4)break;}
+ return chosen;
+}
+function gridNineEvidence(symbols,won){
+ const desired=won?choice(paperLines3):[],seed=choice(symbols);
+ for(let i=0;i<128;i++){const board=Array.from({length:9},(_,j)=>desired.includes(j)?seed:choice(symbols));const lines=paperLines3.filter(l=>l.every(j=>board[j]===board[l[0]]));if(Boolean(lines.length)===won){const marked=new Set(lines.flat());return board.map((v,j)=>({v,hit:marked.has(j)}))}}
+ // Safe bounded fallback for every prior symbol set with >=10 symbols.
+ const pool=shuffle(symbols.filter(x=>x!==seed));return Array.from({length:9},(_,j)=>({v:desired.includes(j)?seed:pool.pop(),hit:desired.includes(j)}));
+}
+
 function createTicket(t,key,position){let printed=drawFromBook(t,key,position);t=productForSeries(t,printed.series);let mult=printed.mult,prize=printedPrize(t,printed),cells=[],targets=[],n;const symbols=symbolSets[shop];const totalPrize=prize, hasBonus=t.kind==="number"||t.kind==="icon", bonusWin=hasBonus&&prize>0&&Math.random()<.23, bonusAmount=bonusWin?prize:t.cost*5;if(bonusWin)prize=0;
 const randomAmount=()=>t.cost*choice([1,2,3,5,8,10,20,50,100]);
 if(t.kind==="number"){targets=unique(2);n=unique(8,targets);let at=prize?Math.floor(Math.random()*8):-1;cells=n.map((v,i)=>({v:String(i===at?choice(targets):v).padStart(2,"0"),amount:i===at?prize:randomAmount(),hit:i===at}));}
@@ -532,17 +594,17 @@ if(t.kind==="icon"){targets=[choice(symbols)];let at=prize?Math.floor(Math.rando
 if(t.kind==="triple"){let pool=shuffle(Array.from({length:15},(_,i)=>t.cost*(i+1)).filter(x=>x!==prize));let data=prize?[prize,prize,prize,...pool.slice(0,9)]:pool.slice(0,12);cells=shuffle(data).map(v=>({v:String(v),label:"模拟元",hit:prize>0&&v===prize}));}
 if(t.kind==="pull"){let at=prize?Math.floor(Math.random()*t.rows):-1;for(let i=0;i<t.rows;i++){let hit=i===at,a=hit?(printed.series===4?modernPullSymbols[printed.tier-1]:pullTiers[pullMult.indexOf(mult)]):choice(symbols),b=hit?a:choice(symbols.filter(x=>x!==a)),c=hit?a:choice(symbols);cells.push({v:a,hit},{v:b,hit},{v:c,hit},{v:hit?String(prize):"—",label:"模拟元",hit});}}
 if(t.kind==="row"){let at=prize?Math.floor(Math.random()*4):-1;for(let i=0;i<4;i++){let a=choice(symbols),b=choice(symbols.filter(s=>s!==a)),c=choice(symbols);let hit=i===at;for(let k=0;k<3;k++)cells.push({v:hit?a:[a,b,c][k],hit});cells.push({v:String(hit?prize:randomAmount()),label:"模拟元",hit});}}
-if(t.kind==="higher"||t.kind==="sum"){let at=prize?Math.floor(Math.random()*4):-1;for(let i=0;i<4;i++){let a,b,hit=i===at;if(t.kind==="higher"){a=2+Math.floor(Math.random()*18);b=hit?1+Math.floor(Math.random()*(a-1)):a+Math.floor(Math.random()*(21-a));}else{a=1+Math.floor(Math.random()*15);b=hit?21-a:choice(Array.from({length:20},(_,i)=>i+1).filter(x=>x!==21-a));}cells.push({v:String(a).padStart(2,"0"),hit},{v:String(b).padStart(2,"0"),hit},{v:String(hit?prize:randomAmount()),label:"模拟元",hit});}}
+if(t.kind==="higher"||t.kind==="sum"){let at=prize?Math.floor(Math.random()*4):-1;for(let i=0;i<4;i++){let a,b,hit=i===at;if(t.kind==="higher"){[a,b]=higherEvidence(hit);}else{a=1+Math.floor(Math.random()*20);b=hit?21-a:choice(Array.from({length:20},(_,i)=>i+1).filter(x=>x!==21-a));}cells.push({v:String(a).padStart(2,"0"),hit},{v:String(b).padStart(2,"0"),hit},{v:String(hit?prize:randomAmount()),label:"模拟元",hit});}}
 if(t.kind==="find"){let at=prize?Math.floor(Math.random()*8):-1;cells=Array.from({length:8},(_,i)=>({v:i===at?"锦鲤":choice(["荷花","牡丹","福袋","祥云","竹叶","金鱼","莲蓬"]),amount:i===at?prize:randomAmount(),hit:i===at}));}
 if(t.kind==="cash"){let at=prize?Math.floor(Math.random()*5):-1;cells=Array.from({length:5},(_,i)=>({v:i===at?"¥"+prize:"未中",hit:i===at}));}
 if(t.kind==="multiplier"){targets=unique(2);let numbers=unique(10,targets),at=prize?Math.floor(Math.random()*10):-1,eligible=[2,5,10].filter(x=>prize&&prize%x===0),factor=eligible.length&&Math.random()<.55?choice(eligible):1;cells=numbers.map((v,i)=>({v:i===at?(factor===1?String(choice(targets)).padStart(2,"0"):factor+"倍"):String(v).padStart(2,"0"),amount:i===at?prize/factor:randomAmount(),hit:i===at}));}
 if(t.kind==="pair"){let at=prize?Math.floor(Math.random()*6):-1;for(let i=0;i<6;i++){let a=choice(symbols),hit=i===at;cells.push({v:a,hit},{v:hit?a:choice(symbols.filter(x=>x!==a)),hit},{v:String(hit?prize:randomAmount()),label:"模拟元",hit});}}
 if(t.kind==="combo"){const winningZone=prize?Math.floor(Math.random()*3):-1;const a=winningZone===0?Math.floor(Math.random()*4):-1,b=winningZone===1?Math.floor(Math.random()*8):-1,c=winningZone===2?Math.floor(Math.random()*4):-1;const nums=unique(2),symbol=choice(symbols);targets=[...nums,symbol];cells=Array.from({length:4},(_,i)=>({v:i===a?"¥"+prize:"未中",hit:i===a}));cells.push(...unique(8,nums).map((v,i)=>({v:String(i===b?choice(nums):v).padStart(2,"0"),amount:i===b?prize:randomAmount(),hit:i===b})));cells.push(...Array.from({length:4},(_,i)=>({v:i===c?symbol:choice(symbols.filter(x=>x!==symbol)),amount:i===c?prize:randomAmount(),hit:i===c})))}
-if(t.kind==="race"){let at=prize?Math.floor(Math.random()*4):-1;for(let i=0;i<4;i++){const hit=i===at,nums=unique(3).sort((a,b)=>a-b);if(!hit){const x=nums[0];nums[0]=nums[1];nums[1]=x}cells.push(...nums.map(v=>({v:String(v).padStart(2,"0"),hit})),{v:String(hit?prize:randomAmount()),label:"模拟元",hit})}}
+if(t.kind==="race"){let at=prize?Math.floor(Math.random()*4):-1;for(let i=0;i<4;i++){const hit=i===at,nums=raceEvidence(hit);cells.push(...nums.map(v=>({v:String(v).padStart(2,"0"),hit})),{v:String(hit?prize:randomAmount()),label:"模拟元",hit})}}
 if(t.kind==="map"){const keys=Array.from({length:16},(_,i)=>String.fromCharCode(65+Math.floor(i/4))+(i%4+1));targets=shuffle(keys.slice()).slice(0,3);const winner=prize?choice(targets):null;cells=keys.map(k=>{const hit=k===winner;return {v:hit?"¥"+prize:(targets.includes(k)?"空":(Math.random()<.25?"¥"+randomAmount():"空")),hit}})}
 
 // Premium B4 games have genuinely more covered positions than legacy versions.
-if(t.kind==="race4"){const at=prize?Math.floor(Math.random()*6):-1;for(let i=0;i<6;i++){const hit=i===at,nums=unique(3).sort((a,b)=>a-b);if(!hit)[nums[0],nums[1]]=[nums[1],nums[0]];cells.push(...nums.map(v=>({v:String(v).padStart(2,"0"),hit})),{v:String(hit?prize:randomAmount()),label:"模拟元",hit})}}
+if(t.kind==="race4"){const at=prize?Math.floor(Math.random()*6):-1;for(let i=0;i<6;i++){const hit=i===at,nums=raceEvidence(hit);cells.push(...nums.map(v=>({v:String(v).padStart(2,"0"),hit})),{v:String(hit?prize:randomAmount()),label:"模拟元",hit})}}
 if(t.kind==="map4"){const keys=Array.from({length:25},(_,i)=>String.fromCharCode(65+Math.floor(i/5))+(i%5+1));targets=shuffle(keys.slice()).slice(0,4);const winner=prize?choice(targets):null;cells=keys.map(k=>{const hit=k===winner;return {v:hit?"¥"+prize:(targets.includes(k)?"空":(Math.random()<.25?"¥"+randomAmount():"空")),hit}})}
 if(t.kind==="sportGrand"||t.kind==="welfareGrand"){
  const sport=t.kind==="sportGrand",ac=sport?4:8,bc=12,cc=8,dc=4,nums=unique(2),sym=choice(symbols);targets=[...nums,sym];
@@ -551,7 +613,7 @@ if(t.kind==="sportGrand"||t.kind==="welfareGrand"){
  cells=Array.from({length:ac},(_,i)=>({v:i===ai?"¥"+awards[0]:"未中",hit:i===ai}));
  cells.push(...unique(bc,nums).map((v,i)=>({v:String(i===bi?choice(nums):v).padStart(2,"0"),amount:i===bi?awards[1]:randomAmount(),hit:i===bi})));
  cells.push(...Array.from({length:cc},(_,i)=>({v:i===ci?sym:choice(symbols.filter(x=>x!==sym)),amount:i===ci?awards[2]:randomAmount(),hit:i===ci})));
- for(let i=0;i<dc;i++){let vals,hit=i===di;if(sport){vals=unique(3).sort((a,b)=>a-b);if(!hit)[vals[0],vals[1]]=[vals[1],vals[0]];vals=vals.map(v=>String(v).padStart(2,"0"))}else{const a=choice(symbols);vals=hit?[a,a,a]:[a,choice(symbols.filter(x=>x!==a)),choice(symbols)]}cells.push(...vals.map(v=>({v,hit})),{v:String(hit?awards[3]:randomAmount()),label:"模拟元",hit})}
+ for(let i=0;i<dc;i++){let vals,hit=i===di;if(sport){vals=raceEvidence(hit);vals=vals.map(v=>String(v).padStart(2,"0"))}else{const a=choice(symbols);vals=hit?[a,a,a]:[a,choice(symbols.filter(x=>x!==a)),choice(symbols)]}cells.push(...vals.map(v=>({v,hit})),{v:String(hit?awards[3]:randomAmount()),label:"模拟元",hit})}
 }
 
 // Fictional European-inspired scratch mechanics: all outcome generation stays tied to the existing printed tier.
@@ -566,22 +628,16 @@ if(t.kind==="euLine"){
  const winning=patterns.filter(p=>lines.some(l=>l.every(i=>p[i]===p[l[0]]))),losing=patterns.filter(p=>!lines.some(l=>l.every(i=>p[i]===p[l[0]])));
  for(let b=0;b<boards;b++){const hit=b===winBoard,p=choice(hit?winning:losing),win=hit?new Set(lines.filter(l=>l.every(i=>p[i]===p[l[0]])).flat()):new Set();cells.push(...p.map((v,i)=>({v,hit:win.has(i)})),{v:String(hit?prize:randomAmount()),label:"模拟元",hit})}
 }
-if(t.kind==="euBingo"){
- const size=t.bingoSize,caller=t.targetCount,nums=shuffle(Array.from({length:75},(_,i)=>i+1));targets=nums.slice(0,caller);const misses=nums.slice(caller),available=shuffle(targets.slice()),winRow=prize?Math.floor(random()*size):-1,winning=winRow<0?[]:available.splice(0,size);
- for(let r=0;r<size;r++){
-  const hit=r===winRow,vals=hit?winning.slice():[misses.pop(),...Array.from({length:size-1},()=>available.length&&random()<.45?available.pop():misses.pop())];
-  const row=shuffle(vals);cells.push(...row.map(v=>({v:String(v).padStart(2,"0"),hit:hit})),{v:String(hit?prize:randomAmount()),label:"模拟元",hit});
- }
-}
+if(t.kind==="euBingo"){const made=makeBingoLines(t,prize,randomAmount);targets=made.targets;cells=made.cells;}
 if(t.kind==="euWords"){
- const words=shuffle(["ROSE","MINT","LUCK","WAVE"]),letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),winRow=prize?Math.floor(random()*words.length):-1;
+ const words=wordEvidence(),letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),winRow=prize?Math.floor(random()*words.length):-1;
  const required=winRow<0?[]:Array.from(new Set(words[winRow].split(""))),blocked=[];
  words.forEach((w,i)=>{if(i!==winRow)blocked.push(choice(w.split("").filter(l=>!required.includes(l))))});
  targets=shuffle([...required,...shuffle(letters.filter(l=>!required.includes(l)&&!blocked.includes(l))).slice(0,8-required.length)]);
  words.forEach((w,i)=>{const hit=i===winRow;cells.push(...w.split("").map(v=>({v,hit})),{v:String(hit?prize:randomAmount()),label:"模拟元",hit});});
 }
 
-if(t.kind==="grid9"){let line=prize?choice([[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]):[],match=choice(symbols),pool=shuffle(symbols.filter(x=>x!==match));cells=Array.from({length:9},(_,i)=>({v:line.includes(i)?match:pool.pop(),hit:line.includes(i)}));cells.push({v:String(prize||randomAmount()),label:"模拟元",hit:!!prize});}
+if(t.kind==="grid9"){cells=gridNineEvidence(symbols,!!prize);cells.push({v:String(prize||randomAmount()),label:"模拟元",hit:!!prize});}
 return {product:t,shop,prize:totalPrize,cells,targets,bonus:hasBonus?{hit:bonusWin,amount:bonusAmount}:null,serial:"SIM-"+t.id.toUpperCase()+"-B"+printed.series+"-"+String(printed.book).padStart(printed.series===4?5:3,"0")+"-"+String(printed.position).padStart(2,"0"),book:printed.book,bookPosition:printed.position,bookSize:printed.bookSize,bookSeries:printed.series,done:false,...(t.kind==="pull"?{openTabs:[],pullProgress:Array(t.rows).fill(0)}:{})};}
 function showShop(s){shop=s;document.body.dataset.shop=s;document.querySelector(".desk").scrollTop=0;document.querySelector(".store").scrollTop=0;$("sport").classList.toggle("sel",s==="sport");$("welfare").classList.toggle("sel",s==="welfare");$("intl").classList.toggle("sel",s==="intl");$("europe").classList.toggle("sel",s==="europe");$("storeTitle").textContent=s==="sport"?"运动主题彩票店":s==="intl"?"海外即开票店 · PULL-TABS":s==="europe"?"欧洲刮票馆 · EURO STUDIO":"公益主题彩票店";$("storeEn").textContent=s==="sport"?"SPORTS SCRATCH STUDIO":s==="intl"?"BREAK OPEN TICKET CLUB":s==="europe"?"EUROPEAN PAPER STUDIO":"WELFARE SCRATCH STUDIO";$("empty").innerHTML=s==="intl"?"<strong>挑一张撕拉票</strong><p>从右至左拉开纸盖，逐条揭晓图符。</p>":"<strong>挑一张纸票</strong><p>从柜台选一款票，再用鼠标或手指<br>刮掉银色涂层。</p>";selected=templates[s].find(x=>x.id===selected.id)||templates[s][0];$("rack").innerHTML="";templates[s].forEach(t=>{let b=document.createElement("button");b.className="pack"+(t.id===selected.id?" selected":"");b.dataset.theme=t.id;const shown=productForSeries(t,(!rankedMode||state.prizeSchema===4)?4:3);b.innerHTML="<b>"+t.name+"</b><span>"+shown.desc+"</span><strong>¥"+t.cost+"</strong>";b.onclick=()=>{if(ticket&&!ticket.done){$("result").textContent="请先完成并结算手上的票券。";return}selectProduct(t);};$("rack").append(b)});update();}
 function selectProduct(p){if(ticket&&!ticket.done)return;if(ticket?.done){ticket=null;finished=false;maskReady=false;backFace=false;$("ticket").hidden=true;$("empty").hidden=false;$("ticket").classList.remove("handed","flipped","tilt");document.body.classList.remove("handTicket");$("progress").style.width="0%"}selected=p;showShop(shop);$("result").textContent="已选择 "+p.name+" · "+"¥"+p.cost+" 模拟";}
@@ -671,7 +727,7 @@ win.hidden=!t.targets.length;win.style.display=t.targets.length?"flex":"none";wi
 $("zoneTitle").textContent=k==="sportGrand"?"四项全能赛 · A/B/C/D":k==="welfareGrand"?"四重福运 · A/B/C/D":k==="race4"?"六段竞技 · 严格递增":k==="map4"?"五乘五国风宝图 · 只计指定坐标":k==="combo"?"A 金额 · B 对号码 · C 对图符":k==="map"?"坐标探测 · 指定坐标出金额才计奖":k==="race"?"四局闯关 · 三个号码严格递增":k==="cash"?"金额揭晓区 · 5 格":k==="multiplier"?"我的号码 / 倍数符号 / 对应奖金":k==="pair"?"双同图符区 · 六局":k==="grid9"?"九宫连线 · 横竖斜三同":k==="number"?"我的号码 / 对应奖金":k==="icon"?"我的图符 / 对应奖金":k==="triple"?"三同金额区 · 任意三个金额相同即中":k==="higher"?"四局比大小 · 我的分数 > 对手":k==="sum"?"四局加法 · 数字A + 数字B = 21":k==="find"?"锦鲤图符区 · 刮出“锦鲤”即中":"四局游戏 · 同行三个图符相同";
 $("grid").innerHTML=t.cells.map((c,i)=>'<div class="cell'+(finished&&c.hit?" hit":"")+'"><div class="cell-label">'+(k==="sportGrand"||k==="welfareGrand"?grandLabel(k,i):k==="map4"?String.fromCharCode(65+Math.floor(i/5))+(i%5+1):k==="race4"?(i%4===3?"奖金":i%4===0?"第"+(Math.floor(i/4)+1)+"局":"计时 "+(i%4+1)):k==="combo"?(i<4?"A · 金额 "+(i+1):i<12?"B · 号码 "+(i-3):"C · 图符 "+(i-11)):k==="map"?String.fromCharCode(65+Math.floor(i/4))+(i%4+1):k==="race"?(i%4===3?"奖金":i%4===0?"第"+(Math.floor(i/4)+1)+"局":"关卡 "+(i%4+1)):k==="grid9"?(i===9?"整票奖金":"格 "+(i+1)):k==="pair"?(i%3===0?"第"+(Math.floor(i/3)+1)+"局 · 图符1":i%3===1?"图符2":"奖金"):k==="higher"||k==="sum"?(i%3===0?"第"+(Math.floor(i/3)+1)+"局 · "+(k==="higher"?"我的分数":"数字A"):i%3===1?(k==="higher"?"对手分数":"数字B"):"奖金"):k==="row"?(i%4===3?"奖金":i%4===0?"第"+(Math.floor(i/4)+1)+"局":"图符"):(k==="triple"?"福签 "+(i+1).toString().padStart(2,"0"):(i+1).toString().padStart(2,"0")))+'</div><div class="scratch-target">'+printSymbol(c.v,t.shop)+''+(c.amount!==undefined?'<small class="print-amount" aria-label="奖金 '+c.amount+' 模拟元">¥'+c.amount.toLocaleString("zh-CN")+'</small>':c.label?'<small>'+c.label+'</small>':'')+'</div></div>').join("");
 $("bonus").hidden=!t.bonus;$("bonus").innerHTML=t.bonus?'<strong>加赠区 <span>BONUS</span><small>刮出“加赠”赢奖金</small></strong><div class="scratch-target"><span>'+(t.bonus.hit?"加赠":"未中")+'</span><small>奖金 ¥'+t.bonus.amount+'</small></div>':"";if(t.bonus&&finished&&t.bonus.hit)$("bonus").classList.add("hit");else $("bonus").classList.remove("hit");
-addPrintDetails(t);if(t.shop==="europe")europePrint(t);$("zone").querySelectorAll(".scratch-target").forEach(el=>el.setAttribute("aria-hidden",String(!finished)));if(finished)requestAnimationFrame(drawWinningLine);$("serial").textContent=t.serial;$("serial").title=t.serial;$("progress").style.width=percent+"%";C.classList.toggle("noScratch",finished);$("result").textContent=t.done?(t.prize?"本票返还 ¥"+t.prize+"（模拟）":"本票无奖，已结算"):finished?(t.prize?"揭晓：返还 "+t.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算"):k==="euBingo"?"先刮左侧呼叫号码，再刮右侧同号的格子。":"刮开票面核对规则，或选择提前兑奖。";requestAnimationFrame(function initTicketMask(){
+addPrintDetails(t);if(t.shop==="europe")europePrint(t);$("zone").querySelectorAll(".scratch-target").forEach(el=>el.setAttribute("aria-hidden",String(!finished)));if(finished)requestAnimationFrame(()=>{updateRevealedMatches(true);drawWinningLine()});$("serial").textContent=t.serial;$("serial").title=t.serial;$("progress").style.width=percent+"%";C.classList.toggle("noScratch",finished);$("result").textContent=t.done?(t.prize?"本票返还 ¥"+t.prize+"（模拟）":"本票无奖，已结算"):finished?(t.prize?"揭晓：返还 "+t.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算"):k==="euBingo"?"先刮左侧呼叫号码，再刮右侧同号的格子。":"刮开票面核对规则，或选择提前兑奖。";requestAnimationFrame(function initTicketMask(){
  if(ticket!==t)return;
  if(k!=="pull"){
   const ready=drawMask();
@@ -692,27 +748,38 @@ function bingoPrintProjection(values,callers,size){
  out[center]="FREE";return out;
 }
 function renderBingoPrint(t,cells,winners,labels){
- const p=t.product,size=p.bingoSize,step=size+1,paper=$("ticket");
+ const p=t.product,size=p.bingoSize,step=size+1,base=size*step,full=p.bingoFormat===2,paper=$("ticket");
+ paper.dataset.bingoAll=full?"true":"false";paper.style.setProperty("--bingo-row",size+1);paper.style.setProperty("--bingo-diag-row",size+2);
  // Pending tickets from the earlier UI with a saved scratch mask retain their old printed numbers.
  let saved=null;try{saved=JSON.parse(localStorage.getItem(maskKey))}catch{}
  const legacy=saved&&saved.serial===t.serial&&saved.bingoLayout!=="free-centre-v1";
- paper.dataset.bingoLayout=legacy?"legacy":"free-centre-v1";
- const useFree=size===5&&!legacy;
- if(useFree){
+ paper.dataset.bingoLayout=full?"all-lines-v2":legacy?"legacy":"free-centre-v1";
+ const useFree=size===5&&(full||!legacy);
+ if(useFree&&!full){
    const values=bingoPrintProjection(t.cells.map(c=>c.v),t.targets,size);
    values.forEach((v,i)=>{if(v!==t.cells[i].v){const pad=cells[i].querySelector(".scratch-target");pad.innerHTML=printSymbol(v,t.shop);if(v==="FREE"){cells[i].classList.add("bingo-free");pad.setAttribute("title","FREE · 中心格自动匹配")}}});
  }
  // The board numbers are printed on the top surface of the latex. The same
  // number remains visible underneath the removed coating for checking.
- cells.forEach((cell,i)=>{if(i%step!==size){const pad=cell.querySelector(".scratch-target");pad.dataset.foilNumber=pad.textContent.trim();cell.classList.add("bingo-number");}});
- const rule="先刮左侧"+p.targetCount+"个呼叫号码；在右侧银层上找出相同数字，再刮开对应格。"+(useFree?"FREE 中心格自动匹配；":"")+"横行全部匹配才刮该行奖金格。不必刮未匹配数字；各行模拟奖金可相加。";
+ cells.forEach((cell,i)=>{if(i<base&&i%step!==size){const pad=cell.querySelector(".scratch-target");pad.dataset.foilNumber=pad.textContent.trim();cell.classList.add("bingo-number");if(pad.dataset.foilNumber==="FREE"){cell.classList.add("bingo-free");pad.title="FREE · 中心格自动匹配"}}});
+ const rule="先刮左侧"+p.targetCount+"个呼叫号码；在右侧银层上找出相同数字，再刮开对应格。"+(useFree?"FREE 中心格自动匹配；":"")+(full?"横、竖、两条斜线全部匹配均计奖：横行看右侧，竖列看下方，斜线看底部两格。多条连线奖金相加。":"横行全部匹配才刮该行奖金格。不必刮未匹配数字；各行模拟奖金可相加。");
  $("rule").textContent=rule;$("backRule").textContent=rule;
  $("brand").textContent="✶ EURO STUDIO · INSTANT PAPER GAME";
  winners.firstElementChild.innerHTML='CALLER’S NUMBERS <small>呼叫号码 · SCRATCH HERE ↓</small>';
  $("zoneTitle").innerHTML='MY BINGO CARD <small>号码已印 · 只刮吻合数字 MATCH &amp; SCRATCH ↓</small>';
- labels.forEach((el,i)=>{let c=i%step,r=Math.floor(i/step);el.textContent=r===0?(c===size?'PRIZE':(size===5?'BINGO':'ABCD').slice(c,c+1)):'';el.parentElement.classList.toggle("bingo-amount",c===size)});
+ labels.forEach((el,i)=>{
+   const cell=el.parentElement;
+   if(full&&i>=base){const j=i-base,columns=size===5?"BINGO":"ABCD";cell.classList.add("bingo-amount");
+    if(j<size){cell.classList.add("bingo-col-prize");cell.style.setProperty("--bingo-col",j+1);el.textContent=columns[j]+" ↓ 奖"}
+    else{cell.classList.add("bingo-diag-prize",j===size?"bingo-diag-a":"bingo-diag-b");el.textContent=j===size?"↘ 对角线奖金":"↙ 对角线奖金"}
+   }else{const c=i%step,r=Math.floor(i/step);el.textContent=r===0?(c===size?(full?"ROW ¥":"PRIZE"):(size===5?"BINGO":"ABCD").slice(c,c+1)):"";cell.classList.toggle("bingo-amount",c===size)}
+ });
  const legend=document.createElement("div");legend.className="bingo-legend";
- legend.innerHTML='<b>WINNING PATTERNS</b><div class="bingo-line-demo" aria-label="横行全匹配"><i></i><i></i><i></i><i></i>'+(size===5?'<i></i>':'')+'<span>→ ¥</span></div><small>任一横行 → 行末奖金<br>HORIZONTAL LINE ONLY</small>';
+ if(full){
+  legend.classList.add("bingo-all-patterns");
+  const mini=(indices,txt)=>'<div class="bingo-pattern"><span class="bingo-mini" aria-hidden="true">'+Array.from({length:9},(_,i)=>'<i'+(indices.includes(i)?' class="marked"':'')+'></i>').join("")+'</span><span>'+txt+'</span></div>';
+  legend.innerHTML='<b>WINNING PATTERNS · 奖图例</b>'+mini([3,4,5],"横行 → 右侧")+mini([1,4,7],"竖列 ↓ 下方")+mini([0,4,8],"斜线 ↘ 底部")+mini([2,4,6],"斜线 ↙ 底部")+'<small>每条全匹配才计奖 · 多线累加</small>';
+ }else legend.innerHTML='<b>WINNING PATTERNS</b><div class="bingo-line-demo" aria-label="横行全匹配"><i></i><i></i><i></i><i></i>'+(size===5?'<i></i>':'')+'<span>→ ¥</span></div><small>任一横行 → 行末奖金<br>HORIZONTAL LINE ONLY</small>';
  winners.append(legend);
 }
 // The rules are printed on each ticket and the same outcome data powers the universal scratch canvas.
@@ -740,9 +807,9 @@ function addPrintDetails(t){
  grid.querySelectorAll(".cell-label").forEach((el,i)=>el.textContent=i<4?sections[0]+" "+(i+1):i<12?sections[1]+" "+(i-3):sections[2]+" "+(i-11));
  $("zoneTitle").textContent=t.shop==="sport"?"赛场三项 · 冲线 / 冠军号 / 赛事图符":"福运三宝 · 红包 / 财运号 / 吉祥图符";
  }
- if(t.product.id==="s6")grid.querySelectorAll(".cell-label").forEach((el,i)=>el.textContent="计时 "+String(i+1).padStart(2,"0"));
+ if(t.product.id==="s6")grid.querySelectorAll(".cell-label").forEach((el,i)=>el.textContent="金额 "+String(i+1).padStart(2,"0"));
  if(t.product.id==="s7"||t.product.id==="w7")grid.querySelectorAll(".cell-label").forEach((el,i)=>el.textContent=(i<5?"A":"B")+"-"+(i%5+1));
- if(t.product.id==="w8")$("zoneTitle").textContent="九宫格 · 横 / 竖 / 斜八线，三同才计整票金额";
+ if(t.product.kind==="grid9"){grid.querySelectorAll(".cell")[9]?.classList.add("grid9-prize");$("zoneTitle").textContent="九宫格 · 横 / 竖 / 斜八线，三同才计整票金额";}
  if(t.product.id==="w3")$("zoneTitle").textContent="锦鲤八景 · 刮出锦鲤获对应金额";
  if(t.product.id==="s5")$("zoneTitle").textContent="四局领奖台 · 同一行三个相同图符";
  if(t.product.id==="w2")$("zoneTitle").textContent="四组古钱连线 · 仅限本行三同";
@@ -752,7 +819,99 @@ function addPrintDetails(t){
  if(t.product.id==="w1")$("zoneTitle").textContent="十二格同权 · 全票任意三个金额相同";
  if(t.product.id==="s8"||t.product.id==="w6")$("zoneTitle").textContent=t.product.id==="s8"?"双牌对决 · 每局图符成对即中":"双签福运 · 每局图符成对即中";
 }
-function drawWinningLine(){const grid=$("grid");grid.querySelector(".winningLine")?.remove();if(!ticket||!finished||ticket.product.kind!=="grid9"||!ticket.prize)return;const hits=Array.from(grid.querySelectorAll(".cell")).slice(0,9).filter(n=>n.classList.contains("hit"));if(hits.length!==3)return;const gr=grid.getBoundingClientRect();if(!gr.width||!gr.height)return;const points=hits.map(n=>{const q=n.querySelector(".scratch-target").getBoundingClientRect();return [(q.left+q.width/2-gr.left)*grid.clientWidth/gr.width,(q.top+q.height/2-gr.top)*grid.clientHeight/gr.height]});const ns="http://www.w3.org/2000/svg",line=document.createElementNS(ns,"svg"),poly=document.createElementNS(ns,"polyline");line.classList.add("winningLine");line.setAttribute("aria-hidden","true");line.setAttribute("viewBox","0 0 "+grid.clientWidth+" "+grid.clientHeight);poly.setAttribute("points",points.map(p=>p.join(",")).join(" "));poly.setAttribute("fill","none");poly.setAttribute("stroke","#ac7516");poly.setAttribute("stroke-width","2");poly.setAttribute("stroke-dasharray","5 5");line.append(poly);grid.append(line)}
+// All partial markers derive only from pads whose ink has actually been uncovered.
+// No change to settlement, the original completion threshold, or the authoritative ticket.
+function updateRevealedMatches(allOpen=false){
+ if(!ticket||ticket.product.kind==="euBingo"||ticket.product.kind==="pull"||(!maskReady&&!allOpen))return;
+ const t=ticket,p=t.product,k=p.kind,c=t.cells,targets=t.targets,
+       own=[...$("grid").querySelectorAll(".scratch-target")],bank=[...$("winners").querySelectorAll(".scratch-target")],bonus=$("bonus").querySelector(".scratch-target");
+ const pads=[...bank,...own,...(t.bonus&&bonus?[bonus]:[])];
+ if(own.length!==c.length||bank.length!==targets.length||(!allOpen&&oldTargets.length!==pads.length))return;
+ const data=allOpen?null:ctx.getImageData(0,0,C.width,C.height).data;
+ const open=pads.map((_,i)=>allOpen||bingoPadRevealed(data,C.width,C.height,oldTargets[i]));
+ const n=bank.length, ownOpen=i=>!!open[n+i], bankOpen=i=>!!open[i], v=i=>String(c[i]?.v??"");
+ const marked=new Set(),usedTargets=new Set(),match=(val,key)=>{
+  const a=String(val),b=String(key);
+  return /^\d+$/.test(a)&&/^\d+$/.test(b)?Number(a)===Number(b):a===b;
+ };
+ const matchBank=(i,allow=v=>true)=>{
+  if(!ownOpen(i))return false;let hit=false;
+  targets.forEach((key,j)=>{if(bankOpen(j)&&allow(key)&&match(v(i),key)){usedTargets.add(j);hit=true}});
+  if(hit)marked.add(i);return hit;
+ };
+ const cash=i=>{if(ownOpen(i)&&/^¥\d+$/.test(v(i)))marked.add(i)};
+ const group=(start,step,pred)=>{
+  const indices=Array.from({length:step-1},(_,i)=>start+i);
+  if(indices.every(i=>ownOpen(i))&&pred(indices.map(v))){indices.forEach(i=>marked.add(i));if(ownOpen(start+step-1))marked.add(start+step-1);}
+ };
+ const same=values=>values.every(x=>x===values[0]);
+ const race=values=>+values[0]<+values[1]&&+values[1]<+values[2];
+ if(["number","icon","euCash","multiplier"].includes(k)){
+  c.forEach((_,i)=>{if(k==="multiplier"&&ownOpen(i)&&/^(2|5|10)倍$/.test(v(i)))marked.add(i);else matchBank(i)});
+ }else if(k==="find"){c.forEach((_,i)=>{if(ownOpen(i)&&(v(i)==="锦鲤"||v(i)==="鲤"))marked.add(i)})}
+ else if(k==="cash"){c.forEach((_,i)=>cash(i))}
+ else if(k==="triple"){
+  const counts=new Map();c.forEach((_,i)=>{if(ownOpen(i)){const a=counts.get(v(i))||[];a.push(i);counts.set(v(i),a)}});
+  counts.forEach(a=>{if(a.length>=3)a.forEach(i=>marked.add(i))});
+ }else if(["pair","row","higher","sum","race","race4"].includes(k)){
+  const step=["row","race","race4"].includes(k)?4:3;
+  const pred=k==="higher"?a=>+a[0]>+a[1]:k==="sum"?a=>+a[0]+ +a[1]===21:k==="race"||k==="race4"?race:same;
+  for(let i=0;i<c.length;i+=step)group(i,step,pred);
+ }else if(k==="grid9"||k==="euLine"){
+  for(let i=0;i<c.length;i+=10){
+   let any=false;
+   paperLines3.forEach(line=>{const a=line.map(j=>i+j);if(a.every(j=>ownOpen(j))&&same(a.map(v))){a.forEach(j=>marked.add(j));any=true}});
+   if(any&&ownOpen(i+9))marked.add(i+9);
+  }
+ }else if(k==="map"||k==="map4"){
+  const size=k==="map"?4:5;
+  c.forEach((_,i)=>{if(!ownOpen(i)||!/^¥\d+$/.test(v(i)))return;const pos=String.fromCharCode(65+Math.floor(i/size))+(i%size+1);targets.forEach((key,j)=>{if(bankOpen(j)&&key===pos){usedTargets.add(j);marked.add(i)}})});
+ }else if(k==="combo"||k==="sportGrand"||k==="welfareGrand"){
+  const ca=k==="welfareGrand"?8:4,nu=k==="combo"?8:12,ic=k==="combo"?4:8;
+  for(let i=0;i<ca;i++)cash(i);
+  for(let i=ca;i<ca+nu;i++)matchBank(i,key=>typeof key==="number"||/^\d+$/.test(String(key)));
+  for(let i=ca+nu;i<ca+nu+ic;i++)matchBank(i,key=>!(typeof key==="number"||/^\d+$/.test(String(key))));
+  for(let i=ca+nu+ic;i<c.length;i+=4)group(i,4,k==="sportGrand"?race:same);
+ }else if(k==="euWords"){
+  for(let i=0;i<c.length;i+=5){let complete=true;for(let j=i;j<i+4;j++)if(!matchBank(j))complete=false;if(complete&&ownOpen(i+4))marked.add(i+4)}
+ }
+ own.forEach((el,i)=>el.classList.toggle("rule-match",marked.has(i)));
+ bank.forEach((el,i)=>el.classList.toggle("rule-match",usedTargets.has(i)));
+ if(t.bonus&&bonus)bonus.classList.toggle("rule-match",!!t.bonus.hit&&!!open[n+c.length]);
+ pads.forEach((el,i)=>el.setAttribute("aria-hidden",String(!open[i])));
+}
+// Draw only after the ticket is entirely revealed. Support every real complete line,
+// both the Chinese nine-grid and one/two European X/O boards.
+function drawOtherWinningLines(){
+ const grid=$("grid");grid.querySelectorAll(".winningLine").forEach(el=>el.remove());
+ if(!ticket||!finished||!["grid9","euLine"].includes(ticket.product.kind)||!ticket.prize)return;
+ const cells=[...grid.querySelectorAll(".cell")],w=grid.clientWidth,h=grid.clientHeight;if(!w||!h)return;
+ const c=ticket.cells,paths=[];
+ for(let i=0;i<c.length;i+=10)paperLines3.forEach(line=>{const ids=line.map(j=>i+j);if(ids.every(j=>c[j]?.v===c[ids[0]]?.v))paths.push(ids)});
+ if(!paths.length)return;
+ // Use layout offsets, independent of perspective/hand transforms and CSS grid geometry.
+ const center=i=>{const pad=cells[i]?.querySelector(".scratch-target");if(!pad)return null;
+  let x=pad.offsetWidth/2,y=pad.offsetHeight/2,node=pad;
+  while(node&&node!==grid){x+=node.offsetLeft;y+=node.offsetTop;node=node.offsetParent;if(node&&node!==grid){x+=node.clientLeft;y+=node.clientTop}}
+  return node===grid?[x,y]:null;
+ };
+ const ns="http://www.w3.org/2000/svg",overlay=document.createElementNS(ns,"svg");
+ overlay.classList.add("winningLine");overlay.setAttribute("aria-hidden","true");overlay.setAttribute("viewBox","0 0 "+w+" "+h);
+ for(const path of paths){const points=path.map(center);if(points.some(v=>!v))continue;const poly=document.createElementNS(ns,"polyline");poly.setAttribute("points",points.map(p=>p.join(",")).join(" "));poly.setAttribute("fill","none");poly.setAttribute("stroke","#ac7516");poly.setAttribute("stroke-width","2");poly.setAttribute("stroke-dasharray","5 5");poly.setAttribute("stroke-linecap","round");overlay.append(poly);}
+ if(overlay.childElementCount)grid.append(overlay);
+}
+
+function drawWinningLine(){if(ticket?.product.kind!=="euBingo"){drawOtherWinningLines();return;}const grid=$("grid");grid.querySelector(".winningLine")?.remove();if(!ticket||!finished||!ticket.prize)return;
+ if(ticket.product.kind==="euBingo"&&ticket.product.bingoFormat===2){
+  const board=[...grid.querySelectorAll(".cell")],gr=grid.getBoundingClientRect();if(!gr.width||!gr.height)return;
+  const ns="http://www.w3.org/2000/svg",layer=document.createElementNS(ns,"svg");
+  layer.classList.add("winningLine","bingo-winning-lines");layer.setAttribute("aria-hidden","true");layer.setAttribute("viewBox","0 0 "+grid.clientWidth+" "+grid.clientHeight);
+  for(const line of bingoPaylines(ticket.product.bingoSize)){if(!ticket.cells[line.award].hit)continue;
+   const pts=line.cells.map(i=>{const q=board[i].querySelector(".scratch-target").getBoundingClientRect();return [(q.left+q.width/2-gr.left)*grid.clientWidth/gr.width,(q.top+q.height*.78-gr.top)*grid.clientHeight/gr.height]});
+   const poly=document.createElementNS(ns,"polyline");poly.setAttribute("points",pts.map(p=>p.join(",")).join(" "));poly.setAttribute("fill","none");poly.setAttribute("stroke","#b47924");poly.setAttribute("stroke-width","2.2");poly.setAttribute("stroke-dasharray","5 3");layer.append(poly);
+  }grid.append(layer);return
+ }
+ if(ticket.product.kind!=="grid9")return;const hits=Array.from(grid.querySelectorAll(".cell")).slice(0,9).filter(n=>n.classList.contains("hit"));if(hits.length!==3)return;const gr=grid.getBoundingClientRect();if(!gr.width||!gr.height)return;const points=hits.map(n=>{const q=n.querySelector(".scratch-target").getBoundingClientRect();return [(q.left+q.width/2-gr.left)*grid.clientWidth/gr.width,(q.top+q.height/2-gr.top)*grid.clientHeight/gr.height]});const ns="http://www.w3.org/2000/svg",line=document.createElementNS(ns,"svg"),poly=document.createElementNS(ns,"polyline");line.classList.add("winningLine");line.setAttribute("aria-hidden","true");line.setAttribute("viewBox","0 0 "+grid.clientWidth+" "+grid.clientHeight);poly.setAttribute("points",points.map(p=>p.join(",")).join(" "));poly.setAttribute("fill","none");poly.setAttribute("stroke","#ac7516");poly.setAttribute("stroke-width","2");poly.setAttribute("stroke-dasharray","5 5");line.append(poly);grid.append(line)}
 window.addEventListener("resize",()=>requestAnimationFrame(drawWinningLine));
 function renderPullFace(t){const face=$("pullFace");face.innerHTML="<div class='pull-pay-title'><b>WINNING COMBINATIONS / 中奖组合</b><span>模拟金额</span></div>";const modern=t.bookSeries===4,symbols=modern?modernPullSymbols:pullTiers,amounts=poolFor(t.product,t.bookSeries||3).amounts.slice(1);for(let j=symbols.length-1;j>=0;j--){let line=document.createElement("div");line.className="pull-payline";let symbol=symbols[j],icons={"幸运七":"7","皇冠":"♛","钻石":"◆","金钥匙":"钥","金铃":"铃","樱桃":"樱"};let mark=document.createElement("div");mark.className="pull-combo";for(let n=0;n<3;n++){let icon=document.createElement("span");icon.innerHTML=glyphMarkup(symbol)||symbol;mark.append(icon)}mark.setAttribute("role","img");mark.setAttribute("aria-label","三个"+symbol);let amt=document.createElement("strong");amt.textContent="¥"+amounts[j].toLocaleString("zh-CN");line.append(mark,amt);face.append(line)}const note=document.createElement("p");note.textContent="翻到背面，沿右侧 OPEN HERE 向左撕开。同一条三个图符相同，且属于正面奖级表时，获得对应模拟金额。";face.append(note)}
 function setPullSide(){setTimeout(scheduleSupport,290);requestAnimationFrame(()=>pullReflow?.());if(!ticket||ticket.product.kind!=="pull")return;$("ticket").classList.toggle("pullReverse",pullBack);$("pullZone").hidden=false;$("pullFace").hidden=false;$("ticketFront").inert=pullBack;$("ticketFront").setAttribute("aria-hidden",String(pullBack));$("pullZone").inert=!pullBack;$("pullZone").setAttribute("aria-hidden",String(!pullBack));$("flip").textContent=pullBack?"返回正面":"翻到背面撕开";$("ticket").classList.remove("tilt");inspected=false;$("tilt").textContent="立体查看";if(!finished)updatePullMeter(ticket);scheduleSupport();}
@@ -909,29 +1068,26 @@ function bingoMatchingProgress(){
  const isOpen=i=>bingoPadRevealed(data,C.width,C.height,oldTargets[i]);
  const openedCalls=new Set();let openedCount=0;
  ticket.targets.forEach((v,i)=>{if(isOpen(i)){openedCount++;openedCalls.add(Number(v))}});
- let needed=0,done=0,prizes=0,prizesDone=0;
- for(let r=0;r<size;r++){
-  let completeRow=true;
-  for(let c=0;c<size;c++){
-   const i=r*step+c,pad=pads[i],v=pad.dataset.foilNumber,matching=v==="FREE"||openedCalls.has(Number(v));
-   if(!matching)completeRow=false;
-   const revealed=isOpen(count+i);
+ let needed=0,done=0,prizes=0,prizesDone=0;const matched=new Set();
+ for(let r=0;r<size;r++)for(let c=0;c<size;c++){
+   const i=r*step+c,pad=pads[i],v=pad.dataset.foilNumber,matching=v==="FREE"||openedCalls.has(Number(v)),revealed=isOpen(count+i);
+   if(matching)matched.add(i);
    pad.classList.toggle("bingo-matched-ink",matching&&revealed);
    if(matching&&v!=="FREE"){needed++;if(revealed)done++}
-  }
-  if(completeRow&&openedCount===count){prizes++;if(isOpen(count+r*step+size))prizesDone++}
  }
+ const available=bingoPaylines(size).slice(0,ticket.product.bingoFormat===2?undefined:size);
+ if(openedCount===count)for(const line of available){if(line.cells.every(i=>matched.has(i))){prizes++;if(isOpen(count+line.award))prizesDone++}}
  const callsDone=openedCount===count,allDone=callsDone&&done===needed&&prizesDone===prizes;
  const progress=40*openedCount/count+(callsDone?60*((done+prizesDone)/Math.max(1,needed+prizes)):0);
- return {allDone,progress:allDone?100:Math.min(99,progress),message:callsDone?("匹配号码 "+done+"/"+needed+(prizes?" · 已刮行奖 "+prizesDone+"/"+prizes:" · 非对应格不用刮")):("呼叫号码 "+openedCount+"/"+count+" · 刮开后查找对应数字")};
+ return {allDone,progress:allDone?100:Math.min(99,progress),message:callsDone?("匹配号码 "+done+"/"+needed+(prizes?" · 已刮线奖 "+prizesDone+"/"+prizes:" · 非对应格不用刮")):("呼叫号码 "+openedCount+"/"+count+" · 刮开后查找对应数字")};
 }
 function check(){frame=0;lastMeasure=performance.now();if(staleState||maskRestoring||!ticket||!maskReady||finished||backFace||inspected)return;
  if(ticket.product.kind==="euBingo"){
   const b=bingoMatchingProgress();percent=b.progress;$("progress").style.width=percent.toFixed(1)+"%";$("result").textContent=b.message;
   if(b.allDone)finish();return;
  }
- percent=100*Math.max(0,1-opaquePixels()/initialOpaque);$("progress").style.width=percent.toFixed(1)+"%";$("result").textContent="已刮开 "+Math.round(percent)+"%";if(percent>=85)finish();}
-function finish(){clearTearHand();handDuringScratch=false;scheduleSupport();if(staleState||maskRestoring||finished||!ticket)return;finished=true;activeScratchPointer=null;$("zone").querySelectorAll(".scratch-target[aria-hidden]").forEach(el=>el.removeAttribute("aria-hidden"));if(ticket.product.kind==="pull"){ticket.openTabs=Array.from({length:ticket.product.rows},(_,i)=>i);ticket.pullProgress=Array(ticket.product.rows).fill(100);renderPull(ticket)}ticket.revealed=true;if(save())clearSavedMask();down=false;ctx.clearRect(0,0,C.width,C.height);C.classList.add("noScratch");$("coin").classList.remove("on");$("progress").style.width="100%";$("grid").querySelectorAll(".cell").forEach((el,i)=>{if(ticket.cells[i].hit)el.classList.add("hit")});if(ticket.bonus&&ticket.bonus.hit)$("bonus").classList.add("hit");drawWinningLine();$("result").textContent=ticket.prize?"揭晓：返还 "+ticket.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算";update();}
+ updateRevealedMatches();percent=100*Math.max(0,1-opaquePixels()/initialOpaque);$("progress").style.width=percent.toFixed(1)+"%";$("result").textContent="已刮开 "+Math.round(percent)+"%";if(percent>=85)finish();}
+function finish(){clearTearHand();handDuringScratch=false;scheduleSupport();if(staleState||maskRestoring||finished||!ticket)return;finished=true;activeScratchPointer=null;$("zone").querySelectorAll(".scratch-target[aria-hidden]").forEach(el=>el.removeAttribute("aria-hidden"));if(ticket.product.kind==="pull"){ticket.openTabs=Array.from({length:ticket.product.rows},(_,i)=>i);ticket.pullProgress=Array(ticket.product.rows).fill(100);renderPull(ticket)}ticket.revealed=true;if(save())clearSavedMask();down=false;ctx.clearRect(0,0,C.width,C.height);C.classList.add("noScratch");$("coin").classList.remove("on");$("progress").style.width="100%";$("grid").querySelectorAll(".cell").forEach((el,i)=>{if(ticket.cells[i].hit)el.classList.add("hit")});if(ticket.bonus&&ticket.bonus.hit)$("bonus").classList.add("hit");updateRevealedMatches(true);drawWinningLine();$("result").textContent=ticket.prize?"揭晓：返还 "+ticket.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算";update();}
 function cursor(e){
  const p=pos(e),visible=p.w>0&&p.h>0&&window.paperScratchTools.inBounds(p,p.w,p.h);
  if(!visible){$("coin").classList.remove("on");return}
@@ -1162,4 +1318,10 @@ window.addEventListener('keydown',e=>{if(document.getElementById('bookNumberDial
  .ticket[data-kind=pull] .pull-combo .printedGlyph{width:22px!important;height:22px!important}
  .ticket[data-kind=pull] .pull-prize b{font-size:clamp(8px,2.45vw,11px)}
 }
-</style><link rel="stylesheet" href="europe.css?v=bingo-match2"><script src="rank-live.js?v=13r1"></script><script src="rank-board.js?v=dual-board-europe1"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=13-europe1"></script></body></html>
+</style><link rel="stylesheet" href="europe.css?v=bingo-lines1"><style id="rule-matching-refinement">
+.ticket[data-kind=grid9] .grid .cell.grid9-prize{grid-column:1/-1!important;background:#c8dcae}
+.ticket[data-kind=euLine] .grid{position:relative}
+.ticket .scratch-target.rule-match{box-shadow:inset 0 0 0 2px #408557!important;background:#e2edda}
+.ticket .cell.hit .scratch-target.rule-match{box-shadow:inset 0 0 0 2px #b77d22!important}
+.ticket .target-number.rule-match{background:#e3edda!important;box-shadow:inset 0 0 0 2px #408557!important}
+</style><script src="rank-live.js?v=13r1"></script><script src="rank-board.js?v=bingo-lines6"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=13-europe1"></script></body></html>
