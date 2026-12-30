@@ -229,9 +229,9 @@ body.handMode .ticket[data-value="200"]{max-width:500px}
 .ticket[data-kind="pull"][data-batch="4"][data-value="200"] .pull-window{min-height:72px}
 @media(max-width:640px){.ticket[data-kind="map4"] .grid .scratch-target{min-height:42px;height:42px}.ticket[data-kind="sportGrand"] .grid .scratch-target,.ticket[data-kind="welfareGrand"] .grid .scratch-target{height:45px;min-height:45px}.ticket[data-kind="map4"] .cell-label{font-size:9px}.ticket[data-kind="sportGrand"] .cell-label,.ticket[data-kind="welfareGrand"] .cell-label{font-size:9px}.ticket[data-kind="sportGrand"] .scratch-target span,.ticket[data-kind="welfareGrand"] .scratch-target span{font-size:11px}.grand-section{font-size:11px;padding:6px 8px}}
 #ticketScroll{display:none}#ticketScroll[hidden]{display:none!important}@media(max-width:640px){#ticketScroll{position:fixed;z-index:65;bottom:12px;right:7px;display:flex;gap:5px;pointer-events:none}#ticketScroll button{pointer-events:auto;background:#20343ce8;border:1px solid #c7ac74;color:#ffedc5;min-width:40px;min-height:40px;border-radius:7px;font-size:19px;box-shadow:0 2px 8px #0008}}.rank-visible-notice{padding:8px 10px;border:1px solid #928355;border-radius:6px;color:#ffeac1;background:#302d22}.rank-entry-hint{display:block;width:100%;text-align:left;color:#e4cfa1;background:transparent;border-top:1px solid #ffffff22;font-size:12px;padding:8px 0 4px;margin-top:7px}#rankEntryHint[hidden],#rankJoinNow[hidden]{display:none!important}#rankJoinNow{background:#d9b765;color:#1b292d;font-weight:800;padding:8px 12px;border-radius:6px}#rankTableRegion .rank-row{grid-template-columns:34px minmax(62px,1fr) minmax(78px,1fr) minmax(78px,1fr) 46px;gap:6px}#rankEntries .rank-row span:nth-child(3),#rankEntries .rank-row span:nth-child(4){white-space:normal;text-align:right;font-variant-numeric:tabular-nums;font-size:12px;color:#f6d494;overflow-wrap:anywhere}#rankEntries .rank-row span:nth-child(4){color:#a8ddc6}.rank-self-metrics{flex-wrap:wrap;gap:8px 16px!important}@media(max-width:520px){#rankTableRegion .rank-row{grid-template-columns:24px minmax(44px,1fr) minmax(65px,.95fr) minmax(65px,.95fr) 34px;gap:3px;font-size:11px}#rankEntries .rank-row span:nth-child(3),#rankEntries .rank-row span:nth-child(4){font-size:10px}#rankTableRegion .rank-label{font-size:10px}#rankSelf .rank-self-metrics b{font-size:12px}}.round-end-btn{width:100%;margin:6px 0 3px;padding:9px;background:#384b42;color:#ffe8b5;border:1px solid #b4a06b;border-radius:6px;font-size:12px;font-weight:700}#ledgerRoundEnd{background:#465c51;color:#ffe9b5;padding:10px;border-radius:6px}#lastRoundSummary{padding:9px;border:1px solid #a28c59;border-radius:6px;margin:8px 0;color:#f2dfad;font-size:12px}</style></head><body data-shop="sport">
-<header><div><h1>纸上乐 <span class="chip">V13</span></h1><div class="small">第一人称纸票体验 · 模拟人民币不可兑换</div></div><nav class="switch" aria-label="选择模拟彩票店"><button id="exploreAgain">返回街区</button><button id="ledgerOpen">模拟账本</button><button id="rankOpen">排行榜</button><button id="guideOpen">操作指南</button><button type="button" id="menuSettings" class="game-settings-gear" aria-label="设置" title="设置" aria-haspopup="dialog" aria-controls="gameSettings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M9.4 3.1h5.2l.7 2.7 1.9 1.1 2.7-.8 2.5 4.3-2 1.9v2.2l2 1.9-2.5 4.3-2.7-.8-1.9 1.1-.7 2.7H9.4l-.7-2.7-1.9-1.1-2.7.8-2.5-4.3 2-1.9v-2.2l-2-1.9 2.5-4.3 2.7.8 1.9-1.1Z" transform="translate(0 -1) scale(1 .94)"/></svg></button><button class="sel" id="sport">体彩风格店</button><button id="welfare">福彩风格店</button><button id="intl">海外撕票店</button><button id="europe">欧洲刮票馆</button></nav></header>
-<main class="layout"><section class="store"><div class="sign"><div><h2 id="storeTitle">运动主题彩票店</h2><div class="en" id="storeEn">SPORTS SCRATCH STUDIO</div></div><div class="register">模拟柜台<br>虚拟票券 · 非真实彩票</div></div><div class="desk"><div class="rack" id="rack"></div><div class="worktop"><div class="empty" id="empty"><strong>挑一张纸票</strong><p>从柜台选一款票，再用鼠标或手指<br>刮开票面银色涂层。</p></div><div id="scratchTools" hidden role="group" aria-label="选择刮票工具"><span class="toolTitle">刮票工具</span><button type="button" data-scratch-tool="coin" aria-pressed="true" title="Z：硬币 · 精细、小范围"><i class="tool-icon" aria-hidden="true"></i><b>硬币</b><small>小范围 · Z</small></button><button type="button" data-scratch-tool="scraper" aria-pressed="false" title="X：刮片 · 中范围"><i class="tool-icon" aria-hidden="true"></i><b>刮片</b><small>中范围 · X</small></button><button type="button" data-scratch-tool="card" aria-pressed="false" title="C：宽刮卡 · 大范围"><i class="tool-icon" aria-hidden="true"></i><b>宽刮卡</b><small>大范围 · C</small></button></div><div id="quickActions" hidden><button type="button" id="quickSettle">提前兑奖</button><span>揭晓整票并结算模拟金额</span></div><article id="ticket" class="ticket" hidden><div class="ticket-front" id="ticketFront"><div class="ticket-head"><div class="ticket-brand" id="brand"></div><div class="ticket-title" id="name"></div><div class="ticket-price" id="face"></div><div style="font-size:12px" id="topPrize"></div></div><div class="ticket-info" id="rule"></div><div class="scratch-zone" id="zone"><div id="winners" class="winners"></div><div id="zoneTitle" class="zone-title"></div><div class="grid" id="grid"></div><div id="bonus" class="bonus-zone" hidden></div><canvas class="canvas" id="cover" aria-label="刮奖区，移动手指刮开或使用下方揭晓按钮"></canvas></div><div id="pullFace" class="pull-face" hidden></div></div><div id="pullZone" class="pull-zone" hidden></div><div class="ticket-foot"><div class="barcode" aria-hidden="true"></div><div class="simfoil">模拟核验区<br>SIM ONLY</div><div class="bingo-microprint" aria-hidden="true"><b>18+ · PLAY RESPONSIBLY</b><i></i><i></i><i></i></div><div class="ticket-footer-right"><div class="disclaimer">SIMULATION ONLY<br>仅模拟 · 不能提现</div><div class="serial" id="serial" aria-label="模拟票号"></div></div></div><div id="ticketBack" class="ticket-back" hidden><div class="back-heading"><b>纸上乐</b><span>模拟即开票 · 背面</span></div><h4 id="backName"></h4><p id="backRule"></p><div class="back-lines"><p>票面值 <b id="backValue"></b>（模拟人民币）</p><p id="backBookInfo">本批次按本配奖 · 无放回发出</p><section class="printed-prize"><strong>模拟奖级对照表</strong><div id="backPrizeTiers" class="printed-prize-grid"></div><small>仅游戏模拟，各奖级金额以本票面值计算。</small></section><p>可手动揭晓后核验，也可提前兑奖整票；以游戏内模拟结果为准。</p></div><div class="back-stamp">SIMULATION ONLY<br><small>非真实彩票 · 无法兑现</small></div><div id="backSerial" class="serial back-serial" aria-label="模拟票号"></div></div></article><div class="controlHint" id="controlHint" aria-live="polite">1–8 选票 · Enter 领取 · V 翻面 · R 揭晓</div><div class="controls"><button id="buy" class="gold">领取本款模拟票</button><button id="tilt" disabled>立体查看</button><button id="flip" disabled>查看背面</button><button id="reveal" disabled>全部揭开</button><button id="settle" disabled>结算票券</button></div><div class="book-picker-row"><label for="bookPicker">选择票本</label><select id="bookPicker" aria-label="选择模拟票本"></select><button type="button" id="bookNumberPick" aria-haspopup="dialog" aria-controls="bookNumberDialog">选张号</button><small id="bookPickerNote"></small><div id="bookJump" hidden><label for="bookJumpNum">B4 跳转本号</label><input type="number" min="1" step="1" id="bookJumpNum" value="1" inputmode="numeric"><button type="button" id="bookJumpGo">跳转</button></div></div><div id="stock" class="stock-line"></div><div class="meter"><div id="progress" style="width:0"></div></div><div class="result" id="result" aria-live="polite">每轮 500 模拟元 · 按本配奖</div></div></div></section>
-<aside class="side"><section class="panel"><h3>余额 · 模拟人民币</h3><div class="balance" id="balance">¥500 <small>虚拟</small></div><button type="button" id="rankEntryHint" class="rank-entry-hint">本地试玩 · 不参与全服榜</button><button type="button" id="roundEndQuick" class="round-end-btn" disabled>结算本轮</button><details class="fold"><summary>累计统计</summary><div class="stats"><div class="stat"><label>已领票数</label><b id="count">0</b></div><div class="stat"><label>有奖张数</label><b id="hits">0</b></div><div class="stat"><label>累计投入</label><b id="spent">0</b></div><div class="stat"><label>累计返还</label><b id="won">0</b></div><div class="stat"><label>模拟净损益</label><b id="net">0</b></div><div class="stat"><label>本轮返还率</label><b id="rate">—</b></div></div><button class="reset" id="reset">清空本轮模拟</button></details></section><section class="panel"><details><summary>票券记录</summary><div id="history" class="history small">还没有结算记录</div></details></section><section class="panel"><details><summary>模拟概率</summary><div class="small">新批次每款 10,000 张，3 模拟元票每本100张、10元50张、20元25张、30/50/100/200元20张（参照现实包装的仿真设定，非官方统一规格）。各本预配奖并无放回发出；已领库存不会因换本而恢复。普通奖级在整批中均衡分配，高额模拟奖随机分配至不同票本。100/200元新票采用独立模拟奖级与奖数。旧批次保留既有规格与库存，中奖结果不因换本改变。</div><div id="prizeTierTitle" class="small"></div><div class="odds" id="selectedPrizeTiers"></div><p class="small" id="poolSummary">B4新批次理论返还率65%，旧批次63.5%。所有金额仅为模拟。</p></details></section></aside></main><div class="footer">非官方模拟 · 无真实充值、支付或兑奖 · <a href="credits.html" target="_blank" rel="noopener">素材许可</a></div><div id="ticketScroll" hidden aria-label="长票翻阅"><button type="button" id="ticketUp" aria-label="向上移动票面">↑</button><button type="button" id="ticketDown" aria-label="向下移动票面">↓</button></div><div id="coin" class="coin" data-tool="coin" aria-hidden="true"><span class="scratchFallback"></span><canvas id="coin3d" aria-hidden="true"></canvas><i class="toolContact"></i></div>
+<header class="game-header"><div class="game-brand"><h1>纸上乐 <span class="chip">V13</span></h1><div class="small">纸票模拟 · 无真实金钱交易</div></div><div class="hud-wallet"><span>模拟余额</span><div class="balance" id="balance">¥500 <small>虚拟</small></div></div><nav class="switch" aria-label="游戏导航"><div class="game-utilities"><button id="exploreAgain">返回街区</button><button id="ledgerOpen">模拟账本</button><button id="rankOpen">排行榜</button><button id="guideOpen">操作指南</button><button type="button" id="menuSettings" class="game-settings-gear" aria-label="设置" title="设置" aria-haspopup="dialog" aria-controls="gameSettings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M9.4 3.1h5.2l.7 2.7 1.9 1.1 2.7-.8 2.5 4.3-2 1.9v2.2l2 1.9-2.5 4.3-2.7-.8-1.9 1.1-.7 2.7H9.4l-.7-2.7-1.9-1.1-2.7.8-2.5-4.3 2-1.9v-2.2l-2-1.9 2.5-4.3 2.7.8 1.9-1.1Z" transform="translate(0 -1) scale(1 .94)"/></svg></button></div><div class="game-shops" aria-label="选择模拟彩票店"><button class="sel" id="sport">体彩风格店</button><button id="welfare">福彩风格店</button><button id="intl">海外撕票店</button><button id="europe">欧洲刮票馆</button></div></nav></header>
+<main class="layout"><section class="store"><div class="sign"><div><h2 id="storeTitle">运动主题彩票店</h2><div class="en" id="storeEn">SPORTS SCRATCH STUDIO</div></div><div class="register">模拟柜台<br>虚拟票券 · 非真实彩票</div></div><div class="desk"><div class="rack" id="rack"></div><div class="worktop"><div class="empty" id="empty"><strong>挑一张纸票</strong><p>从柜台选一款票，再用鼠标或手指<br>刮开票面银色涂层。</p></div><div id="scratchTools" hidden role="group" aria-label="选择刮票工具"><span class="toolTitle">刮票工具</span><button type="button" data-scratch-tool="coin" aria-pressed="true" title="Z：硬币 · 精细、小范围"><i class="tool-icon" aria-hidden="true"></i><b>硬币</b><small>小范围 · Z</small></button><button type="button" data-scratch-tool="scraper" aria-pressed="false" title="X：刮片 · 中范围"><i class="tool-icon" aria-hidden="true"></i><b>刮片</b><small>中范围 · X</small></button><button type="button" data-scratch-tool="card" aria-pressed="false" title="C：宽刮卡 · 大范围"><i class="tool-icon" aria-hidden="true"></i><b>宽刮卡</b><small>大范围 · C</small></button></div><div id="quickActions" hidden><button type="button" id="quickSettle">提前兑奖</button><span>揭晓整票并结算模拟金额</span></div><article id="ticket" class="ticket" hidden><div class="ticket-front" id="ticketFront"><div class="ticket-head"><div class="ticket-brand" id="brand"></div><div class="ticket-title" id="name"></div><div class="ticket-price" id="face"></div><div style="font-size:12px" id="topPrize"></div></div><div class="ticket-info" id="rule"></div><div class="scratch-zone" id="zone"><div id="winners" class="winners"></div><div id="zoneTitle" class="zone-title"></div><div class="grid" id="grid"></div><div id="bonus" class="bonus-zone" hidden></div><canvas class="canvas" id="cover" aria-label="刮奖区，移动手指刮开或使用下方揭晓按钮"></canvas></div><div id="pullFace" class="pull-face" hidden></div></div><div id="pullZone" class="pull-zone" hidden></div><div class="ticket-foot"><div class="barcode" aria-hidden="true"></div><div class="simfoil">模拟核验区<br>SIM ONLY</div><div class="bingo-microprint" aria-hidden="true"><b>18+ · PLAY RESPONSIBLY</b><i></i><i></i><i></i></div><div class="ticket-footer-right"><div class="disclaimer">SIMULATION ONLY<br>仅模拟 · 不能提现</div><div class="serial" id="serial" aria-label="模拟票号"></div></div></div><div id="ticketBack" class="ticket-back" hidden><div class="back-heading"><b>纸上乐</b><span>模拟即开票 · 背面</span></div><h4 id="backName"></h4><p id="backRule"></p><div class="back-lines"><p>票面值 <b id="backValue"></b>（模拟人民币）</p><p id="backBookInfo">本批次按本配奖 · 无放回发出</p><section class="printed-prize"><strong>模拟奖级对照表</strong><div id="backPrizeTiers" class="printed-prize-grid"></div><small>仅游戏模拟，各奖级金额以本票面值计算。</small></section><p>可手动揭晓后核验，也可提前兑奖整票；以游戏内模拟结果为准。</p></div><div class="back-stamp">SIMULATION ONLY<br><small>非真实彩票 · 无法兑现</small></div><div id="backSerial" class="serial back-serial" aria-label="模拟票号"></div></div></article><div class="controlHint" id="controlHint" aria-live="polite">1–8 选票 · Enter 领取 · V 翻面 · R 揭晓</div><div class="controls"><button id="buy" class="gold">领取本款模拟票</button><button id="tilt" disabled>立体查看</button><button id="flip" disabled>查看背面</button><button id="reveal" disabled>全部揭开</button><button id="settle" disabled>结算票券</button></div><div class="book-picker-row"><label for="bookPicker">选择票本</label><select id="bookPicker" aria-label="选择模拟票本"></select><button type="button" id="bookNumberPick" aria-haspopup="dialog" aria-controls="bookNumberDialog">选张号</button><small id="bookPickerNote"></small><details class="jump-disclosure"><summary>跳转本号</summary><div id="bookJump" hidden><label for="bookJumpNum">B4 跳转本号</label><input type="number" min="1" step="1" id="bookJumpNum" value="1" inputmode="numeric"><button type="button" id="bookJumpGo">跳转</button></div></details></div><div id="stock" class="stock-line"></div><div class="meter"><div id="progress" style="width:0"></div></div><div class="result" id="result" aria-live="polite">每轮 500 模拟元 · 按本配奖</div></div></div></section>
+<aside class="side"><section class="panel"><h3>本轮账本</h3><button type="button" id="rankEntryHint" class="rank-entry-hint">本地试玩 · 不参与全服榜</button><button type="button" id="roundEndQuick" class="round-end-btn" disabled>结算本轮</button><details class="fold"><summary>累计统计</summary><div class="stats"><div class="stat"><label>已领票数</label><b id="count">0</b></div><div class="stat"><label>有奖张数</label><b id="hits">0</b></div><div class="stat"><label>累计投入</label><b id="spent">0</b></div><div class="stat"><label>累计返还</label><b id="won">0</b></div><div class="stat"><label>模拟净损益</label><b id="net">0</b></div><div class="stat"><label>本轮返还率</label><b id="rate">—</b></div></div><button class="reset" id="reset">清空本轮模拟</button></details></section><section class="panel"><details><summary>票券记录</summary><div id="history" class="history small">还没有结算记录</div></details></section><section class="panel"><details><summary>模拟概率</summary><div class="small">新批次每款 10,000 张，3 模拟元票每本100张、10元50张、20元25张、30/50/100/200元20张（参照现实包装的仿真设定，非官方统一规格）。各本预配奖并无放回发出；已领库存不会因换本而恢复。普通奖级在整批中均衡分配，高额模拟奖随机分配至不同票本。100/200元新票采用独立模拟奖级与奖数。旧批次保留既有规格与库存，中奖结果不因换本改变。</div><div id="prizeTierTitle" class="small"></div><div class="odds" id="selectedPrizeTiers"></div><p class="small" id="poolSummary">B4新批次理论返还率65%，旧批次63.5%。所有金额仅为模拟。</p></details></section></aside></main><div class="footer">非官方模拟 · 无真实充值、支付或兑奖 · <a href="credits.html" target="_blank" rel="noopener">素材许可</a></div><div id="mobileTicketDock" hidden aria-label="手持票操作"></div><div id="ticketScroll" hidden aria-label="长票翻阅"><button type="button" id="ticketUp" aria-label="向上移动票面">↑</button><button type="button" id="ticketDown" aria-label="向下移动票面">↓</button></div><div id="coin" class="coin" data-tool="coin" aria-hidden="true"><span class="scratchFallback"></span><canvas id="coin3d" aria-hidden="true"></canvas><i class="toolContact"></i></div>
 <img id="supportHand" src="support-hand.webp" alt="" hidden><img id="tearHand" src="support-hand.webp" alt="" hidden><div id="handHud" hidden><div class="heldHud"><b>柜台 · 手持票</b><span id="handStock"></span><span id="handBalance"></span></div><button id="handGuide">指南</button><button id="handLedger">账本</button><button id="handRank">榜单</button><button type="button" id="handSettings" class="game-settings-gear" aria-label="设置" title="设置" aria-haspopup="dialog" aria-controls="gameSettings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M9.4 3.1h5.2l.7 2.7 1.9 1.1 2.7-.8 2.5 4.3-2 1.9v2.2l2 1.9-2.5 4.3-2.7-.8-1.9 1.1-.7 2.7H9.4l-.7-2.7-1.9-1.1-2.7.8-2.5-4.3 2-1.9v-2.2l-2-1.9 2.5-4.3 2.7.8 1.9-1.1Z" transform="translate(0 -1) scale(1 .94)"/></svg></button><button id="handClose">放下票 / 返回柜台</button></div><section id="scanPanel" hidden role="status" aria-live="polite"><div class="scanCase"><div class="scanHeader"><span>模拟核验台</span><span id="scanLed" class="scanLed">核验中</span></div><div class="scanScreen"><div class="scanBeam"></div><div id="scanLine">正在读取模拟票号…</div><b id="scanSerial"></b><strong id="scanOutcome"></strong></div><div class="scanReceipt" id="scanReceipt">店员：请稍候，正在核对这张模拟票。</div></div></section><section id="ledger" hidden role="dialog" aria-modal="true" aria-label="模拟账本"><div class="ledgerCard"><h2>本轮模拟账本</h2><p>以下使用模拟人民币记账，无现实货币价值，不可充值或提现。</p><div class="ledgerGrid"><div><span>累计投入</span><b id="ledgerSpent">0</b></div><div><span>累计返还</span><b id="ledgerWon">0</b></div><div><span>净损益</span><b id="ledgerNet">0</b></div><div><span>当前余额</span><b id="ledgerBalance">200</b></div></div><p>本轮返还率 <b id="ledgerRate">—</b> · 完整批次理论返还率 <b>B4 65% · 旧批次 63.5%</b></p><div class="ledgerTrack"><i id="ledgerBar"></i></div><p>理论值来自游戏内固定奖级分布，并不代表真实彩票；单轮可能明显偏离。已领 <b id="ledgerCount">0</b> 张，结算有返还 <b id="ledgerHits">0</b> 张。</p><h3 class="history-title">历史票册 <small>最近 40 张已结算模拟票</small></h3><div class="ledgerRecent" id="ledgerRecent" aria-label="历史票册"></div><div id="lastRoundSummary" hidden></div><div class="rank-actions"><button id="ledgerRoundEnd" type="button" disabled>结算本轮</button><button id="ledgerClose">关闭账本</button></div></div></section><section id="guide" hidden role="dialog" aria-modal="true" aria-label="游戏操作指南"><div class="guideCard"><div class="guideTitle"><span>纸上乐 · V13</span><button id="guideClose" aria-label="关闭指南">×</button></div><h2>怎么玩</h2><div class="guideSteps"><div><b>01 · 进店</b><p>点击店招或快捷入口；WASD 移动，拖动转视角，E 互动，Esc 返回。</p></div><div><b>02 · 取票</b><p>选择票种、本号，再任选一张未领取的编号。数字键1–8选票、Enter领取；已领编号不能重复领取，换本不会重置原库存。</p></div><div><b>03 · 刮或撕</b><p>刮票按住鼠标或手指移动。海外票先按 V 翻面，从右侧把纸盖往左撕；R 可一次揭开当前票面。</p></div><div><b>04 · 核验</b><p>全部揭晓后交给模拟店员，也可点击提前兑奖；结果记入账本。不会产生真实资金交易。</p></div></div><button id="guideStart">知道了</button><button id="perfStart" class="perf-start">设备帧率检测（可选）</button></div></section><aside id="saveNotice" class="save-notice" role="status" hidden><span id="saveNoticeText"></span><button id="saveReload" hidden>刷新</button></aside><aside id="perfPanel" class="perf-panel" hidden aria-label="设备性能检测"><div><b>设备性能检测</b> <small id="perfElapsed"></small><button id="perfClose" aria-label="关闭性能检测">×</button></div><p id="perfViewport"></p><p>屏幕刷新：<span id="perfUi">采样中</span></p><p>3D 渲染间隔：<span id="perfScene">运动后采样</span></p><p>3D 提交用时 P95：<span id="perfCpu">待采样</span></p><p id="perfMode"></p><small>请走动或刮票至少10秒。静止时3D按需渲染，不代表持续帧率。</small></aside>
 <script>
 /* Shared visual and physical scratch footprints. Coordinates are CSS pixels, not backing-store pixels. */
@@ -1537,4 +1537,240 @@ window.addEventListener('keydown',e=>{if(document.getElementById('bookNumberDial
 #rankDialog .rank-card{overscroll-behavior:contain}
 @media(max-width:640px){body.handMode #ticket{scroll-margin-top:110px}}
 @media(max-height:500px) and (pointer:coarse) and (min-width:641px){body.handMode #ticket{scroll-margin-top:74px}}
-</style><script src="rank-live.js?v=13r1"></script><script src="rank-board.js?v=responsive1"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=responsive1"></script></body></html>
+</style><style id="game-hud-polish">/* Paper as the visual center: quiet matte UI, clear primary action,
+   independent counter and held-ticket states. No printed-ticket overrides. */
+:root{--shell:#11191b;--surface:#1a2527;--surface-raised:#222e30;--ui-ink:#f3eee2;--muted:#a5b2ae;--ui-line:#ffffff13;--gold:#e7c47e;--radius:14px}
+body{background:radial-gradient(ellipse at 50% 0,#233132 0%,var(--shell) 58%);color:var(--ui-ink)}
+body:not(.handMode) header.game-header{max-width:1440px;margin:auto;padding:16px 24px 8px;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand shops wallet" "brand utilities wallet";align-items:center;gap:6px 24px}
+.game-brand{grid-area:brand;min-width:0}.game-brand h1{font-size:25px;letter-spacing:3px;font-weight:760;white-space:nowrap}.game-brand .chip{font-size:10px;color:var(--muted);padding:3px 6px;border:0;background:#ffffff0c;letter-spacing:1px;vertical-align:middle}
+.game-brand .small{font-size:11px;letter-spacing:.1px;color:var(--muted);margin-top:4px}
+.game-header .switch{display:contents!important}.game-shops,.game-utilities{display:flex;gap:5px;align-items:center;justify-content:center;min-width:0}
+.game-shops{grid-area:shops}.game-utilities{grid-area:utilities}
+.game-header .switch .game-shops button{border:0;background:transparent;color:#bbc6c1;min-height:39px;white-space:nowrap;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:650;box-shadow:none}
+.game-header .switch .game-shops button.sel{background:#ffffff10;box-shadow:inset 0 -2px var(--gold);color:#ffe6a8}
+.game-header .switch .game-utilities button{border:0;background:transparent;color:#c0c8c3;min-height:34px;padding:6px 12px;font-size:12px;font-weight:550;box-shadow:none;border-radius:7px;white-space:nowrap}
+.game-header .switch .game-utilities button:hover,.game-header .switch .game-shops button:hover{background:#ffffff0e;color:#fff}
+.game-header .switch .game-utilities button.game-settings-gear{min-width:36px!important;min-height:36px!important;width:36px;padding:6px}
+.hud-wallet{grid-area:wallet;min-width:130px;text-align:right;border-left:1px solid var(--ui-line);padding-left:17px}
+.hud-wallet>span{display:block;color:var(--muted);font-size:11px;letter-spacing:.4px;margin-bottom:1px}
+.hud-wallet .balance{font-size:clamp(22px,2.3vw,32px);font-weight:750;line-height:1.12;letter-spacing:-.8px;color:var(--gold);margin:0;font-variant-numeric:tabular-nums}
+.hud-wallet .balance small{display:none}
+body:not(.handMode) main.layout{max-width:1440px;width:100%;padding:8px 24px 22px;gap:15px;grid-template-columns:minmax(0,1fr);align-items:start}
+body:not(.handMode) .store{border:1px solid #ffffff10;border-radius:var(--radius);box-shadow:0 16px 48px #0003;overflow:clip;background:var(--surface)}
+body:not(.handMode) .sign{background:linear-gradient(110deg,color-mix(in srgb,var(--deep) 82%,#101b1d),#192628);border-bottom:0;box-shadow:none;padding:15px 22px;gap:12px}
+body:not(.handMode) .sign:after{height:1px;opacity:.5}
+body:not(.handMode) .sign h2{font-size:clamp(17px,2vw,25px);letter-spacing:1px;font-weight:740;line-height:1.3}
+body:not(.handMode) .sign .register{color:#bec6c0;font-size:11px;opacity:.8;line-height:1.45}
+body:not(.handMode) .sign .en{font-size:10px;letter-spacing:2px}
+body:not(.handMode) .desk{min-height:0;padding:22px;overflow:clip}
+body:not(.handMode) .desk:has(#ticket[hidden]) .rack{width:100%;max-width:none;gap:12px;margin:0;perspective:800px;overflow:visible;padding:0}
+body:not(.handMode) .desk:has(#ticket[hidden]) .pack{transform:none;border-radius:3px;min-height:112px;min-width:0;box-shadow:0 3px 0 #d0c4a5,0 5px 0 #706341,0 8px 15px #0006;padding:10px 9px}
+body:not(.handMode) .desk:has(#ticket[hidden]) .pack.selected{outline:2px solid #ffdb8b;outline-offset:3px;box-shadow:0 3px 0 #d8cbaa,0 6px 0 #817051,0 9px 17px #0007}
+body:not(.handMode) .desk:has(#ticket[hidden]) .pack b{font-size:15px;line-height:1.3}
+body:not(.handMode) .desk:has(#ticket[hidden]) .pack span{font-size:11px;line-height:1.25}
+body:not(.handMode) .worktop:has(#ticket[hidden]) #empty{display:none!important}
+body:not(.handMode) .worktop:has(#ticket[hidden]) #scratchTools,body:not(.handMode) .worktop:has(#ticket[hidden]) #quickActions,body:not(.handMode) .worktop:has(#ticket[hidden]) .meter{display:none!important}
+body:not(.handMode) .worktop:has(#ticket[hidden]){background:#172326ee;border:1px solid #ffffff15;border-radius:12px;padding:18px;box-shadow:0 10px 30px #0003;display:flex;flex-direction:column;gap:12px;max-width:none;align-self:stretch;perspective:none;animation:none}
+body:not(.handMode) .worktop:has(#ticket[hidden]) .result{order:-2;color:#ffdea0;text-shadow:none;font-size:15px;font-weight:720;margin:0;text-align:left;line-height:1.4;min-height:0}
+body:not(.handMode) .worktop:has(#ticket[hidden]) #stock{order:-1;font-size:12px;text-align:left;color:#bec8c2;line-height:1.5;margin:0}
+body:not(.handMode) .worktop:has(#ticket[hidden]) .book-picker-row{order:0;justify-content:flex-start;padding:10px 0 0;margin:0;gap:7px;border-top:1px solid var(--ui-line)}
+body:not(.handMode) .worktop:has(#ticket[hidden]) .book-picker-row label{font-size:12px;color:#d7ded4}
+body:not(.handMode) .worktop:has(#ticket[hidden]) .book-picker-row select{flex:1 1 100px;min-width:0;font-size:13px}
+body:not(.handMode) .worktop:has(#ticket[hidden]) .book-picker-row small{font-size:11px;line-height:1.4;color:#a5b2ae;text-align:left}
+body:not(.handMode) .worktop:has(#ticket[hidden]) .controls{order:1;display:grid;grid-template-columns:1fr;margin:0;width:100%;gap:0}
+body:not(.handMode) .worktop:has(#ticket[hidden]) .controls button:not(#buy){display:none!important}
+body:not(.handMode) .worktop:has(#ticket[hidden]) #buy{width:100%;border:0;min-height:46px;background:var(--gold);color:#241f16;border-radius:8px;font-weight:800;box-shadow:0 3px 12px #0002}
+body:not(.handMode) .worktop:has(#ticket[hidden]) #controlHint{order:2;color:var(--muted);font-size:11px;line-height:1.4;margin:0}
+body:not(.handMode) .side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:static;max-height:none;overflow:visible;gap:9px}
+body:not(.handMode) .side .panel{padding:12px 15px;background:#ffffff04;border:1px solid var(--ui-line);border-radius:10px;box-shadow:none;min-width:0}
+body:not(.handMode) .side .panel h3{font-size:13px;margin:0 0 4px}
+body:not(.handMode) .side .panel summary{font-size:13px;color:#d8dfd7;font-weight:650}
+body:not(.handMode) .side .panel:has(#roundEndQuick){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px}
+body:not(.handMode) .side .panel:has(#roundEndQuick) #rankEntryHint{grid-column:1;font-size:11px;text-align:left;margin:0;padding:0;background:none;border:0;color:var(--muted)}
+body:not(.handMode) .side .panel:has(#roundEndQuick) #roundEndQuick{grid-column:2;grid-row:1/3;width:auto;margin:0;min-height:36px;padding:6px 10px;font-size:12px}
+body:not(.handMode) .side .panel:has(#roundEndQuick) .fold{grid-column:1/-1;margin-top:4px}
+body:not(.handMode) .side .panel:has(#roundEndQuick) .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+body:not(.handMode) .footer{color:#a4aca7;font-size:11px;padding:0 16px 20px}
+body:has(#handClose:disabled):not(.handMode):has(#ticket:not([hidden])) .game-shops{visibility:hidden}
+body:has(#handClose:disabled):not(.handMode):has(#ticket:not([hidden])) .side{display:none}
+body:has(#handClose:disabled):not(.handMode):has(#ticket:not([hidden])) .desk .rack{display:none!important}
+body:has(#handClose:disabled):not(.handMode):has(#ticket:not([hidden])) .sign{padding:9px 18px}
+body:has(#handClose:disabled):not(.handMode):has(#ticket:not([hidden])) .sign h2{font-size:17px}
+body:has(#handClose:disabled):not(.handMode):has(#ticket:not([hidden])) .sign .register,body:has(#handClose:disabled):not(.handMode):has(#ticket:not([hidden])) .sign .en{display:none}
+body:has(#handClose:disabled):not(.handMode) .worktop:has(#ticket:not([hidden])) #buy,body:has(#handClose:disabled):not(.handMode) .worktop:has(#ticket:not([hidden])) #quickActions,body:has(#handClose:disabled):not(.handMode) .worktop:has(#ticket:not([hidden])) .book-picker-row[data-held="true"]{display:none!important}
+body:not(.handMode) .worktop:has(#ticket:not([hidden])) #controlHint{color:#e7ded1;text-shadow:none}
+#scratchTools,.controls{font-variant-numeric:tabular-nums}
+#scratchTools{background:#172527e8;border:1px solid #ffffff12;border-radius:10px;box-shadow:none}
+#scratchTools .toolTitle{font-size:11px;font-weight:600;color:#c2c9bc}
+#scratchTools button{border:1px solid #ffffff15;box-shadow:none;background:#ffffff06;border-radius:7px}
+#scratchTools button[aria-pressed=true]{color:#241e15;background:var(--gold);border-color:transparent}
+.controls button{border-radius:8px;font-weight:650}
+body:has(#handClose:disabled) .worktop:has(#ticket:not([hidden])) .controls{background:#172527e8;border:1px solid #ffffff12;border-radius:10px;padding:7px}
+body:has(#handClose:disabled) .worktop:has(#ticket:not([hidden])) .controls button{box-shadow:none;border:0;background:#ffffff0a;color:#eee8d9}
+body:has(#handClose:disabled) .worktop:has(#ticket:not([hidden])) #settle{background:var(--gold)!important;color:#241d12!important}
+.hudpanel,.hudbuttons button,.shortcut button,.worldhint,.joystick button,#handHud .heldHud,#handHud button{background:#111e23d4;backdrop-filter:blur(10px);border:1px solid #ffffff20;box-shadow:0 3px 12px #0003;color:#f2f1e9;border-radius:9px}
+.hudpanel{background:#111e23d4;padding:10px 13px}
+.hudtitle{font-weight:750;letter-spacing:1px}.hudbalance{color:var(--gold);font-weight:750}
+.shortcut{gap:6px}.shortcut button{font-weight:600;font-size:12px;box-shadow:none}
+#directPlay,.interact{background:var(--gold);color:#262015;border:0}
+#handHud button{font-weight:620}
+#handHud #handClose:disabled{opacity:.50}
+#rankDialog .rank-card,.ledgerCard,.guideCard,#gameSettings,#bookNumberDialog{background:#1b282a;border-color:#ffffff18;box-shadow:0 18px 65px #0009;border-radius:16px}
+#rankDialog .rank-head,#gameSettings .game-settings-head,#bookNumberDialog .game-settings-head{background:#1b282a;border-color:#ffffff10}
+#rankDialog #rankConnection,#rankDialog #rankStatus,#rankDialog #rankGuestPanel,#rankDialog #rankProfile{border-color:#ffffff12;background:#ffffff05;border-radius:9px}
+#rankDialog .rank-note{font-size:12px;color:#b8c3bc}
+#rankDialog .rank-card .rank-check{line-height:1.6}
+@media(min-width:1000px){
+ body:not(.handMode) header.game-header{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"brand shops utilities wallet";gap:12px;padding:16px 24px 10px}
+ .game-header .switch .game-utilities button{padding:7px 7px;font-size:12px}
+ .game-header .switch .game-shops button{padding:9px 12px}
+ body:not(.handMode) .desk:has(.worktop #ticket[hidden]){grid-template-columns:minmax(0,1fr) minmax(285px,0.46fr);gap:24px;align-items:stretch}
+ body:not(.handMode) .desk:has(.worktop #ticket[hidden]) .rack{grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;margin:0}
+ body:not(.handMode) .worktop:has(#ticket[hidden]){justify-content:center}
+ body:not(.handMode) .worktop:has(#ticket[hidden]) #controlHint{margin-top:0}
+ body:has(#handClose:disabled):not(.handMode) .worktop:has(#ticket:not([hidden])){max-width:1050px!important}
+}
+@media(min-width:1000px) and (max-width:1199px){
+ body:not(.handMode) header.game-header{grid-template-columns:auto 1fr auto;grid-template-areas:"brand shops wallet" "brand utilities wallet";gap:4px 12px}
+ body:not(.handMode) .desk:has(.worktop #ticket[hidden]){grid-template-columns:minmax(0,1fr) minmax(260px,.6fr);gap:17px}
+ body:not(.handMode) .desk:has(.worktop #ticket[hidden]) .rack{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ body:not(.handMode) .desk:has(#ticket[hidden]) .pack{min-height:99px;padding:7px}
+ body:not(.handMode) .desk:has(#ticket[hidden]) .pack b{font-size:13px}
+ body:not(.handMode) .desk:has(#ticket[hidden]) .pack span{font-size:10px}
+}
+@media(max-width:999px){
+ body:not(.handMode) header.game-header{padding:13px 16px 7px;grid-template-columns:1fr auto;grid-template-areas:"brand wallet" "utilities utilities" "shops shops";gap:6px 10px}
+ .game-brand h1{font-size:22px}.game-brand .small{font-size:10px}
+ .hud-wallet{border:0;padding:0;min-width:0}
+ .hud-wallet .balance{font-size:24px}
+ .game-utilities{justify-content:space-between;gap:3px}
+ .game-header .switch .game-utilities button{flex:1 1 auto;min-width:0;padding:4px 5px;min-height:40px;font-size:12px}
+ .game-header .switch .game-utilities button.game-settings-gear{flex:0 0 44px;width:44px;min-height:44px!important}
+ .game-shops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ui-line);gap:4px}
+ .game-header .switch .game-shops button{width:100%;min-width:0;padding:6px 3px;min-height:44px;font-size:12px;letter-spacing:-.3px}
+ body:has(#handClose:disabled):not(.handMode):has(#ticket:not([hidden])) header.game-header{grid-template-areas:"brand wallet" "utilities utilities"}
+ body:has(#handClose:disabled):not(.handMode):has(#ticket:not([hidden])) .game-shops{display:none}
+ body:not(.handMode) main.layout{padding:5px 12px 18px;gap:10px}
+ body:not(.handMode) .desk{padding:14px}
+ body:not(.handMode) .sign{padding:12px 14px}
+ body:not(.handMode) .sign .register{display:none}
+ body:not(.handMode) .desk:has(#ticket[hidden]) .rack{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 18px}
+ body:not(.handMode) .desk:has(#ticket[hidden]) .pack{min-height:100px;padding:9px 7px}
+ body:not(.handMode) .worktop:has(#ticket[hidden]){padding:14px;gap:8px}
+ body:not(.handMode) .side{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ body:not(.handMode) .side .panel:has(#roundEndQuick){grid-column:1/-1}
+ body:not(.handMode) .desk:has(#ticket:not([hidden])){padding:8px}
+ body:not(.handMode) .worktop:has(#ticket:not([hidden])){perspective:none}
+}
+@media(max-width:640px){
+ body:not(.handMode) header.game-header{padding:10px 12px 5px}
+ .game-brand h1{font-size:21px}.game-brand .small{font-size:10px;margin-top:1px}
+ .game-header .switch .game-utilities button{min-height:44px;font-size:11px}
+ .game-header .switch .game-shops button{font-size:11px}
+ body:not(.handMode) main.layout{padding:4px 10px 16px}
+ body:not(.handMode) .desk:has(#ticket[hidden]) .rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:18px}
+ body:not(.handMode) .desk:has(#ticket[hidden]) .pack{min-height:88px;font-size:12px;padding:8px}
+ body:not(.handMode) .desk:has(#ticket[hidden]) .pack b{font-size:14px}
+ body:not(.handMode) .desk:has(#ticket[hidden]) .pack span{font-size:10px}
+ body:not(.handMode) .desk:has(#ticket[hidden]) .pack strong{font-size:18px}
+ body:not(.handMode) .desk{padding:12px}
+ body:not(.handMode) .sign{padding:11px 13px}
+ body:not(.handMode) .sign h2{font-size:19px}
+ body:not(.handMode) .side .panel{padding:10px}
+ .hudtop{display:grid;grid-template-columns:1fr;gap:4px;align-items:start}
+ .hudtop .hudpanel{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border:0;min-width:0}
+ .hudtitle{font-size:15px;letter-spacing:.4px;white-space:nowrap}.hudpanel #locationText{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .hudbalance{font-size:13px;white-space:nowrap}
+ .hudbuttons{max-width:none;justify-content:flex-end;flex-wrap:nowrap;gap:5px}
+ .hudbuttons button{flex:0 0 auto;min-height:44px;padding:6px 9px;font-size:12px}
+ .shortcut{top:calc(100px + env(safe-area-inset-top));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .shortcut button{min-height:44px;padding:5px 4px;font-size:11px}
+ .worldhint{display:none}
+ .worldbottom .joystick{width:140px;flex:0 0 140px}
+ #welcomeTip{bottom:calc(164px + env(safe-area-inset-bottom));padding:12px;max-width:min(270px,calc(100% - 24px));border:1px solid #ffffff15;background:#17282ce8;box-shadow:none;border-radius:12px}
+}
+#mobileTicketDock{display:none}
+@media(max-width:999px){
+ body.mobileTicketActive:not(.handMode){padding-bottom:calc(115px + env(safe-area-inset-bottom))!important}
+ body.mobileTicketActive.handMode main.layout{padding-bottom:calc(135px + env(safe-area-inset-bottom))}
+ body.mobileTicketActive #mobileTicketDock:not([hidden]){position:fixed;z-index:70;bottom:0;left:0;right:0;display:grid;gap:5px;padding:7px max(10px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#101c20f7;border-top:1px solid #ffffff20;box-shadow:0 -6px 24px #0005;backdrop-filter:blur(12px)}
+ body.mobileTicketActive #mobileTicketDock #scratchTools:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:none;padding:0;margin:0;gap:5px;background:none;border:0;box-shadow:none}
+ #mobileTicketDock .toolTitle,#mobileTicketDock #scratchTools small{display:none}
+ #mobileTicketDock #scratchTools button{min-height:44px;padding:5px;gap:5px;display:flex;align-items:center;justify-content:center}
+ #mobileTicketDock #scratchTools .tool-icon{width:17px;height:17px;margin:0}
+ #mobileTicketDock #scratchTools b{font-size:12px}
+ #mobileTicketDock .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.45fr);width:100%;gap:5px;margin:0}
+ #mobileTicketDock .controls #buy{display:none!important}
+ #mobileTicketDock .controls button{min-height:44px;min-width:0;padding:6px 2px;font-size:11px;white-space:normal;background:#ffffff0c;border:0;box-shadow:none;border-radius:7px}
+ #mobileTicketDock .controls #settle{background:var(--gold)!important;color:#241e15!important;font-weight:800}
+ body.mobileTicketActive #ticketScroll:not([hidden]){bottom:calc(114px + env(safe-area-inset-bottom));right:8px;z-index:72}
+ body.mobileTicketActive #ticketScroll button{background:#17272dcc;border:1px solid #ffffff28;border-radius:8px;box-shadow:0 2px 8px #0004}
+ body.mobileTicketActive .worktop #quickActions{display:none!important}
+ body.mobileTicketActive .worktop .book-picker-row[data-held="true"]{display:none!important}
+ body.mobileTicketActive .worktop #controlHint{font-size:11px;line-height:1.4;margin:9px 0}
+ body.mobileTicketActive #ticket{scroll-margin-top:8px}
+ body.mobileTicketActive.handMode #ticket{scroll-margin-top:105px}
+}
+@media(max-height:500px) and (pointer:coarse) and (min-width:641px) and (max-width:999px){
+ body.mobileTicketActive #mobileTicketDock:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+ body.mobileTicketActive #ticketScroll:not([hidden]){bottom:calc(66px + env(safe-area-inset-bottom))}
+ body.mobileTicketActive:not(.handMode){padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}
+ body.mobileTicketActive.handMode main.layout{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ body.mobileTicketActive.handMode #ticket{scroll-margin-top:68px}
+}
+/* The earlier mobile rack was a horizontal auto-flow strip. Explicitly reset
+   implicit tracks when designing a real multi-row display. */
+body:not(.handMode) .desk:has(#ticket[hidden]) .rack{grid-auto-flow:row!important;grid-auto-columns:auto!important;scroll-snap-type:none}
+body.handMode:not(.handTicket) .desk:has(#ticket[hidden]) .rack{grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;overflow:visible;padding:0;scroll-snap-type:none}
+body.handMode:not(.handTicket) .desk:has(#ticket[hidden]) .rack .pack{min-width:0;min-height:100px;transform:none}
+body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]){background:#172527ee;border:1px solid #ffffff15;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;perspective:none;animation:none}
+body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]) #empty,body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]) #scratchTools,body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]) .meter,body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]) .controls button:not(#buy){display:none!important}
+body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]) .result{order:-2;margin:0;text-align:left;font-size:15px;color:#ffdea0}
+body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]) #stock{order:-1;margin:0;text-align:left;color:#b9c6bb}
+body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]) .book-picker-row{order:0;margin:0;padding:7px 0;justify-content:flex-start}
+body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]) .controls{order:1;margin:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]) #buy{min-height:46px;color:#241f16;background:var(--gold);border:0}
+body.handMode:not(.handTicket) .worktop:has(#ticket[hidden]) #controlHint{order:2;margin:0;font-size:11px;color:#aebdb4}
+@media(max-width:640px){
+ body.handMode:not(.handTicket) .desk:has(#ticket[hidden]) .rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 16px}
+ body.handMode:not(.handTicket) .desk:has(#ticket[hidden]) .rack .pack{min-height:88px}
+}
+@media(max-height:500px) and (pointer:coarse) and (min-width:641px) and (max-width:999px){body:not(.handMode) .desk:has(#ticket[hidden]) .rack{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.jump-disclosure{flex:1 0 100%;text-align:left;color:#c3cfc3;line-height:1.4}
+.jump-disclosure:has(#bookJump[hidden]){display:none}
+.jump-disclosure summary{font-weight:550;font-size:12px;padding:8px 0;cursor:pointer}
+.jump-disclosure #bookJump{padding:3px 0 5px;justify-content:flex-start}
+@media(max-width:999px){
+ body.mobileBrowse:not(.handMode){padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ body.mobileBrowse.handMode main.layout{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ body.mobileBrowse #mobileTicketDock:not([hidden]){position:fixed;z-index:70;bottom:0;left:0;right:0;display:block;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#101c20f5;border-top:1px solid #ffffff20;box-shadow:0 -4px 21px #0004;backdrop-filter:blur(10px)}
+ body.mobileBrowse #mobileTicketDock #buy{display:block;width:100%;min-height:46px;max-width:640px;margin:0 auto;color:#231a0f;background:var(--gold);border:0;border-radius:9px;font-size:14px;font-weight:800}
+ body.mobileBrowse .worktop:has(#ticket[hidden]) .controls{display:none!important}
+ body.mobileBrowse .worktop:has(#ticket[hidden]) #controlHint{display:none}
+}
+</style><script>/* Only presentational reparenting; never creates duplicate action handlers. */
+(()=>{
+ const dock=document.getElementById('mobileTicketDock'),paper=document.getElementById('ticket'),leave=document.getElementById('handClose'),world=document.getElementById('explorer');
+ const tools=document.getElementById('scratchTools'),actions=document.querySelector('.worktop .controls'),buy=document.getElementById('buy');
+ const anchors=[tools,actions,buy].map(el=>{const marker=document.createComment('original toolbar position');el.before(marker);return [el,marker]});
+ const restore=([el,marker])=>{if(el.previousSibling!==marker)marker.after(el)};
+ const phone=matchMedia('(max-width:999px)');
+ let scheduled=false,last='';
+ function layoutDock(){
+  scheduled=false;
+  const inCounter=world.hidden||document.body.classList.contains('handMode');
+  const mode=phone.matches&&inCounter?(!paper.hidden&&leave.disabled?'held':paper.hidden?'browse':''):'';
+  if(mode===last)return;last=mode;
+  for(const a of anchors)restore(a);
+  document.body.classList.toggle('mobileTicketActive',mode==='held');
+  document.body.classList.toggle('mobileBrowse',mode==='browse');
+  dock.hidden=!mode;
+  if(mode==='held'){dock.append(tools,actions)}
+  else if(mode==='browse'){dock.append(buy)}
+ }
+ const queue=()=>{if(!scheduled){scheduled=true;queueMicrotask(layoutDock)}};
+ const ob=new MutationObserver(queue);
+ ob.observe(paper,{attributes:true,attributeFilter:['hidden']});ob.observe(leave,{attributes:true,attributeFilter:['disabled']});ob.observe(world,{attributes:true,attributeFilter:['hidden']});ob.observe(document.body,{attributes:true,attributeFilter:['class']});
+ phone.addEventListener('change',queue);layoutDock();
+})();
+</script><script src="rank-live.js?v=13r1"></script><script src="rank-board.js?v=responsive1"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=responsive1"></script></body></html>
