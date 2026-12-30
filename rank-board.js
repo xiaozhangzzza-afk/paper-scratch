@@ -141,7 +141,7 @@ function renderRankRows(entries,self){
   next.set(id,node);order.push(node);
  }
  // Append existing nodes in new order, preserving identity; FLIP offsets animate only genuine moves.
- const desired=new Set(next.values());for(const child of Array.from(el.children))if(!desired.has(child))child.remove();
+ const desired=new Set(next.values());for(const child of Array.from(el.childNodes))if(!desired.has(child))child.remove();
  for(const node of order)el.append(node);rankPublicRows=next;
  if(motion&&typeof Element!=='undefined'&&typeof Element.prototype.animate==='function')for(const [id,node] of next){
   const before=oldRects.get(id);if(!before||!id.startsWith('id:'))continue;
@@ -187,7 +187,7 @@ function connectionStatus(info){
  const fresh=info.kind==='live'||info.kind==='poll',kind=info.kind==='live'?'live':info.kind==='poll'?'poll':info.kind==='offline'?'offline':info.kind==='stale'?'stale':'connecting';
  const txt=info.kind==='live'?'实时连接 · 自动更新':info.kind==='poll'?'联网轮询 · 每5秒更新':info.kind==='offline'?'当前设备离线 · 等待恢复':info.kind==='stale'?(info.httpStatus===403?'站点访问受限（403） · 自动重试':'无法访问服务器（可能网络或访问限制） · 自动重试'):info.kind==='reconnecting'?'正在重新连接 · 自动重试':'正在连接服务器…';
  state.dataset.state=kind;
- state.title=txt;const compact=info.kind==='live'?'实时在线':info.kind==='poll'?'联网 · 5秒刷新':info.kind==='offline'?'离线 · 自动恢复':info.kind==='stale'?'连接异常 · 重试中':'连接中…';if(label.textContent!==compact)label.textContent=compact;
+ state.title=txt;const compact=info.kind==='live'?'实时在线':info.kind==='poll'?'联网 · 5秒刷新':info.kind==='offline'?'离线 · 自动恢复':info.kind==='stale'?(info.httpStatus===403?'访问受限（403）':'连接异常 · 重试中'):'连接中…';if(label.textContent!==compact)label.textContent=compact;
  const updated=rendered?new Date(rendered).toLocaleTimeString('zh-CN',{hour12:false}):'';
  stamp.textContent=updated?(fresh?'最近更新 ':'上次确认（旧数据） ')+updated:'尚未取得联网数据';
  $('rankTableRegion').classList.toggle('rank-is-stale',!fresh&&!!rendered);
