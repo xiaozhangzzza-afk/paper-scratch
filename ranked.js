@@ -78,7 +78,7 @@ async function rankRequest(path,body,opts={}){
 function authMode(mode){
  if(rankBusy||rankRestoring)return;rankAuthMode=mode;const reg=mode==='register',reset=mode==='reset';authFeedbackText(reg?'请使用至少12个字符的密码，并勾选同意隐私说明。':'');
  $('rankConsentRow').hidden=!reg;$('rankRecoveryRow').hidden=!reset;$('rankPassword').autocomplete=mode==='login'?'current-password':'new-password';
- $('rankPassword').value='';$('rankRecoveryInput').value='';$('rankConsent').checked=false;
+ $('rankPassword').value='';$('rankRecoveryInput').value='';$('rankConsent').checked=false;$('rankPrivateAtRegister').checked=false;
  $('rankLogin').textContent=reg?'创建账号':reset?'重置密码':'登录';
  document.querySelectorAll('[data-rank-auth]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rankAuth===mode)));
 }
@@ -99,7 +99,7 @@ async function submitRankAuth(e){
    if(!rankHealth.database||!rankHealth.localAuth)throw new Error('账号服务器暂不可用，请稍后重试。');
   }
   authFeedbackText(mode==='register'?'正在创建账号，请勿重复提交…':mode==='login'?'正在登录…':'正在重置密码…');
-  let payload={username,password};if(mode==='register')payload.accept=$('rankConsent').checked;if(mode==='reset')payload.recoveryCode=$('rankRecoveryInput').value.trim();
+  let payload={username,password};if(mode==='register'){payload.accept=$('rankConsent').checked;payload.publicRanking=!$('rankPrivateAtRegister').checked;payload.publicNoticeVersion='rank-share-v1';}if(mode==='reset')payload.recoveryCode=$('rankRecoveryInput').value.trim();
   const result=await rankRequest('/api/auth/'+mode,payload);
   if(!result?.token)throw new Error('账号服务未返回会话');
   if(!rankedMode&&ticket&&!ticket.done)persistMask(true);
@@ -161,7 +161,7 @@ function renderRankSelf(self){
  $('rankSelfPlace').textContent=!self.listed?'未公开':n?'全服第 '+n.toLocaleString('zh-CN')+' 名':self.eligible===false?'暂未进入榜单':'排名暂不可用';
  $('rankSelfBalance').textContent=yuan(self.balance);
  $('rankSelfSettled').textContent=Number.isFinite(Number(self.settled))?Number(self.settled).toLocaleString('zh-CN'):'—';
- $('rankSelfNote').textContent=!self.listed?'未公开成绩，不会出现在公开榜。':n>100?'前100名之外，仍可查看你的真实排名。':n?'服务端实时排名。':'达到榜单条件后，由服务器更新排名。';
+ $('rankSelfNote').textContent=!self.listed?'成绩未公开。可下方点击加入全服榜，已结算的合法成绩会同步。':n>100?'前100名之外，仍可查看你的真实排名。':n?'服务端实时排名。':'完成并结算至少一张模拟票后自动上榜。不是仅领取或刮开。';
 }
 function renderRankSnapshot(list,received){
  rankRenderedAt=received;if(!rankHealth&&Date.now()-lastRankHealthAttempt>=5000)refreshRankHealth();
@@ -200,7 +200,9 @@ function renderRankProfile(){
   $('rankIdentityLabel').textContent=rankSessionKind==='guest'?'联网游客 · 浏览器持久身份':'账号已登录 · 独立在线账本';
   $('rankLogout').textContent=rankSessionKind==='guest'?'返回本地游客':'退出登录';
   $('rankDelete').textContent=rankSessionKind==='guest'?'删除联网游客身份':'删除在线账号';
+  $('rankJoinNow').hidden=!!rankProfile.listed;
  }
+ $('rankEntryHint').hidden=!!rankProfile?.listed;$('rankEntryHint').textContent=rankProfile?'在线成绩未公开 · 点击加入全服榜':'本地试玩 · 不参与全服榜';
  syncRankAuthAvailability();
 }
 async function refreshRankHealth(){
@@ -333,6 +335,7 @@ async function rankedSettle(t){
  transactionBusy=true;update();try{const p=await rankRequest('/api/settle',{ticketId:t.rankedTicketId,version:rankedVersion});rankedVersion=p.version;state=p.state;t.done=true;clearSavedMask();rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);$('result').textContent=p.result?'已结算，返还 ¥'+p.result+'（在线模拟）':'已结算，本票无奖';rankLive.refresh('settle');return true}
  catch(e){if(e.status===401){onRankSessionExpired();openRank();return false}if(e.status===409){try{await rankedSync()}catch{}}$('result').textContent=e.message||'在线结算失败';return false}finally{transactionBusy=false;update()}
 }
+$('rankEntryHint').onclick=()=>openRank();$('rankJoinNow').onclick=()=>{if(!rankProfile||rankBusy)return;$('rankListed').checked=true;$('rankProfileSave').click()};
 $('rankProfileSave').onclick=async()=>{
  if(rankBusy||!rankToken)return;rankBusy=true;
  try{const updated=await rankRequest('/api/profile',{alias:$('rankAlias').value,listed:$('rankListed').checked});rankProfile={...rankProfile,...updated};renderRankProfile();rankText('榜单设置已保存。');rankLive.refresh('profile')}
