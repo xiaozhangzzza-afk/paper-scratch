@@ -194,8 +194,9 @@ body.handMode .ticket[data-value="200"]{max-width:500px}
 .ticket[data-kind=pull][data-value="100"] .pull-window{min-height:65px}
 .ticket[data-kind=pull][data-value="200"] .pull-window{min-height:83px}
 .ticket[data-kind=pull][data-value="200"] .pull-content{min-height:80px}
-.ticket[data-theme=i9]{--art:url(art-i2.webp)}.ticket[data-theme=i10]{--art:url(art-i8.webp)}
-.pack[data-theme=i9]{--art:url(thumb-i2.webp)}.pack[data-theme=i10]{--art:url(thumb-i8.webp)}
+.ticket[data-theme=i9]{--art:url(art-i6.webp)}.ticket[data-theme=i10]{--art:url(art-i1.webp)}
+.pack[data-theme=i9]{--art:url(thumb-i6.webp)}.pack[data-theme=i10]{--art:url(thumb-i1.webp)}
+.ticket[data-kind=pull]:not(.pullReverse)>.pull-zone *{visibility:hidden!important;pointer-events:none!important}
 @media(max-width:640px){
  #quickActions{justify-content:space-between;font-size:10px}#quickSettle{min-height:44px;padding:8px 10px}
  .ticket[data-theme] .ticket-head{min-height:140px!important;aspect-ratio:2/1}
@@ -283,7 +284,7 @@ templates.intl=[
 {"id": "i7", "name": "金铃俱乐部", "en": "GOLDEN BELLS", "cost": 3, "rows": 3, "kind": "pull", "desc": "撕拉票 · 3条", "rule": "从右向左撕开全部3条纸盖；任一条出现正面列示的三个相同图符，按正面奖级获得模拟金额。"},
 {"id": "i8", "name": "星光大道", "en": "STAR AVENUE", "cost": 20, "rows": 5, "kind": "pull", "desc": "撕拉票 · 5条", "rule": "从右向左撕开全部5条纸盖；任一条出现正面列示的三个相同图符，按正面奖级获得模拟金额。"}
 ].sort((a,b)=>a.cost-b.cost);
-const specialArt=id=>({s9:"s3",s10:"s6",w9:"w3",w10:"w6",i9:"i2",i10:"i8"}[id]||id);
+const specialArt=id=>({s9:"s3",s10:"s6",w9:"w3",w10:"w6",i9:"i6",i10:"i1"}[id]||id);
 const retiredTicketIds=new Set(["s6", "s3", "w6", "w3", "i6", "i1"]);
 const newSpecialTickets={"sport":[{"id":"s9","name":"极限三关","cost":100,"kind":"race","desc":"进阶闯关 · 四局","rule":"每一局连续刮开三个计时号码，若从左至右严格递增，赢该局右侧模拟奖金。"},{"id":"s10","name":"全能冠军","cost":200,"kind":"combo","desc":"三合一 · 金额/号码/图符","rule":"A区直接刮出金额即中；B区我的号码与任一中奖号码相同，得对应奖金；C区图符与中奖图符相同，得对应奖金。各区奖金合计。"}],"welfare":[{"id":"w9","name":"锦绣寻宝","cost":100,"kind":"map","desc":"四乘四藏宝图 · 坐标","rule":"刮出三个藏宝坐标，再刮开4×4宝图；指定坐标出现模拟金额即获得该金额，其他格不计奖。"},{"id":"w10","name":"金福三宝","cost":200,"kind":"combo","desc":"三合一 · 金额/号码/图符","rule":"A区直接刮出金额即中；B区我的号码与任一中奖号码相同，得对应奖金；C区图符与中奖图符相同，得对应奖金。各区奖金合计。"}],"intl":[{"id":"i9","name":"黄金密码","en":"GOLDEN VAULT","cost":100,"kind":"pull","rows":5,"desc":"五窗撕拉 · 三同","rule":"从右向左撕开5条纸盖；同一条出现正面表列三个相同图符，获得对应模拟奖金。"},{"id":"i10","name":"极光宝库","en":"AURORA VAULT","cost":200,"kind":"pull","rows":5,"desc":"五窗撕拉 · 三同","rule":"从右向左撕开5条纸盖；同一条出现正面表列三个相同图符，获得对应模拟奖金。"}]};
 for(const [shop,list] of Object.entries(newSpecialTickets))templates[shop].push(...list);
