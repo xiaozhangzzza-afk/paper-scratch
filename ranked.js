@@ -117,7 +117,7 @@ async function submitRankAuth(e){
 const motionOK=()=>typeof matchMedia!=='function'||!matchMedia('(prefers-reduced-motion: reduce)').matches;
 function makeRankRow(){
  const d=document.createElement('div');d.className='rank-row';d.setAttribute('role','row');
- for(let i=0;i<4;i++){const x=document.createElement('span');x.setAttribute('role','cell');d.append(x)}return d;
+ for(let i=0;i<5;i++){const x=document.createElement('span');x.setAttribute('role','cell');d.append(x)}return d;
 }
 function finiteRank(v){const n=Number(v);return Number.isFinite(n)&&n>0?Math.floor(n):null}
 function yuan(v){let n=Number(v);return Number.isFinite(n)?'¥'+n.toLocaleString('zh-CN'):'—'}
@@ -135,7 +135,7 @@ function renderRankRows(entries,self){
   const node=rankPublicRows.get(id)||makeRankRow(),mine=row.isSelf===true||!!(stable&&self?.publicId===row.publicId);
   node.dataset.rank=String(n);node.classList.toggle('rank-own-row',mine);
   if(mine)node.setAttribute('aria-current','true');else node.removeAttribute('aria-current');
-  const vals=[String(n),String(row.alias??'玩家')+(mine?' · 我':''),yuan(row.balance),Number.isFinite(Number(row.settled))?Number(row.settled).toLocaleString('zh-CN'):'—'];
+  const vals=[String(n),String(row.alias??'玩家')+(mine?' · 我':''),yuan(row.peakBalance??row.balance)+(row.recordsPartial?'*':''),row.maxPrize==null?'—':yuan(row.maxPrize)+(row.recordsPartial?'*':''),Number.isFinite(Number(row.settled))?Number(row.settled).toLocaleString('zh-CN'):'—'];
   Array.from(node.children).forEach((child,i)=>{if(child.textContent!==vals[i])child.textContent=vals[i]});
   next.set(id,node);order.push(node);
  }
@@ -159,9 +159,9 @@ function renderRankSelf(self){
  const n=finiteRank(self.rank);
  $('rankSelfName').textContent=String(self.alias??'我');
  $('rankSelfPlace').textContent=!self.listed?'未公开':n?'全服第 '+n.toLocaleString('zh-CN')+' 名':self.eligible===false?'暂未进入榜单':'排名暂不可用';
- $('rankSelfBalance').textContent=yuan(self.balance);
+ $('rankSelfBalance').textContent=yuan(self.peakBalance??self.balance)+(self.recordsPartial?'*':'');$('rankSelfMaxPrize').textContent=self.maxPrize==null?'—':yuan(self.maxPrize)+(self.recordsPartial?'*':'');
  $('rankSelfSettled').textContent=Number.isFinite(Number(self.settled))?Number(self.settled).toLocaleString('zh-CN'):'—';
- $('rankSelfNote').textContent=!self.listed?'成绩未公开。可下方点击加入全服榜，已结算的合法成绩会同步。':n>100?'前100名之外，仍可查看你的真实排名。':n?'服务端实时排名。':'完成并结算至少一张模拟票后自动上榜。不是仅领取或刮开。';
+ $('rankSelfNote').textContent=!self.listed?'成绩未公开。可下方点击加入全服榜，已结算的合法成绩会同步。':n>100?'前100名之外，仍可查看你的真实排名。':n?'服务端实时排名。':'完成并结算至少一张模拟票后自动上榜。不是仅领取或刮开。';if(self.recordsPartial)$('rankSelfNote').textContent+=' * 旧档更早的票据未保留，当前为可验证的最高纪录。';
 }
 function renderRankSnapshot(list,received){
  rankRenderedAt=received;if(!rankHealth&&Date.now()-lastRankHealthAttempt>=5000)refreshRankHealth();
@@ -325,9 +325,9 @@ async function rankedIssue(){
  transactionBusy=true;update();try{const p=await rankRequest('/api/issue',{productId:selected.id,version:rankedVersion,...(state.bookSchema===3?{bookKey:selectedBookKey(selected),...(state.selectPositions===true?{bookPosition:selectedBookPosition(selected)}:{})}:{})});rankedVersion=p.version;state=p.state;rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);place(state.pending);window.dispatchEvent(new CustomEvent('paper:take'));rankLive.refresh('issue');return true}
  catch(e){if(e.status===401){onRankSessionExpired();openRank();return false}if(e.status===409)try{await rankedSync()}catch{}$('result').textContent=e.message||'在线领票失败';return false}finally{transactionBusy=false;update()}
 }
-async function rankedRestart(){
- if(rankRestoring||!rankToken||transactionBusy||!rankedMode||state.pending||state.balance>=3)return false;
- transactionBusy=true;update();try{const p=await rankRequest('/api/restart',{version:rankedVersion,confirm:'RESTART_SIMULATION'});rankedVersion=p.version;state=p.state;clearSavedMask();rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);switchShop(shop);rankLive.refresh('restart');return true}
+async function rankedRestart(early=false){
+ if(rankRestoring||!rankToken||transactionBusy||!rankedMode||state.pending||(early?!state.canEndRound:state.balance>=3))return false;
+ transactionBusy=true;update();try{const p=await rankRequest('/api/restart',{version:rankedVersion,confirm:early?'END_ROUND_SIMULATION':'RESTART_SIMULATION'});rankedVersion=p.version;state=p.state;clearSavedMask();rankStore('paper-rank-view',null);if(rankSessionKind==='guest')rankLocal('paper-rank-guest-view-v1',null);switchShop(shop);rankLive.refresh('restart');return true}
  catch(e){if(e.status===401){onRankSessionExpired();throw new Error('登录已失效，请重新登录。')}if(e.status===409)try{await rankedSync()}catch{}throw e}finally{transactionBusy=false;update()}
 }
 async function rankedSettle(t){
