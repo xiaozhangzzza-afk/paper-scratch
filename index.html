@@ -671,7 +671,7 @@ win.hidden=!t.targets.length;win.style.display=t.targets.length?"flex":"none";wi
 $("zoneTitle").textContent=k==="sportGrand"?"四项全能赛 · A/B/C/D":k==="welfareGrand"?"四重福运 · A/B/C/D":k==="race4"?"六段竞技 · 严格递增":k==="map4"?"五乘五国风宝图 · 只计指定坐标":k==="combo"?"A 金额 · B 对号码 · C 对图符":k==="map"?"坐标探测 · 指定坐标出金额才计奖":k==="race"?"四局闯关 · 三个号码严格递增":k==="cash"?"金额揭晓区 · 5 格":k==="multiplier"?"我的号码 / 倍数符号 / 对应奖金":k==="pair"?"双同图符区 · 六局":k==="grid9"?"九宫连线 · 横竖斜三同":k==="number"?"我的号码 / 对应奖金":k==="icon"?"我的图符 / 对应奖金":k==="triple"?"三同金额区 · 任意三个金额相同即中":k==="higher"?"四局比大小 · 我的分数 > 对手":k==="sum"?"四局加法 · 数字A + 数字B = 21":k==="find"?"锦鲤图符区 · 刮出“锦鲤”即中":"四局游戏 · 同行三个图符相同";
 $("grid").innerHTML=t.cells.map((c,i)=>'<div class="cell'+(finished&&c.hit?" hit":"")+'"><div class="cell-label">'+(k==="sportGrand"||k==="welfareGrand"?grandLabel(k,i):k==="map4"?String.fromCharCode(65+Math.floor(i/5))+(i%5+1):k==="race4"?(i%4===3?"奖金":i%4===0?"第"+(Math.floor(i/4)+1)+"局":"计时 "+(i%4+1)):k==="combo"?(i<4?"A · 金额 "+(i+1):i<12?"B · 号码 "+(i-3):"C · 图符 "+(i-11)):k==="map"?String.fromCharCode(65+Math.floor(i/4))+(i%4+1):k==="race"?(i%4===3?"奖金":i%4===0?"第"+(Math.floor(i/4)+1)+"局":"关卡 "+(i%4+1)):k==="grid9"?(i===9?"整票奖金":"格 "+(i+1)):k==="pair"?(i%3===0?"第"+(Math.floor(i/3)+1)+"局 · 图符1":i%3===1?"图符2":"奖金"):k==="higher"||k==="sum"?(i%3===0?"第"+(Math.floor(i/3)+1)+"局 · "+(k==="higher"?"我的分数":"数字A"):i%3===1?(k==="higher"?"对手分数":"数字B"):"奖金"):k==="row"?(i%4===3?"奖金":i%4===0?"第"+(Math.floor(i/4)+1)+"局":"图符"):(k==="triple"?"福签 "+(i+1).toString().padStart(2,"0"):(i+1).toString().padStart(2,"0")))+'</div><div class="scratch-target">'+printSymbol(c.v,t.shop)+''+(c.amount!==undefined?'<small class="print-amount" aria-label="奖金 '+c.amount+' 模拟元">¥'+c.amount.toLocaleString("zh-CN")+'</small>':c.label?'<small>'+c.label+'</small>':'')+'</div></div>').join("");
 $("bonus").hidden=!t.bonus;$("bonus").innerHTML=t.bonus?'<strong>加赠区 <span>BONUS</span><small>刮出“加赠”赢奖金</small></strong><div class="scratch-target"><span>'+(t.bonus.hit?"加赠":"未中")+'</span><small>奖金 ¥'+t.bonus.amount+'</small></div>':"";if(t.bonus&&finished&&t.bonus.hit)$("bonus").classList.add("hit");else $("bonus").classList.remove("hit");
-addPrintDetails(t);if(t.shop==="europe")europePrint(t);$("zone").querySelectorAll(".scratch-target").forEach(el=>el.setAttribute("aria-hidden",String(!finished)));if(finished)requestAnimationFrame(drawWinningLine);$("serial").textContent=t.serial;$("serial").title=t.serial;$("progress").style.width=percent+"%";C.classList.toggle("noScratch",finished);$("result").textContent=t.done?(t.prize?"本票返还 ¥"+t.prize+"（模拟）":"本票无奖，已结算"):finished?(t.prize?"揭晓：返还 "+t.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算"):"刮开票面核对规则，或选择提前兑奖。";requestAnimationFrame(()=>{if(k!=="pull"){drawMask();if(finished)ctx.clearRect(0,0,C.width,C.height);else restoreSavedMask(t)}else if(!finished)updatePullMeter(t)});update();}
+addPrintDetails(t);if(t.shop==="europe")europePrint(t);$("zone").querySelectorAll(".scratch-target").forEach(el=>el.setAttribute("aria-hidden",String(!finished)));if(finished)requestAnimationFrame(drawWinningLine);$("serial").textContent=t.serial;$("serial").title=t.serial;$("progress").style.width=percent+"%";C.classList.toggle("noScratch",finished);$("result").textContent=t.done?(t.prize?"本票返还 ¥"+t.prize+"（模拟）":"本票无奖，已结算"):finished?(t.prize?"揭晓：返还 "+t.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算"):k==="euBingo"?"先刮左侧呼叫号码，再刮右侧同号的格子。":"刮开票面核对规则，或选择提前兑奖。";requestAnimationFrame(()=>{if(k!=="pull"){drawMask();if(finished)ctx.clearRect(0,0,C.width,C.height);else restoreSavedMask(t)}else if(!finished)updatePullMeter(t)});update();}
 
 // Convert only the printed centre cell, never the canonical ticket or its award.
 // A losing middle row must retain a non-caller number after the FREE conversion.
@@ -695,11 +695,14 @@ function renderBingoPrint(t,cells,winners,labels){
    const values=bingoPrintProjection(t.cells.map(c=>c.v),t.targets,size);
    values.forEach((v,i)=>{if(v!==t.cells[i].v){const pad=cells[i].querySelector(".scratch-target");pad.innerHTML=printSymbol(v,t.shop);if(v==="FREE"){cells[i].classList.add("bingo-free");pad.setAttribute("title","FREE · 中心格自动匹配")}}});
  }
- const rule="先刮开"+p.targetCount+"个呼叫号码，再刮开号码盘。"+(useFree?"FREE 中心格自动匹配；":"")+"同一横行全部匹配即获得行末模拟奖金。仅计横行，各行可相加。";
+ // The board numbers are printed on the top surface of the latex. The same
+ // number remains visible underneath the removed coating for checking.
+ cells.forEach((cell,i)=>{if(i%step!==size){const pad=cell.querySelector(".scratch-target");pad.dataset.foilNumber=pad.textContent.trim();cell.classList.add("bingo-number");}});
+ const rule="先刮左侧"+p.targetCount+"个呼叫号码；在右侧银层上找出相同数字，再刮开对应格。"+(useFree?"FREE 中心格自动匹配；":"")+"横行全部匹配才刮该行奖金格。不必刮未匹配数字；各行模拟奖金可相加。";
  $("rule").textContent=rule;$("backRule").textContent=rule;
  $("brand").textContent="✶ EURO STUDIO · INSTANT PAPER GAME";
  winners.firstElementChild.innerHTML='CALLER’S NUMBERS <small>呼叫号码 · SCRATCH HERE ↓</small>';
- $("zoneTitle").innerHTML='MY BINGO CARD <small>号码盘 · SCRATCH HERE ↓</small>';
+ $("zoneTitle").innerHTML='MY BINGO CARD <small>号码已印 · 只刮吻合数字 MATCH &amp; SCRATCH ↓</small>';
  labels.forEach((el,i)=>{let c=i%step,r=Math.floor(i/step);el.textContent=r===0?(c===size?'PRIZE':(size===5?'BINGO':'ABCD').slice(c,c+1)):'';el.parentElement.classList.toggle("bingo-amount",c===size)});
  const legend=document.createElement("div");legend.className="bingo-legend";
  legend.innerHTML='<b>WINNING PATTERNS</b><div class="bingo-line-demo" aria-label="横行全匹配"><i></i><i></i><i></i><i></i>'+(size===5?'<i></i>':'')+'<span>→ ¥</span></div><small>任一横行 → 行末奖金<br>HORIZONTAL LINE ONLY</small>';
@@ -813,7 +816,24 @@ let maskKey="paper-scratch-mask-v1";
 function clearSavedMask(){try{localStorage.removeItem(maskKey)}catch{}}
 function persistMask(sync=false){if(staleState||maskRestoring||!maskDirty||!ticket||ticket.product.kind==="pull"||ticket.done||finished||!maskReady||!oldTargets.length)return;const serial=ticket.serial,epoch=maskEpoch,rev=maskRev,seq=++maskSaveSeq,meta={serial,width:C.width,height:C.height,targets:oldTargets.map(v=>({...v})),bingoLayout:ticket.product.kind==="euBingo"?$("ticket").dataset.bingoLayout:undefined};function write(png){if(staleState||!canWrite()||!ticket||ticket.serial!==serial||ticket.done||finished||maskEpoch!==epoch||maskRev!==rev||maskSaveSeq!==seq)return;try{localStorage.setItem(maskKey,JSON.stringify({...meta,png}));maskDirty=false}catch{noticeSave("刮痕保存空间不足；建议先结算当前模拟票。")}}
 if(sync||!C.toBlob){try{write(C.toDataURL("image/png"))}catch{};return}C.toBlob(blob=>{if(!blob)return;const r=new FileReader();r.onload=()=>write(r.result);r.readAsDataURL(blob)},"image/png")}
-function restoreSavedMask(t){let saved;try{saved=JSON.parse(localStorage.getItem(maskKey))}catch{}if(!saved||saved.serial!==t.serial||!Array.isArray(saved.targets)||saved.targets.length!==oldTargets.length||typeof saved.png!=="string"||!saved.png.startsWith("data:image/png;base64,")||finished){maskRestoring=false;update();return}let epoch=maskEpoch,img=new Image();maskRestoring=true;update();function end(){if(ticket===t&&maskEpoch===epoch){maskRestoring=false;update();scheduleCheck()}}img.onload=()=>{if(ticket!==t||maskEpoch!==epoch||finished){end();return}try{ctx.globalCompositeOperation="source-over";for(let i=0;i<oldTargets.length;i++){const a=saved.targets[i],b=oldTargets[i];if(!a||!Number.isFinite(a.x)||!Number.isFinite(a.y)||!(a.w>0)||!(a.h>0))continue;ctx.clearRect(Math.floor(b.x),Math.floor(b.y),Math.ceil(b.w+1),Math.ceil(b.h+1));ctx.drawImage(img,a.x,a.y,a.w,a.h,b.x,b.y,b.w,b.h)}ctx.globalCompositeOperation="destination-out";dirtyMask()}finally{end()}};img.onerror=()=>{noticeSave("这张模拟票的刮痕无法恢复，但票号和结果仍保留。");end()};img.src=saved.png}
+function applyPriorMask(img,a,b,bingo=false){
+ if(bingo){
+   // Repaint the foil text at the new size, then combine the stored alpha
+   // explicitly. Canvas destination-in optimization can skip clear tiles.
+   const x=Math.round(b.x),y=Math.round(b.y),w=Math.round(b.x+b.w)-x,h=Math.round(b.y+b.h)-y;
+   if(w<=0||h<=0)return;
+   maskCanvas=maskCanvas||document.createElement("canvas");maskCanvas.width=w;maskCanvas.height=h;
+   const m=maskCanvas.getContext("2d",{willReadFrequently:true});
+   m.drawImage(img,a.x,a.y,a.w,a.h,0,0,w,h);
+   const former=m.getImageData(0,0,w,h).data,current=ctx.getImageData(x,y,w,h);
+   for(let i=3;i<current.data.length;i+=4)current.data[i]=Math.min(current.data[i],former[i]);
+   ctx.putImageData(current,x,y);
+ }else{
+   ctx.clearRect(Math.floor(b.x),Math.floor(b.y),Math.ceil(b.w+1),Math.ceil(b.h+1));
+   ctx.drawImage(img,a.x,a.y,a.w,a.h,b.x,b.y,b.w,b.h);
+ }
+}
+function restoreSavedMask(t){let saved;try{saved=JSON.parse(localStorage.getItem(maskKey))}catch{}if(!saved||saved.serial!==t.serial||!Array.isArray(saved.targets)||saved.targets.length!==oldTargets.length||typeof saved.png!=="string"||!saved.png.startsWith("data:image/png;base64,")||finished){maskRestoring=false;update();return}let epoch=maskEpoch,img=new Image();maskRestoring=true;update();function end(){if(ticket===t&&maskEpoch===epoch){maskRestoring=false;update();scheduleCheck()}}img.onload=()=>{if(ticket!==t||maskEpoch!==epoch||finished){end();return}try{ctx.globalCompositeOperation="source-over";for(let i=0;i<oldTargets.length;i++){const a=saved.targets[i],b=oldTargets[i];if(!a||!Number.isFinite(a.x)||!Number.isFinite(a.y)||!(a.w>0)||!(a.h>0))continue;applyPriorMask(img,a,b,t.product.kind==="euBingo")}ctx.globalCompositeOperation="destination-out";dirtyMask()}finally{end()}};img.onerror=()=>{noticeSave("这张模拟票的刮痕无法恢复，但票号和结果仍保留。");end()};img.src=saved.png}
 
 const foilPhoto=new Image();foilPhoto.src="v9-foil.webp";
 function drawMask(keep=false){const zone=$("zone"), rect=C.getBoundingClientRect();if(!ticket||!zone.clientWidth||!zone.clientHeight||!rect.width||!rect.height)return;let prev=null,prevTargets=oldTargets,opacityBase=initialOpaque;if(keep&&maskReady&&C.width&&C.height){prev=document.createElement("canvas");prev.width=C.width;prev.height=C.height;prev.getContext("2d").drawImage(C,0,0)}const ratio=Math.min(1.65,Math.max(1,window.devicePixelRatio||1));C.width=Math.max(1,Math.round(zone.clientWidth*ratio));C.height=Math.max(1,Math.round(zone.clientHeight*ratio));oldTargets=[];let w=C.width,h=C.height;const sx=w/C.clientWidth,sy=h/C.clientHeight;ctx.globalCompositeOperation="source-over";ctx.clearRect(0,0,w,h);let theme=ticket.product.id;const targets=[...zone.querySelectorAll(".scratch-target")].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0);
@@ -821,9 +841,11 @@ for(let el of targets){let xx=0,yy=0,node=el;while(node&&node!==zone){xx+=node.o
 if(ticket.product.kind==="euBingo"){ctx.fillStyle="#aaabad";ctx.fillRect(x,y,rw,rh)}
 if(foilPhoto.complete&&foilPhoto.naturalWidth){const fx=Math.round((x*3.07)%(foilPhoto.naturalWidth*.38)),fy=Math.round((y*2.67)%(foilPhoto.naturalHeight*.38));const fw=Math.min(foilPhoto.naturalWidth-fx,Math.max(25,rw*1.9)),fh=Math.min(foilPhoto.naturalHeight-fy,Math.max(25,rh*1.9));ctx.drawImage(foilPhoto,fx,fy,fw,fh,x,y,rw,rh)}else{ctx.fillStyle="#b1b4b5";ctx.fillRect(x,y,rw,rh)}
 let gr=ctx.createLinearGradient(x,y,x+rw*.16,y+rh);gr.addColorStop(0,"#49545e30");gr.addColorStop(.32,"#f8fbff36");gr.addColorStop(.58,"#d7dadd0c");gr.addColorStop(.88,"#41454a24");gr.addColorStop(1,"#ffffff23");ctx.fillStyle=gr;ctx.fillRect(x,y,rw,rh);
-if(ticket.product.kind==="euBingo"){ctx.fillStyle="#c6c6c526";ctx.fillRect(x,y,rw,rh);ctx.strokeStyle="#686c6d88";ctx.lineWidth=.7;ctx.strokeRect(x+.6,y+.6,rw-1.2,rh-1.2);ctx.restore();continue;}
+if(ticket.product.kind==="euBingo"){ctx.fillStyle="#c6c6c526";ctx.fillRect(x,y,rw,rh);ctx.strokeStyle="#686c6d88";ctx.lineWidth=.7;ctx.strokeRect(x+.6,y+.6,rw-1.2,rh-1.2);
+ if(el.dataset.foilNumber){const v=el.dataset.foilNumber;ctx.fillStyle="#1d303e";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="800 "+Math.min(rh*.62,rw/(v==="FREE"?2.65:1.65),22*sx)+"px Arial,sans-serif";ctx.fillText(v,x+rw/2,y+rh/2+.5)}
+ ctx.restore();continue;}
 ctx.strokeStyle="#65707940";ctx.lineWidth=.8;for(let k=-rh;k<rw;k+=14){ctx.beginPath();ctx.moveTo(x+k,y);ctx.lineTo(x+k+rh,y+rh);ctx.stroke()}ctx.strokeStyle="#f6f4ec9c";ctx.lineWidth=.8;ctx.strokeRect(x+1,y+1,rw-2,rh-2);ctx.fillStyle="#59616b";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="900 "+Math.min(24,rh*.42)+"px system-ui";ctx.fillText(theme==="w1"?"福":theme==="s2"?"图符":theme==="w2"?"金":theme==="w3"?"鲤":theme==="w4"?"萌":theme==="w5"?"花":theme==="s5"?"冠":"刮",x+rw/2,y+rh/2);ctx.restore();}
-initialOpaque=Math.max(1,opaquePixels(true));if(prev&&prevTargets.length===oldTargets.length){ctx.globalCompositeOperation="source-over";for(let i=0;i<oldTargets.length;i++){const a=prevTargets[i],b=oldTargets[i];ctx.clearRect(Math.floor(b.x),Math.floor(b.y),Math.ceil(b.w+1),Math.ceil(b.h+1));ctx.drawImage(prev,a.x,a.y,a.w,a.h,b.x,b.y,b.w,b.h)}}if(finished)ctx.clearRect(0,0,C.width,C.height);ctx.globalCompositeOperation="destination-out";ctx.strokeStyle="#000";maskReady=true;dirtyMask();if(prev){maskDirty=true;maskRev++}}
+initialOpaque=Math.max(1,opaquePixels(true));if(prev&&prevTargets.length===oldTargets.length){ctx.globalCompositeOperation="source-over";for(let i=0;i<oldTargets.length;i++){const a=prevTargets[i],b=oldTargets[i];applyPriorMask(prev,a,b,ticket.product.kind==="euBingo")}}if(finished)ctx.clearRect(0,0,C.width,C.height);ctx.globalCompositeOperation="destination-out";ctx.strokeStyle="#000";maskReady=true;dirtyMask();if(prev){maskDirty=true;maskRev++}}
 function pos(e){
  const r=C.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,w:r.width,h:r.height,left:r.left,top:r.top};
 }
@@ -849,7 +871,44 @@ function scratch(e){
  }
  $("ticket").classList.add("scratching");scheduleCheck();
 }
-function check(){frame=0;lastMeasure=performance.now();if(staleState||maskRestoring||!ticket||!maskReady||finished||backFace||inspected)return;percent=100*Math.max(0,1-opaquePixels()/initialOpaque);$("progress").style.width=percent.toFixed(1)+"%";$("result").textContent="已刮开 "+Math.round(percent)+"%";if(percent>=85)finish();}
+function bingoPadRevealed(data,w,h,p){
+ if(!p)return false;let clear=0,total=0,inkClear=0,inkTotal=0;
+ for(let row=0;row<7;row++)for(let col=0;col<11;col++){
+  const xx=Math.floor(p.x+p.w*(col+.5)/11),yy=Math.floor(p.y+p.h*(row+.5)/7);
+  if(xx<0||yy<0||xx>=w||yy>=h)continue;
+  const erased=data[(yy*w+xx)*4+3]<35;total++;if(erased)clear++;
+  if(row>=2&&row<=4&&col>=3&&col<=7){inkTotal++;if(erased)inkClear++}
+ }
+ return total>0&&clear/total>=.27&&inkTotal>0&&inkClear/inkTotal>=.86;
+}
+function bingoMatchingProgress(){
+ const count=ticket.targets.length,size=ticket.product.bingoSize,step=size+1;
+ const pads=[...$("grid").querySelectorAll(".scratch-target")],data=ctx.getImageData(0,0,C.width,C.height).data;
+ const isOpen=i=>bingoPadRevealed(data,C.width,C.height,oldTargets[i]);
+ const openedCalls=new Set();let openedCount=0;
+ ticket.targets.forEach((v,i)=>{if(isOpen(i)){openedCount++;openedCalls.add(Number(v))}});
+ let needed=0,done=0,prizes=0,prizesDone=0;
+ for(let r=0;r<size;r++){
+  let completeRow=true;
+  for(let c=0;c<size;c++){
+   const i=r*step+c,pad=pads[i],v=pad.dataset.foilNumber,matching=v==="FREE"||openedCalls.has(Number(v));
+   if(!matching)completeRow=false;
+   const revealed=isOpen(count+i);
+   pad.classList.toggle("bingo-matched-ink",matching&&revealed);
+   if(matching&&v!=="FREE"){needed++;if(revealed)done++}
+  }
+  if(completeRow&&openedCount===count){prizes++;if(isOpen(count+r*step+size))prizesDone++}
+ }
+ const callsDone=openedCount===count,allDone=callsDone&&done===needed&&prizesDone===prizes;
+ const progress=40*openedCount/count+(callsDone?60*((done+prizesDone)/Math.max(1,needed+prizes)):0);
+ return {allDone,progress:allDone?100:Math.min(99,progress),message:callsDone?("匹配号码 "+done+"/"+needed+(prizes?" · 已刮行奖 "+prizesDone+"/"+prizes:" · 非对应格不用刮")):("呼叫号码 "+openedCount+"/"+count+" · 刮开后查找对应数字")};
+}
+function check(){frame=0;lastMeasure=performance.now();if(staleState||maskRestoring||!ticket||!maskReady||finished||backFace||inspected)return;
+ if(ticket.product.kind==="euBingo"){
+  const b=bingoMatchingProgress();percent=b.progress;$("progress").style.width=percent.toFixed(1)+"%";$("result").textContent=b.message;
+  if(b.allDone)finish();return;
+ }
+ percent=100*Math.max(0,1-opaquePixels()/initialOpaque);$("progress").style.width=percent.toFixed(1)+"%";$("result").textContent="已刮开 "+Math.round(percent)+"%";if(percent>=85)finish();}
 function finish(){clearTearHand();handDuringScratch=false;scheduleSupport();if(staleState||maskRestoring||finished||!ticket)return;finished=true;activeScratchPointer=null;$("zone").querySelectorAll(".scratch-target[aria-hidden]").forEach(el=>el.removeAttribute("aria-hidden"));if(ticket.product.kind==="pull"){ticket.openTabs=Array.from({length:ticket.product.rows},(_,i)=>i);ticket.pullProgress=Array(ticket.product.rows).fill(100);renderPull(ticket)}ticket.revealed=true;if(save())clearSavedMask();down=false;ctx.clearRect(0,0,C.width,C.height);C.classList.add("noScratch");$("coin").classList.remove("on");$("progress").style.width="100%";$("grid").querySelectorAll(".cell").forEach((el,i)=>{if(ticket.cells[i].hit)el.classList.add("hit")});if(ticket.bonus&&ticket.bonus.hit)$("bonus").classList.add("hit");drawWinningLine();$("result").textContent=ticket.prize?"揭晓：返还 "+ticket.prize+" 模拟元 · 请结算":"揭晓：本票无奖 · 请结算";update();}
 function cursor(e){
  const p=pos(e),visible=p.w>0&&p.h>0&&window.paperScratchTools.inBounds(p,p.w,p.h);
@@ -1081,4 +1140,4 @@ window.addEventListener('keydown',e=>{if(document.getElementById('bookNumberDial
  .ticket[data-kind=pull] .pull-combo .printedGlyph{width:22px!important;height:22px!important}
  .ticket[data-kind=pull] .pull-prize b{font-size:clamp(8px,2.45vw,11px)}
 }
-</style><link rel="stylesheet" href="europe.css?v=bingo-paper1"><script src="rank-live.js?v=13r1"></script><script src="rank-board.js?v=dual-board-europe1"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=13-europe1"></script></body></html>
+</style><link rel="stylesheet" href="europe.css?v=bingo-match2"><script src="rank-live.js?v=13r1"></script><script src="rank-board.js?v=dual-board-europe1"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="explore.js?v=13-europe1"></script></body></html>

@@ -116,3 +116,6 @@ body:has(.ticket[data-kind=euBingo]:not([hidden])) .worktop{max-width:760px!impo
  .ticket[data-kind=euBingo] .grid .cell-label{font-size:9px!important}
  .ticket[data-kind=euBingo] .bingo-microprint{display:none}
 }
+/* A marked number remains readable after the foil is scraped; no auto-selection. */
+.ticket[data-kind=euBingo] .bingo-number .scratch-target{background:#e7edf0!important}
+.ticket[data-kind=euBingo] .bingo-number .scratch-target.bingo-matched-ink{background:#d8eadf!important;box-shadow:inset 0 0 0 2px #3c8152!important;color:#12462b!important}
